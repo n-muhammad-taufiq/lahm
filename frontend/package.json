@@ -19,6 +19,10 @@
   "private": true,
   "dependencies": {
     "@types/axios": "^0.9.36",
-    "axios": "^1.19.0"
+    "axios": "^1.19.0",
+    "project-lahm-root": "file:.."
+  },
+  "overrides": {
+    "react-native": "0.88.1"
   }
 }

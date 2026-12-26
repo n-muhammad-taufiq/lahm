@@ -1,0 +1,629 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Partner — Profile &amp; Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../delivery-dashboard/DeliveryDashboard.html" aria-label="Back to Partner Dashboard" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+            Profile &amp; Settings
+          </h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Account details, payouts &amp; support
+          </p>
+        </div>
+      </div>
+
+      <button id="refresh-account-btn" type="button" aria-label="Refresh profile" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-primary-hover shrink-0 transition-colors">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">refresh</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-5 px-page-margin py-4 pb-6">
+
+      <!-- Network / API Failure Banner -->
+      <div id="account-error-banner" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex items-start justify-between gap-3" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">cloud_off</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Could not load profile
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Check your connection and retry to load your partner account.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="setAccountState(&#39;approved&#39;)" class="shrink-0 min-h-9 px-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors">
+          Retry
+        </button>
+      </div>
+
+      <!-- Logout Success / Failure Feedback Banner -->
+      <div id="logout-feedback-banner" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-start justify-between gap-3" role="status">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span id="logout-feedback-icon" class="material-symbols-outlined text-[20px] text-light-primary-hover shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span id="logout-feedback-title" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Session ended
+            </span>
+            <p id="logout-feedback-body" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              You have been securely logged out of this device.
+            </p>
+          </div>
+        </div>
+        <a id="logout-signin-link" href="../auth-phone/PhoneEntry.html" class="shrink-0 min-h-9 px-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm inline-flex items-center transition-colors">
+          Sign in
+        </a>
+      </div>
+
+      <!-- Loading State -->
+      <section id="account-loading" class="hidden flex flex-col gap-4" aria-label="Loading profile">
+        <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-light-surface-container shrink-0"></div>
+          <div class="flex-1 flex flex-col gap-2">
+            <div class="h-4 w-36 rounded bg-light-surface-container"></div>
+            <div class="h-3 w-28 rounded bg-light-surface-container"></div>
+          </div>
+        </div>
+        <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+          <div class="h-4 w-32 rounded bg-light-surface-container"></div>
+          <div class="h-10 w-full rounded bg-light-surface-container"></div>
+          <div class="h-10 w-full rounded bg-light-surface-container"></div>
+        </div>
+      </section>
+
+      <!-- Profile Unavailable State -->
+      <section id="account-unavailable" class="hidden p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-3">
+        <div class="w-11 h-11 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" aria-hidden="true">person_off</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Profile information unavailable
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            Your partner profile details could not be retrieved right now. Try refreshing or contact Partner Support.
+          </p>
+        </div>
+        <button type="button" onclick="setAccountState(&#39;approved&#39;)" class="min-h-11 px-5 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm inline-flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          <span>Try again</span>
+        </button>
+      </section>
+
+      <!-- Loaded Account Content -->
+      <div id="account-loaded" class="flex flex-col gap-5">
+
+        <!-- Pending / Restricted Account Status Notice -->
+        <div id="restricted-status-banner" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex items-start gap-2.5" role="status">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">gpp_maybe</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Account pending verification
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Your partner account is under review by Lahm Admin. Delivery assignments remain paused until verification is complete.
+            </p>
+          </div>
+        </div>
+
+        <!-- 1. Profile Header -->
+        <section class="p-4 rounded-md bg-light-surface border border-light-outline-variant flex items-center justify-between gap-3" aria-label="Partner profile">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-12 h-12 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary-hover">
+                KR
+              </span>
+            </div>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                Karthik Rajan
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                +91 ••••• •4210
+              </p>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">
+                PARTNER-LAHM-0419
+              </span>
+            </div>
+          </div>
+
+          <span id="account-status-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary-hover shrink-0">
+            <span id="account-status-icon" class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+            <span id="account-status-label">Approved</span>
+          </span>
+        </section>
+
+        <!-- 2. Personal and Account Information -->
+        <section class="flex flex-col gap-2.5" aria-label="Personal and account information">
+          <div class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Registered information
+            </h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Read-only
+            </span>
+          </div>
+
+          <div class="rounded-md bg-light-surface border border-light-outline-variant divide-y divide-light-outline-variant">
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant shrink-0">Full name</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-right">Karthik Rajan</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant shrink-0">Phone number</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums text-right">+91 ••••• •4210</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant shrink-0">Email</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-right">karthik.rajan@lahmpartner.in</span>
+            </div>
+            <div class="p-3.5 flex items-start justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant shrink-0">Registered address</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-right">14 Peters Rd, Royapettah, Chennai</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant shrink-0">Vehicle</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-right">Two-wheeler • TN 01 AB 4829</span>
+            </div>
+          </div>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Verification records and approval status are managed by Lahm Admin.
+          </p>
+        </section>
+
+        <!-- 3. Account and Payout Settings -->
+        <section class="flex flex-col gap-2.5" aria-label="Account and payout settings">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Account &amp; payout settings
+          </h2>
+
+          <div class="rounded-md bg-light-surface border border-light-outline-variant divide-y divide-light-outline-variant overflow-hidden">
+            <button type="button" onclick="openPayoutInstrumentsSheet()" class="w-full p-4 flex items-center justify-between gap-3 hover:bg-light-surface-container-low text-left transition-colors">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="material-symbols-outlined text-[20px] text-light-primary-hover shrink-0" aria-hidden="true">account_balance</span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+                    Payout Instruments
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    HDFC Bank •••• 4821 • Verified
+                  </span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <a href="../delivery-payouts/DeliveryPayouts.html" class="w-full p-4 flex items-center justify-between gap-3 hover:bg-light-surface-container-low text-left transition-colors">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="material-symbols-outlined text-[20px] text-light-primary-hover shrink-0" aria-hidden="true">receipt_long</span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+                    Payout Statements
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Weekly payout history &amp; breakdowns
+                  </span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </a>
+
+            <button type="button" onclick="openPreferencesSheet()" class="w-full p-4 flex items-center justify-between gap-3 hover:bg-light-surface-container-low text-left transition-colors">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="material-symbols-outlined text-[20px] text-light-primary-hover shrink-0" aria-hidden="true">tune</span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+                    App Preferences
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Notification alerts &amp; language
+                  </span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4. Help and Support -->
+        <section class="flex flex-col gap-2.5" aria-label="Help and support">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Help &amp; support
+          </h2>
+
+          <div class="rounded-md bg-light-surface border border-light-outline-variant divide-y divide-light-outline-variant overflow-hidden">
+            <a href="../report-issue/ReportIssue.html" class="w-full p-4 flex items-center justify-between gap-3 hover:bg-light-surface-container-low text-left transition-colors">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="material-symbols-outlined text-[20px] text-light-primary-hover shrink-0" aria-hidden="true">support_agent</span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+                    Partner Support
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Report account, payout, or delivery issues
+                  </span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </a>
+
+            <a href="../support-tickets/SupportTickets.html" class="w-full p-4 flex items-center justify-between gap-3 hover:bg-light-surface-container-low text-left transition-colors">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="material-symbols-outlined text-[20px] text-light-primary-hover shrink-0" aria-hidden="true">confirmation_number</span>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+                    Support Tickets
+                  </span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    View active and resolved requests
+                  </span>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 5. Account Actions (Secure Logout) -->
+        <section class="flex flex-col gap-2" aria-label="Account actions">
+          <button id="logout-btn" type="button" onclick="openLogoutModal()" class="w-full min-h-11 px-4 rounded-md bg-light-surface-container-low hover:bg-light-surface-container border border-light-error text-light-error font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+            <span>Log out</span>
+          </button>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center">
+            Lahm Partner App • Version 2.4.0
+          </p>
+        </section>
+
+      </div>
+
+      <!-- State Preview Controls -->
+      <section class="pt-4 border-t border-light-outline-variant flex flex-col gap-2" aria-label="Account state preview">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Preview state
+        </span>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="setAccountState(&#39;approved&#39;)" data-state-btn="approved" class="state-btn min-h-9 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors">
+            Approved
+          </button>
+          <button type="button" onclick="setAccountState(&#39;pending&#39;)" data-state-btn="pending" class="state-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors">
+            Pending
+          </button>
+          <button type="button" onclick="setAccountState(&#39;loading&#39;)" data-state-btn="loading" class="state-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors">
+            Loading
+          </button>
+          <button type="button" onclick="setAccountState(&#39;unavailable&#39;)" data-state-btn="unavailable" class="state-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors">
+            Unavailable
+          </button>
+          <button type="button" onclick="setAccountState(&#39;error&#39;)" data-state-btn="error" class="state-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors">
+            Error
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Payout Instruments Sheet -->
+  <div id="payout-instruments-modal" class="hidden fixed inset-0 z-40 bg-black/40 flex items-end justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="payout-instruments-title">
+    <div class="w-full max-w-md rounded-lg bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex flex-col gap-0.5">
+          <h3 id="payout-instruments-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+            Payout Instruments
+          </h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Only masked destination details are displayed.
+          </p>
+        </div>
+        <button type="button" onclick="closeModal(&#39;payout-instruments-modal&#39;)" aria-label="Close" class="w-10 h-10 rounded-full bg-light-surface-container-low flex items-center justify-center text-light-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3">
+        <div class="flex flex-col gap-0.5">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">HDFC Bank •••• 4821</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Primary payout destination</span>
+        </div>
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-primary-hover">
+          Verified
+        </span>
+      </div>
+
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+        Adding or updating a payout instrument requires Lahm Admin re-verification before payouts can be routed to the new destination.
+      </p>
+
+      <div class="flex gap-2.5">
+        <button type="button" onclick="closeModal(&#39;payout-instruments-modal&#39;)" class="flex-1 min-h-11 px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+          Close
+        </button>
+        <a href="../report-issue/ReportIssue.html" class="flex-1 min-h-11 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm inline-flex items-center justify-center">
+          Request Change
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Preferences Sheet -->
+  <div id="preferences-modal" class="hidden fixed inset-0 z-40 bg-black/40 flex items-end justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="preferences-title">
+    <div class="w-full max-w-md rounded-lg bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-3">
+        <h3 id="preferences-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+          App Preferences
+        </h3>
+        <button type="button" onclick="closeModal(&#39;preferences-modal&#39;)" aria-label="Close" class="w-10 h-10 rounded-full bg-light-surface-container-low flex items-center justify-center text-light-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="rounded-md border border-light-outline-variant divide-y divide-light-outline-variant">
+        <label class="p-3.5 flex items-center justify-between gap-3 cursor-pointer">
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Assignment sound alerts</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Play chime for new delivery offers</span>
+          </div>
+          <input type="checkbox" checked class="w-5 h-5 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+        </label>
+        <div class="p-3.5 flex items-center justify-between gap-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">App language</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">English</span>
+        </div>
+      </div>
+
+      <button type="button" onclick="closeModal(&#39;preferences-modal&#39;)" class="w-full min-h-11 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm">
+        Done
+      </button>
+    </div>
+  </div>
+
+  <!-- Logout Confirmation Modal -->
+  <div id="logout-modal" class="hidden fixed inset-0 z-40 bg-black/40 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="logout-modal-title">
+    <div class="w-full max-w-sm rounded-lg bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-4">
+      <div class="flex flex-col gap-1">
+        <h3 id="logout-modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+          Log out of Lahm Partner?
+        </h3>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+          Your current session will be ended on this device. You will need to verify your phone number again to sign back in.
+        </p>
+      </div>
+
+      <div id="logout-modal-actions" class="flex gap-2.5">
+        <button type="button" onclick="closeModal(&#39;logout-modal&#39;)" class="flex-1 min-h-11 px-4 rounded-md bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface transition-colors">
+          Cancel
+        </button>
+        <button id="confirm-logout-btn" type="button" onclick="performLogout()" class="flex-1 min-h-11 px-4 rounded-md bg-light-error text-light-on-error font-label text-label-sm inline-flex items-center justify-center gap-2 transition-colors">
+          <span id="logout-spinner" class="hidden material-symbols-outlined text-[18px] animate-spin" aria-hidden="true">progress_activity</span>
+          <span id="confirm-logout-label">Log out</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const refreshBtn = document.getElementById('refresh-account-btn');
+    const errorBanner = document.getElementById('account-error-banner');
+    const logoutFeedbackBanner = document.getElementById('logout-feedback-banner');
+    const loadingEl = document.getElementById('account-loading');
+    const unavailableEl = document.getElementById('account-unavailable');
+    const loadedEl = document.getElementById('account-loaded');
+    const restrictedBanner = document.getElementById('restricted-status-banner');
+    const statusBadge = document.getElementById('account-status-badge');
+    const statusIcon = document.getElementById('account-status-icon');
+    const statusLabel = document.getElementById('account-status-label');
+
+    function setAccountState(state) {
+      errorBanner.classList.add('hidden');
+      logoutFeedbackBanner.classList.add('hidden');
+      loadingEl.classList.add('hidden');
+      unavailableEl.classList.add('hidden');
+      loadedEl.classList.add('hidden');
+      restrictedBanner.classList.add('hidden');
+
+      if (state === 'approved') {
+        loadedEl.classList.remove('hidden');
+        statusBadge.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary-hover shrink-0';
+        statusIcon.textContent = 'verified';
+        statusLabel.textContent = 'Approved';
+      } else if (state === 'pending') {
+        loadedEl.classList.remove('hidden');
+        restrictedBanner.classList.remove('hidden');
+        statusBadge.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-error font-label text-label-sm text-light-error shrink-0';
+        statusIcon.textContent = 'pending';
+        statusLabel.textContent = 'Pending';
+      } else if (state === 'loading') {
+        loadingEl.classList.remove('hidden');
+      } else if (state === 'unavailable') {
+        unavailableEl.classList.remove('hidden');
+      } else if (state === 'error') {
+        errorBanner.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.state-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-state-btn') === state;
+        btn.className = active
+          ? 'state-btn min-h-9 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors'
+          : 'state-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors';
+      });
+    }
+
+    function openPayoutInstrumentsSheet() {
+      document.getElementById('payout-instruments-modal').classList.remove('hidden');
+    }
+
+    function openPreferencesSheet() {
+      document.getElementById('preferences-modal').classList.remove('hidden');
+    }
+
+    function openLogoutModal() {
+      document.getElementById('logout-modal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function performLogout() {
+      const btn = document.getElementById('confirm-logout-btn');
+      const spinner = document.getElementById('logout-spinner');
+      const label = document.getElementById('confirm-logout-label');
+      btn.disabled = true;
+      spinner.classList.remove('hidden');
+      label.textContent = 'Logging out...';
+
+      setTimeout(() => {
+        btn.disabled = false;
+        spinner.classList.add('hidden');
+        label.textContent = 'Log out';
+        closeModal('logout-modal');
+        loadedEl.classList.add('hidden');
+        logoutFeedbackBanner.classList.remove('hidden');
+      }, 500);
+    }
+
+    refreshBtn.addEventListener('click', () => {
+      setAccountState('loading');
+      setTimeout(() => setAccountState('approved'), 400);
+    });
+  </script>
+
+
+</body></html>

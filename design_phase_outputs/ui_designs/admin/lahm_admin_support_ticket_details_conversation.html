@@ -1,0 +1,1008 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Admin — Support Ticket Details &amp; Conversation (ADM-SUPPORT-002)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-light-on-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex bg-light-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar Navigation (Matches ADM-DASH-001 & ADM-SUPPORT-001) -->
+    <aside id="admin-sidebar" aria-label="Admin navigation" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-light-surface border-r border-light-outline-variant flex flex-col transform -translate-x-full transition-transform duration-surface-enter ease-surface-enter lg:static lg:translate-x-0 lg:shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-16 px-5 flex items-center justify-between border-b border-light-outline-variant shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span data-design-text-token="brand-wordmark" class="font-brand text-brand-wordmark text-light-primary">Lahm</span>
+          <span data-design-text-token="label-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Admin</span>
+        </div>
+        <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded hover:bg-light-surface-container-low text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body-md">Dashboard</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Onboarding</span>
+        </div>
+        <a href="../admin-merchant-applications/MerchantApplications.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">storefront</span>
+            <span data-design-text-token="body-md">Merchant Applications</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm tabular-nums">7</span>
+        </a>
+        <a href="../admin-partner-applications/PartnerApplications.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">badge</span>
+            <span data-design-text-token="body-md">Delivery Partner Applications</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm tabular-nums">12</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Directory</span>
+        </div>
+        <a href="#merchants" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">store</span>
+          <span data-design-text-token="body-md">Merchants</span>
+        </a>
+        <a href="#delivery-partners" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">two_wheeler</span>
+          <span data-design-text-token="body-md">Delivery Partners</span>
+        </a>
+        <a href="#customers" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">group</span>
+          <span data-design-text-token="body-md">Customers</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Operations</span>
+        </div>
+        <a href="../admin-orders/Orders.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="body-md">Orders</span>
+        </a>
+        <a href="../admin-live-deliveries/LiveDeliveries.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">local_shipping</span>
+          <span data-design-text-token="body-md">Live Deliveries</span>
+        </a>
+        <a href="#returns" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">assignment_return</span>
+          <span data-design-text-token="body-md">Returns</span>
+        </a>
+        <a href="../admin-support-tickets/AdminSupportTickets.html" aria-current="page" class="flex items-center justify-between gap-2 px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="label-sm">Support</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-surface text-deep-teal font-label text-label-sm tabular-nums">5</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Finance</span>
+        </div>
+        <a href="#refunds" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">currency_rupee</span>
+          <span data-design-text-token="body-md">Refunds</span>
+        </a>
+        <a href="../admin-partner-deposits/PartnerDeposits.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">account_balance_wallet</span>
+          <span data-design-text-token="body-md">Partner Deposits</span>
+        </a>
+        <a href="#merchant-settlements" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">payments</span>
+          <span data-design-text-token="body-md">Merchant Settlements</span>
+        </a>
+        <a href="#partner-payouts" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">account_balance</span>
+          <span data-design-text-token="body-md">Partner Payouts</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Platform</span>
+        </div>
+        <a href="#service-areas" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">location_on</span>
+          <span data-design-text-token="body-md">Service Areas</span>
+        </a>
+        <a href="#audit-log" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">history</span>
+          <span data-design-text-token="body-md">Audit Log</span>
+        </a>
+        <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">settings</span>
+          <span data-design-text-token="body-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-light-outline-variant px-4 md:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded hover:bg-light-surface-container-low text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-3 min-w-0">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface min-w-0 truncate">Ticket Details</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" class="hidden md:flex items-center gap-2 w-56 xl:w-72 h-10 px-3 rounded-md bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search orders, merchants, tickets..." aria-label="Global search" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          </div>
+
+          <button type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="absolute top-1.5 right-1.5 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </button>
+
+          <button type="button" class="inline-flex items-center gap-2.5 h-11 pl-1.5 pr-3 rounded-full hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-deep-teal text-light-on-primary font-label text-label-sm">AR</span>
+            <span class="hidden sm:flex flex-col items-start text-left">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Amina Rahman</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-tight">Operations Admin</span>
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Main -->
+      <main class="flex-1 p-4 md:p-6 flex flex-col gap-5">
+
+        <!-- Page Header + Representative State Previewer -->
+        <div class="flex flex-col xl:flex-row xl:items-start xl:justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="../admin-support-tickets/AdminSupportTickets.html" class="inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+                <span>Back to Support Tickets</span>
+              </a>
+              <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+                <a href="../admin-support-tickets/AdminSupportTickets.html" class="hover:text-light-primary">Support Tickets</a>
+                <span aria-hidden="true">/</span>
+                <span class="text-light-on-surface font-label">Ticket Details</span>
+              </nav>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <h1 id="hdr-ref" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">SUP-4018</h1>
+              <span id="hdr-status-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm">Open</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-body text-body-sm text-light-on-surface-variant">
+              <span>Requester: <strong id="hdr-requester" class="font-label text-light-on-surface">Zainab Farooq</strong> (<span id="hdr-type" class="text-light-on-surface">Customer</span>)</span>
+              <span aria-hidden="true">•</span>
+              <span>Created: <span id="hdr-created" class="tabular-nums text-light-on-surface">10 Dec 2026, 09:12 PM</span></span>
+              <span aria-hidden="true">•</span>
+              <span>Illustrative sample data only</span>
+            </div>
+          </div>
+
+          <!-- Representative States Switcher -->
+          <div role="group" aria-label="Preview ticket states" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-md bg-light-surface border border-light-outline-variant self-start">
+            <button type="button" data-state="ongoing" class="state-btn px-2.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Ongoing</button>
+            <button type="button" data-state="new" class="state-btn px-2.5 py-1.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm">New</button>
+            <button type="button" data-state="awaiting_confirm" class="state-btn px-2.5 py-1.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm">Awaiting User Confirm</button>
+            <button type="button" data-state="user_confirmed" class="state-btn px-2.5 py-1.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm">User Confirmed</button>
+            <button type="button" data-state="resolved" class="state-btn px-2.5 py-1.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm">Resolved</button>
+            <button type="button" data-state="no_order" class="state-btn px-2.5 py-1.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm">No Order</button>
+            <button type="button" data-state="empty_thread" class="state-btn px-2.5 py-1.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm">Empty Thread</button>
+            <button type="button" data-state="loading" class="state-btn px-2.5 py-1.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm">Loading</button>
+            <button type="button" data-state="error" class="state-btn px-2.5 py-1.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm">Error</button>
+          </div>
+        </div>
+
+        <!-- ACTIVE CONTENT -->
+        <div id="view-content" class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+
+          <!-- LEFT 7 COLUMNS: Conversation Panel + Internal Notes -->
+          <div class="xl:col-span-7 flex flex-col gap-5">
+
+            <!-- 1. Conversation Panel (Requester-Visible) -->
+            <section aria-label="Ticket conversation" class="rounded-md bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
+                <div class="flex flex-col gap-0.5">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Conversation</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Messages in this thread are visible to the requester.</p>
+                </div>
+                <span id="msg-count-badge" class="inline-flex items-center px-2.5 py-0.5 rounded bg-light-surface-container font-label text-label-sm text-light-on-surface tabular-nums">3 messages</span>
+              </div>
+
+              <!-- Chronological Messages -->
+              <div id="conversation-thread" class="flex flex-col gap-3">
+                <!-- Rendered by JS -->
+              </div>
+
+              <!-- Empty Conversation State -->
+              <div id="empty-conversation-panel" class="hidden py-8 px-4 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center justify-center text-center gap-2">
+                <span class="material-symbols-outlined text-[28px] text-light-on-surface-variant" aria-hidden="true">chat_bubble_outline</span>
+                <p class="font-label text-label-sm text-light-on-surface">No conversation messages yet</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant max-w-sm">
+                  This ticket was created with a summary description only. Send a reply below to start the conversation with the requester.
+                </p>
+              </div>
+
+              <!-- Reply Composer (Customer-Visible) -->
+              <div id="reply-composer-box" class="pt-3 border-t border-light-outline-variant flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="reply-input" class="font-label text-label-sm text-light-on-surface">Reply to Requester (Visible to User)</label>
+                  <span class="inline-flex items-center gap-1 font-body text-body-sm text-deep-teal">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">visibility</span>
+                    <span>Requester-visible</span>
+                  </span>
+                </div>
+                <textarea id="reply-input" rows="3" placeholder="Write a clear response for the requester..." class="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+                <p id="reply-error" class="hidden font-body text-body-sm text-light-error">Enter a message before recording a reply.</p>
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <span id="reply-status-note" class="font-body text-body-sm text-light-on-surface-variant">Replies are recorded in the ticket thread.</span>
+                  <button id="send-reply-btn" type="button" class="inline-flex items-center gap-1.5 min-h-10 px-4 py-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">send</span>
+                    <span>Send Reply</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 5. Internal Notes (Strictly Separated from Requester-Visible Messages) -->
+            <section aria-label="Internal administrative notes" class="rounded-md bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-light-warning" aria-hidden="true">lock</span>
+                  <div class="flex flex-col">
+                    <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Internal Notes (Admin Only)</h2>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Private to Lahm administrators. Never shown or sent to the requester.</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center px-2 py-0.5 rounded bg-light-surface-container font-label text-label-sm text-light-on-surface-variant">Internal</span>
+              </div>
+
+              <!-- Notes List -->
+              <div id="internal-notes-list" class="flex flex-col gap-2.5">
+                <!-- Rendered by JS -->
+              </div>
+
+              <!-- Add Internal Note Form -->
+              <div id="internal-note-composer" class="pt-3 border-t border-light-outline-variant flex flex-col gap-2">
+                <label for="internal-note-input" class="font-label text-label-sm text-light-on-surface">Add Internal Note</label>
+                <textarea id="internal-note-input" rows="2" placeholder="Record investigation findings or handoff context for other admins..." class="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+                <p id="note-error" class="hidden font-body text-body-sm text-light-error">Enter a note before saving.</p>
+                <div class="flex justify-end">
+                  <button id="add-note-btn" type="button" class="inline-flex items-center gap-1.5 min-h-10 px-4 py-2 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">note_add</span>
+                    <span>Add Internal Note</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- RIGHT 5 COLUMNS: Actions, Requester Info, Related Order, Ticket Info -->
+          <div class="xl:col-span-5 flex flex-col gap-5">
+
+            <!-- Ticket Management & Resolution Actions -->
+            <section aria-label="Ticket management actions" class="rounded-md bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-light-outline-variant">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Ticket Actions</h2>
+                <span id="action-status-pill" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm">Open</span>
+              </div>
+
+              <!-- Status Update Control -->
+              <div id="status-control-block" class="flex flex-col gap-2">
+                <label for="status-select" class="font-label text-label-sm text-light-on-surface">Update Ticket Status</label>
+                <div class="flex items-center gap-2">
+                  <select id="status-select" class="flex-1 h-10 px-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option value="Open">Open</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Awaiting User Confirmation">Awaiting User Confirmation</option>
+                  </select>
+                  <button id="update-status-btn" type="button" class="h-10 px-3.5 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm whitespace-nowrap">
+                    Update Status
+                  </button>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">
+                  Tickets cannot be marked Resolved directly without the requester&#39;s confirmation.
+                </p>
+              </div>
+
+              <!-- User Confirmation & Resolution Box -->
+              <div id="resolution-box" class="rounded bg-light-surface-container-low border border-light-outline-variant p-3.5 flex flex-col gap-3">
+                <div class="flex items-start gap-2">
+                  <span id="resolution-icon" class="material-symbols-outlined text-[18px] text-light-info shrink-0 mt-0.5" aria-hidden="true">info</span>
+                  <div class="flex flex-col gap-0.5">
+                    <span id="resolution-heading" class="font-label text-label-sm text-light-on-surface">User Confirmation Required</span>
+                    <p id="resolution-desc" class="font-body text-body-sm text-light-on-surface-variant">
+                      Once addressed, move the ticket to Awaiting User Confirmation. Mark as Resolved becomes available after the user confirms.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                  <button id="request-confirm-btn" type="button" class="w-full min-h-10 px-3.5 py-2 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-deep-teal font-label text-label-sm">
+                    Request User Confirmation
+                  </button>
+                  <button id="mark-resolved-btn" type="button" disabled class="w-full min-h-10 px-3.5 py-2 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm cursor-not-allowed">
+                    Mark as Resolved (Requires User Confirmation)
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 2. Requester Information -->
+            <section aria-label="Requester information" class="rounded-md bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-light-outline-variant">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Requester Information</h2>
+                <span id="req-type-badge" class="inline-flex items-center px-2 py-0.5 rounded bg-light-surface-container font-label text-label-sm text-light-on-surface">Customer</span>
+              </div>
+              <dl class="grid grid-cols-1 gap-2.5 text-body-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <dt class="text-light-on-surface-variant">Name</dt>
+                  <dd id="req-name" class="font-label text-light-on-surface text-right">Zainab Farooq</dd>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <dt class="text-light-on-surface-variant">Phone</dt>
+                  <dd id="req-phone" class="font-body text-light-on-surface tabular-nums text-right">+91 98401 33910</dd>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <dt class="text-light-on-surface-variant">Account Reference</dt>
+                  <dd id="req-account-ref" class="font-mono text-mono-md text-light-on-surface tabular-nums text-right">CUST-8821</dd>
+                </div>
+              </dl>
+            </section>
+
+            <!-- 3. Related Order Information (Hidden when ticket has no associated order) -->
+            <section id="related-order-section" aria-label="Related order information" class="rounded-md bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-light-outline-variant">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Related Order</h2>
+                <span id="ord-id" class="font-mono text-mono-md text-light-on-surface tabular-nums">#LHM-8854</span>
+              </div>
+              <dl class="grid grid-cols-1 gap-2.5 text-body-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <dt class="text-light-on-surface-variant">Order Status</dt>
+                  <dd id="ord-status" class="font-label text-light-on-surface text-right">Delivered</dd>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <dt class="text-light-on-surface-variant">Merchant / Outlet</dt>
+                  <dd id="ord-outlet" class="font-body text-light-on-surface text-right">Noor Bakery — T. Nagar</dd>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <dt class="text-light-on-surface-variant">Delivery Status</dt>
+                  <dd id="ord-delivery" class="font-body text-light-on-surface text-right">Completed (08:42 PM)</dd>
+                </div>
+              </dl>
+              <a href="../admin-order-details/OrderDetails.html" class="mt-1 inline-flex items-center justify-center gap-1.5 min-h-10 px-3.5 py-2 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-deep-teal font-label text-label-sm transition-colors duration-state-change">
+                <span>View Order Details (ADM-ORDER-002)</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+              </a>
+            </section>
+
+            <!-- 4. Ticket Information -->
+            <section aria-label="Ticket information" class="rounded-md bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-3">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface pb-2 border-b border-light-outline-variant">Ticket Information</h2>
+              <dl class="grid grid-cols-1 gap-2.5 text-body-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <dt class="text-light-on-surface-variant">Issue Category</dt>
+                  <dd id="info-category" class="font-label text-light-on-surface text-right">Order Issue</dd>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <dt class="text-light-on-surface-variant">Created</dt>
+                  <dd id="info-created" class="font-body text-light-on-surface tabular-nums text-right">10 Dec 2026, 09:12 PM</dd>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <dt class="text-light-on-surface-variant">Last Updated</dt>
+                  <dd id="info-updated" class="font-body text-light-on-surface tabular-nums text-right">10 Dec 2026, 09:24 PM</dd>
+                </div>
+              </dl>
+              <div class="pt-2 border-t border-light-outline-variant flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Description</span>
+                <p id="info-description" class="font-body text-body-sm text-light-on-surface text-pretty">
+                  Customer reported that one box of pistachio kunafa was missing from order #LHM-8854 upon delivery.
+                </p>
+              </div>
+              <div id="info-attachments-wrap" class="pt-2 border-t border-light-outline-variant flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Ticket Attachments</span>
+                <div id="info-attachments" class="flex flex-wrap gap-2">
+                  <!-- Rendered by JS -->
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+
+        <!-- LOADING STATE -->
+        <div id="view-loading" class="hidden grid grid-cols-1 xl:grid-cols-12 gap-5" aria-busy="true" aria-label="Loading ticket details">
+          <div class="xl:col-span-7 flex flex-col gap-5">
+            <div class="h-96 rounded-md bg-light-surface border border-light-outline-variant animate-pulse"></div>
+            <div class="h-56 rounded-md bg-light-surface border border-light-outline-variant animate-pulse"></div>
+          </div>
+          <div class="xl:col-span-5 flex flex-col gap-5">
+            <div class="h-52 rounded-md bg-light-surface border border-light-outline-variant animate-pulse"></div>
+            <div class="h-44 rounded-md bg-light-surface border border-light-outline-variant animate-pulse"></div>
+          </div>
+        </div>
+
+        <!-- ERROR STATE -->
+        <div id="view-error" class="hidden rounded-md bg-light-surface border border-light-error p-8 flex flex-col items-center justify-center text-center gap-4">
+          <span class="material-symbols-outlined text-[36px] text-light-error" aria-hidden="true">error_outline</span>
+          <div class="flex flex-col gap-1 max-w-md">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Unable to load support ticket</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Ticket details and conversation history could not be retrieved right now. Retry to continue.
+            </p>
+          </div>
+          <button id="retry-btn" type="button" class="inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span>Retry</span>
+          </button>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SCENARIOS = {
+        ongoing: {
+          ref: 'SUP-4018',
+          status: 'In Progress',
+          tone: 'neutral',
+          userConfirmed: false,
+          requester: { name: 'Zainab Farooq', type: 'Customer', phone: '+91 98401 33910', accountRef: 'CUST-8821' },
+          order: { id: '#LHM-8854', status: 'Delivered', outlet: 'Noor Bakery — T. Nagar', delivery: 'Completed (08:42 PM)' },
+          category: 'Order Issue',
+          created: '10 Dec 2026, 09:12 PM',
+          updated: '10 Dec 2026, 09:24 PM',
+          description: 'Customer reported that one box of pistachio kunafa was missing from order #LHM-8854 upon delivery.',
+          attachments: ['order_receipt_8854.jpg', 'package_photo.jpg'],
+          messages: [
+            { sender: 'requester', author: 'Zainab Farooq', time: '10 Dec 2026, 09:12 PM', text: 'Assalamu alaikum, I received my order #LHM-8854 just now, but the 1 box of Pistachio Kunafa is missing from the bag.', attachment: 'package_photo.jpg' },
+            { sender: 'admin', author: 'Amina Rahman (Admin)', time: '10 Dec 2026, 09:18 PM', text: 'Wa alaikumussalam Zainab. Thank you for sharing the photo. We are checking with Noor Bakery T. Nagar and will update you shortly.' },
+            { sender: 'requester', author: 'Zainab Farooq', time: '10 Dec 2026, 09:24 PM', text: 'Thank you, I have also attached the printed receipt inside the bag.' , attachment: 'order_receipt_8854.jpg' }
+          ],
+          notes: [
+            { author: 'Amina Rahman', time: '10 Dec 2026, 09:20 PM', text: 'Called Noor Bakery outlet incharge (Tariq); he confirmed 1 Kunafa box remained on the packing counter.' }
+          ]
+        },
+        new: {
+          ref: 'SUP-4020',
+          status: 'Open',
+          tone: 'warning',
+          userConfirmed: false,
+          requester: { name: 'Imran Siddiqui', type: 'Customer', phone: '+91 98408 55201', accountRef: 'CUST-7910' },
+          order: { id: '#LHM-8712', status: 'Out for Delivery', outlet: 'Al-Barakah Meats — Royapettah', delivery: 'Assigned (Partner en route)' },
+          category: 'Delivery Delay',
+          created: '12 Dec 2026, 08:25 AM',
+          updated: '12 Dec 2026, 08:25 AM',
+          description: 'Order has been at pickup stage longer than expected; customer requested a status update.',
+          attachments: [],
+          messages: [
+            { sender: 'requester', author: 'Imran Siddiqui', time: '12 Dec 2026, 08:25 AM', text: 'My order #LHM-8712 has not moved for 25 minutes. Can you please check with the delivery partner?' }
+          ],
+          notes: []
+        },
+        awaiting_confirm: {
+          ref: 'SUP-4015',
+          status: 'Awaiting User Confirmation',
+          tone: 'info',
+          userConfirmed: false,
+          requester: { name: 'Noor Bakery (T. Nagar)', type: 'Merchant', phone: '+91 98402 77104', accountRef: 'MER-104' },
+          order: { id: '#LHM-8840', status: 'Refunded', outlet: 'Noor Bakery — T. Nagar', delivery: 'Cancelled prior to pickup' },
+          category: 'Refund / Payment',
+          created: '10 Dec 2026, 03:45 PM',
+          updated: '10 Dec 2026, 05:10 PM',
+          description: 'Merchant asked for clarification on why order #LHM-8840 showed as cancelled after preparation started.',
+          attachments: [],
+          messages: [
+            { sender: 'requester', author: 'Noor Bakery (T. Nagar)', time: '10 Dec 2026, 03:45 PM', text: 'Order #LHM-8840 was cancelled while we were packing. Please confirm if this is reflected in our records.' },
+            { sender: 'admin', author: 'Amina Rahman (Admin)', time: '10 Dec 2026, 05:10 PM', text: 'We reviewed the cancellation log and updated the order record. Please confirm on your end if this resolves your question.' }
+          ],
+          notes: [
+            { author: 'Amina Rahman', time: '10 Dec 2026, 05:05 PM', text: 'Verified cancellation timestamp; shared summary with merchant and requested confirmation.' }
+          ]
+        },
+        user_confirmed: {
+          ref: 'SUP-4015',
+          status: 'Awaiting User Confirmation',
+          tone: 'info',
+          userConfirmed: true,
+          confirmedAt: '10 Dec 2026, 05:42 PM',
+          requester: { name: 'Noor Bakery (T. Nagar)', type: 'Merchant', phone: '+91 98402 77104', accountRef: 'MER-104' },
+          order: { id: '#LHM-8840', status: 'Refunded', outlet: 'Noor Bakery — T. Nagar', delivery: 'Cancelled prior to pickup' },
+          category: 'Refund / Payment',
+          created: '10 Dec 2026, 03:45 PM',
+          updated: '10 Dec 2026, 05:42 PM',
+          description: 'Merchant asked for clarification on why order #LHM-8840 showed as cancelled after preparation started.',
+          attachments: [],
+          messages: [
+            { sender: 'requester', author: 'Noor Bakery (T. Nagar)', time: '10 Dec 2026, 03:45 PM', text: 'Order #LHM-8840 was cancelled while we were packing. Please confirm if this is reflected in our records.' },
+            { sender: 'admin', author: 'Amina Rahman (Admin)', time: '10 Dec 2026, 05:10 PM', text: 'We reviewed the cancellation log and updated the order record. Please confirm on your end if this resolves your question.' },
+            { sender: 'requester', author: 'Noor Bakery (T. Nagar)', time: '10 Dec 2026, 05:42 PM', text: 'Yes, we can see the updated note now. Thank you, this is resolved.' }
+          ],
+          notes: [
+            { author: 'Amina Rahman', time: '10 Dec 2026, 05:05 PM', text: 'Verified cancellation timestamp; shared summary with merchant.' }
+          ]
+        },
+        resolved: {
+          ref: 'SUP-4002',
+          status: 'Resolved',
+          tone: 'success',
+          userConfirmed: true,
+          confirmedAt: '08 Dec 2026, 11:15 AM',
+          requester: { name: 'Razia Begum', type: 'Customer', phone: '+91 98407 88412', accountRef: 'CUST-6402' },
+          order: { id: '#LHM-8698', status: 'Delivered', outlet: 'Cedar Hearth — Adyar', delivery: 'Completed (07 Dec, 08:10 PM)' },
+          category: 'Order Issue',
+          created: '07 Dec 2026, 10:05 AM',
+          updated: '08 Dec 2026, 11:20 AM',
+          description: 'Customer requested a corrected invoice copy for order #LHM-8698.',
+          attachments: ['invoice_8698.pdf'],
+          messages: [
+            { sender: 'requester', author: 'Razia Begum', time: '07 Dec 2026, 10:05 AM', text: 'Please share the updated invoice for #LHM-8698.' },
+            { sender: 'admin', author: 'Amina Rahman (Admin)', time: '08 Dec 2026, 10:30 AM', text: 'We have attached the updated invoice copy here. Please confirm once you have downloaded it.', attachment: 'invoice_8698.pdf' },
+            { sender: 'requester', author: 'Razia Begum', time: '08 Dec 2026, 11:15 AM', text: 'Received and downloaded. Thank you!' }
+          ],
+          notes: [
+            { author: 'Amina Rahman', time: '08 Dec 2026, 11:20 AM', text: 'User confirmed resolution; ticket marked Resolved.' }
+          ]
+        },
+        no_order: {
+          ref: 'SUP-4011',
+          status: 'In Progress',
+          tone: 'neutral',
+          userConfirmed: false,
+          requester: { name: 'Faizal Khan', type: 'Delivery Partner', phone: '+91 98405 11908', accountRef: 'DP-1033' },
+          order: null,
+          category: 'Deposit Discrepancy',
+          created: '09 Dec 2026, 04:30 PM',
+          updated: '09 Dec 2026, 05:15 PM',
+          description: 'Delivery partner submitted a question regarding cash deposit slip #SBI-20941 under review.',
+          attachments: ['sbi_slip_20941.jpg'],
+          messages: [
+            { sender: 'requester', author: 'Faizal Khan', time: '09 Dec 2026, 04:30 PM', text: 'My deposit DEP-9031 is marked disputed. Here is a clearer photo of the bank slip.', attachment: 'sbi_slip_20941.jpg' },
+            { sender: 'admin', author: 'Amina Rahman (Admin)', time: '09 Dec 2026, 05:15 PM', text: 'Thank you Faizal. Our finance team is reviewing the clearer slip photo.' }
+          ],
+          notes: [
+            { author: 'Amina Rahman', time: '09 Dec 2026, 05:18 PM', text: 'Forwarded clearer slip image to Partner Deposits verification queue.' }
+          ]
+        },
+        empty_thread: {
+          ref: 'SUP-4022',
+          status: 'Open',
+          tone: 'warning',
+          userConfirmed: false,
+          requester: { name: 'Al-Barakah Meats', type: 'Merchant', phone: '+91 98403 61290', accountRef: 'MER-109' },
+          order: null,
+          category: 'Account / Onboarding',
+          created: '12 Dec 2026, 08:10 AM',
+          updated: '12 Dec 2026, 08:10 AM',
+          description: 'Merchant requested assistance updating outlet contact phone number.',
+          attachments: [],
+          messages: [],
+          notes: []
+        }
+      };
+
+      let currentData = JSON.parse(JSON.stringify(SCENARIOS.ongoing));
+
+      function statusBadgeClass(tone) {
+        if (tone === 'success') return 'bg-light-success text-light-on-success';
+        if (tone === 'warning') return 'bg-light-warning text-light-on-warning';
+        if (tone === 'info') return 'bg-light-info text-light-on-info';
+        return 'bg-light-surface-container text-light-on-surface';
+      }
+
+      function toneForStatus(st) {
+        if (st === 'Resolved') return 'success';
+        if (st === 'Open') return 'warning';
+        if (st === 'Awaiting User Confirmation') return 'info';
+        return 'neutral';
+      }
+
+      function render() {
+        const d = currentData;
+        const badgeCls = 'inline-flex items-center px-2.5 py-0.5 rounded-full font-label text-label-sm ' + statusBadgeClass(d.tone);
+
+        document.getElementById('hdr-ref').textContent = d.ref;
+        const hdrBadge = document.getElementById('hdr-status-badge');
+        hdrBadge.textContent = d.status;
+        hdrBadge.className = badgeCls;
+        document.getElementById('hdr-requester').textContent = d.requester.name;
+        document.getElementById('hdr-type').textContent = d.requester.type;
+        document.getElementById('hdr-created').textContent = d.created;
+
+        const actionPill = document.getElementById('action-status-pill');
+        actionPill.textContent = d.status;
+        actionPill.className = badgeCls;
+
+        // Requester Info
+        document.getElementById('req-type-badge').textContent = d.requester.type;
+        document.getElementById('req-name').textContent = d.requester.name;
+        document.getElementById('req-phone').textContent = d.requester.phone;
+        document.getElementById('req-account-ref').textContent = d.requester.accountRef;
+
+        // Related Order
+        const orderSection = document.getElementById('related-order-section');
+        if (d.order) {
+          orderSection.classList.remove('hidden');
+          document.getElementById('ord-id').textContent = d.order.id;
+          document.getElementById('ord-status').textContent = d.order.status;
+          document.getElementById('ord-outlet').textContent = d.order.outlet;
+          document.getElementById('ord-delivery').textContent = d.order.delivery;
+        } else {
+          orderSection.classList.add('hidden');
+        }
+
+        // Ticket Info
+        document.getElementById('info-category').textContent = d.category;
+        document.getElementById('info-created').textContent = d.created;
+        document.getElementById('info-updated').textContent = d.updated;
+        document.getElementById('info-description').textContent = d.description;
+
+        const attWrap = document.getElementById('info-attachments-wrap');
+        const attBox = document.getElementById('info-attachments');
+        if (d.attachments && d.attachments.length > 0) {
+          attWrap.classList.remove('hidden');
+          attBox.innerHTML = d.attachments.map(function (a) {
+            return '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface">' +
+              '<span class="material-symbols-outlined text-[15px] text-deep-teal" aria-hidden="true">attach_file</span>' +
+              '<span>' + a + '</span>' +
+            '</span>';
+          }).join('');
+        } else {
+          attWrap.classList.add('hidden');
+        }
+
+        // Conversation
+        document.getElementById('msg-count-badge').textContent = d.messages.length + (d.messages.length === 1 ? ' message' : ' messages');
+        const thread = document.getElementById('conversation-thread');
+        const emptyThread = document.getElementById('empty-conversation-panel');
+
+        if (d.messages.length === 0) {
+          thread.innerHTML = '';
+          emptyThread.classList.remove('hidden');
+        } else {
+          emptyThread.classList.add('hidden');
+          thread.innerHTML = d.messages.map(function (m) {
+            const isAdmin = m.sender === 'admin';
+            return '<div class="rounded p-3.5 border ' + (isAdmin ? 'bg-light-surface border-light-primary/40 ml-4 md:ml-8' : 'bg-light-surface-container-low border-light-outline-variant mr-4 md:mr-8') + ' flex flex-col gap-1.5">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<span class="inline-flex items-center gap-1.5 font-label text-label-sm ' + (isAdmin ? 'text-deep-teal' : 'text-light-on-surface') + '">' +
+                  '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">' + (isAdmin ? 'support_agent' : 'person') + '</span>' +
+                  '<span>' + m.author + '</span>' +
+                '</span>' +
+                '<span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">' + m.time + '</span>' +
+              '</div>' +
+              '<p class="font-body text-body-md text-light-on-surface text-pretty">' + m.text + '</p>' +
+              (m.attachment ? '<div class="pt-1"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-light-surface-container font-mono text-mono-md text-light-on-surface"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">attach_file</span><span>' + m.attachment + '</span></span></div>' : '') +
+            '</div>';
+          }).join('');
+        }
+
+        // Internal Notes
+        const notesList = document.getElementById('internal-notes-list');
+        if (d.notes.length === 0) {
+          notesList.innerHTML = '<p class="font-body text-body-sm text-light-on-surface-variant py-2">No internal notes recorded yet.</p>';
+        } else {
+          notesList.innerHTML = d.notes.map(function (n) {
+            return '<div class="rounded bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-1">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<span class="font-label text-label-sm text-light-on-surface">' + n.author + '</span>' +
+                '<span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">' + n.time + '</span>' +
+              '</div>' +
+              '<p class="font-body text-body-sm text-light-on-surface">' + n.text + '</p>' +
+            '</div>';
+          }).join('');
+        }
+
+        // Actions & Resolution Rules
+        const statusSelect = document.getElementById('status-select');
+        const statusBlock = document.getElementById('status-control-block');
+        const replyBox = document.getElementById('reply-composer-box');
+        const resIcon = document.getElementById('resolution-icon');
+        const resHeading = document.getElementById('resolution-heading');
+        const resDesc = document.getElementById('resolution-desc');
+        const reqConfirmBtn = document.getElementById('request-confirm-btn');
+        const markResolvedBtn = document.getElementById('mark-resolved-btn');
+
+        if (d.status === 'Resolved') {
+          statusBlock.classList.add('hidden');
+          replyBox.classList.add('hidden');
+          reqConfirmBtn.classList.add('hidden');
+          markResolvedBtn.classList.add('hidden');
+          resIcon.textContent = 'verified';
+          resIcon.className = 'material-symbols-outlined text-[18px] text-light-success shrink-0 mt-0.5';
+          resHeading.textContent = 'Ticket Resolved';
+          resDesc.textContent = 'Requester confirmed resolution (' + (d.confirmedAt || d.updated) + '). This ticket is now closed.';
+        } else {
+          statusBlock.classList.remove('hidden');
+          replyBox.classList.remove('hidden');
+          statusSelect.value = d.status;
+          reqConfirmBtn.classList.remove('hidden');
+          markResolvedBtn.classList.remove('hidden');
+
+          if (d.userConfirmed) {
+            resIcon.textContent = 'check_circle';
+            resIcon.className = 'material-symbols-outlined text-[18px] text-deep-teal shrink-0 mt-0.5';
+            resHeading.textContent = 'User Confirmed Resolution';
+            resDesc.textContent = 'Requester confirmed on ' + (d.confirmedAt || 'record') + '. You may now mark this ticket as Resolved.';
+            reqConfirmBtn.classList.add('hidden');
+            markResolvedBtn.disabled = false;
+            markResolvedBtn.textContent = 'Mark as Resolved';
+            markResolvedBtn.className = 'w-full min-h-10 px-3.5 py-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors duration-state-change';
+          } else {
+            resIcon.textContent = 'info';
+            resIcon.className = 'material-symbols-outlined text-[18px] text-light-info shrink-0 mt-0.5';
+            resHeading.textContent = 'User Confirmation Required';
+            resDesc.textContent = 'Once addressed, set status to Awaiting User Confirmation. Mark as Resolved is enabled only after the user confirms.';
+            markResolvedBtn.disabled = true;
+            markResolvedBtn.textContent = 'Mark as Resolved (Requires User Confirmation)';
+            markResolvedBtn.className = 'w-full min-h-10 px-3.5 py-2 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm cursor-not-allowed';
+          }
+        }
+      }
+
+      // Send Reply
+      document.getElementById('send-reply-btn').addEventListener('click', function () {
+        const input = document.getElementById('reply-input');
+        const err = document.getElementById('reply-error');
+        const text = input.value.trim();
+        if (!text) {
+          err.classList.remove('hidden');
+          return;
+        }
+        err.classList.add('hidden');
+        currentData.messages.push({
+          sender: 'admin',
+          author: 'Amina Rahman (Admin)',
+          time: '12 Dec 2026, 08:35 AM',
+          text: text
+        });
+        currentData.updated = '12 Dec 2026, 08:35 AM';
+        if (currentData.status === 'Open') {
+          currentData.status = 'In Progress';
+          currentData.tone = 'neutral';
+        }
+        input.value = '';
+        render();
+      });
+
+      // Add Internal Note
+      document.getElementById('add-note-btn').addEventListener('click', function () {
+        const input = document.getElementById('internal-note-input');
+        const err = document.getElementById('note-error');
+        const text = input.value.trim();
+        if (!text) {
+          err.classList.remove('hidden');
+          return;
+        }
+        err.classList.add('hidden');
+        currentData.notes.push({
+          author: 'Amina Rahman',
+          time: '12 Dec 2026, 08:35 AM',
+          text: text
+        });
+        input.value = '';
+        render();
+      });
+
+      // Update Status
+      document.getElementById('update-status-btn').addEventListener('click', function () {
+        const st = document.getElementById('status-select').value;
+        currentData.status = st;
+        currentData.tone = toneForStatus(st);
+        currentData.updated = '12 Dec 2026, 08:35 AM';
+        render();
+      });
+
+      // Request User Confirmation
+      document.getElementById('request-confirm-btn').addEventListener('click', function () {
+        currentData.status = 'Awaiting User Confirmation';
+        currentData.tone = 'info';
+        currentData.updated = '12 Dec 2026, 08:35 AM';
+        render();
+      });
+
+      // Mark as Resolved (only when userConfirmed === true)
+      document.getElementById('mark-resolved-btn').addEventListener('click', function () {
+        if (!currentData.userConfirmed) return;
+        currentData.status = 'Resolved';
+        currentData.tone = 'success';
+        currentData.updated = '12 Dec 2026, 08:35 AM';
+        render();
+      });
+
+      // State Previewer
+      const viewContent = document.getElementById('view-content');
+      const viewLoading = document.getElementById('view-loading');
+      const viewError = document.getElementById('view-error');
+
+      function setState(st) {
+        document.querySelectorAll('.state-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-state') === st;
+          btn.className = active
+            ? 'state-btn px-2.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm'
+            : 'state-btn px-2.5 py-1.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm';
+        });
+
+        viewContent.classList.add('hidden');
+        viewLoading.classList.add('hidden');
+        viewError.classList.add('hidden');
+
+        if (st === 'loading') {
+          viewLoading.classList.remove('hidden');
+        } else if (st === 'error') {
+          viewError.classList.remove('hidden');
+        } else {
+          currentData = JSON.parse(JSON.stringify(SCENARIOS[st]));
+          viewContent.classList.remove('hidden');
+          render();
+        }
+      }
+
+      document.querySelectorAll('.state-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setState(btn.getAttribute('data-state'));
+        });
+      });
+
+      document.getElementById('retry-btn').addEventListener('click', function () {
+        setState('ongoing');
+      });
+
+      // Mobile Sidebar Drawer
+      const sidebar = document.getElementById('admin-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-sidebar-btn').addEventListener('click', function () {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      });
+      function closeDrawer() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      document.getElementById('close-sidebar-btn').addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

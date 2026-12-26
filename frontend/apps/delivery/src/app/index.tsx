@@ -1,13 +1,11 @@
-/**
- * Delivery App Entry Screen Route
- * 
- * Initial route of the delivery app that renders the delivery partner login flow.
- */
-
 import React from 'react';
-import { DeliveryLoginScreen } from '../features/auth';
+import { Text, View } from 'react-native';
 
 export default function Index() {
-  return <DeliveryLoginScreen />;
+  return (
+    <View className="flex-1 items-center justify-center bg-white">
+      <Text className="text-lg font-semibold text-zinc-900">Lahm Delivery</Text>
+    </View>
+  );
 }
 

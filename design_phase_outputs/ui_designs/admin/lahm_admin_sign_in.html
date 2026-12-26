@@ -1,0 +1,369 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Admin — Sign In (ADM-AUTH-001)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col justify-between p-4 md:p-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Minimal Bar with Preview State Switcher -->
+    <header class="w-full max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span data-design-text-token="brand-wordmark" class="font-brand text-brand-wordmark text-light-primary">Lahm</span>
+        <span data-design-text-token="label-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">Admin Web</span>
+      </div>
+
+      <div role="group" aria-label="Preview authentication states" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-md bg-light-surface border border-light-outline-variant">
+        <button type="button" data-state="default" class="state-btn px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Default</button>
+        <button type="button" data-state="expired" class="state-btn px-2.5 py-1 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm">Session Expired</button>
+        <button type="button" data-state="invalid" class="state-btn px-2.5 py-1 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm">Invalid Credentials</button>
+        <button type="button" data-state="denied" class="state-btn px-2.5 py-1 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm">Access Denied</button>
+        <button type="button" data-state="server_error" class="state-btn px-2.5 py-1 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm">Server Error</button>
+        <button type="button" data-state="loading" class="state-btn px-2.5 py-1 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm">Loading</button>
+        <button type="button" data-state="success" class="state-btn px-2.5 py-1 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm">Signed In</button>
+      </div>
+    </header>
+
+    <!-- Centered Authentication Panel -->
+    <main class="w-full max-w-md mx-auto my-8">
+      <div class="rounded-md bg-light-surface border border-light-outline-variant p-6 md:p-8 flex flex-col gap-6">
+
+        <!-- Restricted Portal Notice -->
+        <div class="flex flex-col gap-2">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant self-start">
+            <span class="material-symbols-outlined text-[16px] text-deep-teal" aria-hidden="true">shield_lock</span>
+            <span class="font-label text-label-sm text-deep-teal">Restricted Administrator Portal</span>
+          </div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Sign in to Lahm Admin</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Authorized Lahm administrators only. Access and session permissions are enforced by the backend.
+          </p>
+        </div>
+
+        <!-- Session Expired Banner -->
+        <div id="banner-expired" role="status" class="hidden rounded bg-light-surface-container-low border border-light-warning p-3.5 flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-light-warning shrink-0 mt-0.5" aria-hidden="true">schedule</span>
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-light-on-surface">Session expired</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Your administrator session has ended. Sign in again to continue.</span>
+          </div>
+        </div>
+
+        <!-- Auth Error Banner (Non-leaking) -->
+        <div id="banner-error" role="alert" class="hidden rounded bg-light-surface-container-low border border-light-error p-3.5 flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-light-error shrink-0 mt-0.5" aria-hidden="true">error_outline</span>
+          <div class="flex flex-col gap-0.5">
+            <span id="banner-error-title" class="font-label text-label-sm text-light-error">Unable to sign in</span>
+            <span id="banner-error-desc" class="font-body text-body-sm text-light-on-surface-variant">Check your email and password and try again.</span>
+          </div>
+        </div>
+
+        <!-- Successful Sign-In Panel -->
+        <div id="panel-success" class="hidden flex flex-col gap-4">
+          <div class="rounded bg-light-surface-container-low border border-light-primary p-4 flex items-start gap-3">
+            <span class="material-symbols-outlined text-[20px] text-deep-teal shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-deep-teal">Authentication verified</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Your administrator session is active. Proceed to the Operations Dashboard.</span>
+            </div>
+          </div>
+          <a href="../admin-dashboard/AdminDashboard.html" class="w-full min-h-11 px-4 py-2.5 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change">
+            <span>Go to Operations Dashboard</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <!-- Sign-In Form -->
+        <form id="signin-form" novalidate class="flex flex-col gap-4">
+
+          <!-- Email Address -->
+          <div class="flex flex-col gap-1.5">
+            <label for="email-input" class="font-label text-label-sm text-light-on-surface">Email address</label>
+            <input id="email-input" type="email" autocomplete="username" required placeholder="admin@lahm.in" class="h-11 px-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <p id="err-email" class="hidden font-body text-body-sm text-light-error">Enter a valid administrator email address.</p>
+          </div>
+
+          <!-- Password + Show/Hide Control -->
+          <div class="flex flex-col gap-1.5">
+            <label for="password-input" class="font-label text-label-sm text-light-on-surface">Password</label>
+            <div class="relative">
+              <input id="password-input" type="password" autocomplete="current-password" required placeholder="Enter your password" class="w-full h-11 pl-3 pr-11 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button id="toggle-password-btn" type="button" aria-label="Show password" aria-pressed="false" class="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 inline-flex items-center justify-center rounded hover:bg-light-surface-container text-light-on-surface-variant">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-[19px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <p id="err-password" class="hidden font-body text-body-sm text-light-error">Password is required.</p>
+          </div>
+
+          <!-- Primary Sign In Button -->
+          <button id="signin-btn" type="submit" class="mt-1 w-full min-h-11 px-4 py-2.5 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change">
+            <span id="signin-spinner" class="hidden material-symbols-outlined text-[18px] animate-spin" aria-hidden="true">progress_activity</span>
+            <span id="signin-btn-label">Sign In</span>
+          </button>
+
+          <p class="font-body text-body-sm text-light-on-surface-variant text-center pt-1">
+            Administrator accounts are provisioned internally. Public registration is not available.
+          </p>
+        </form>
+
+      </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="w-full max-w-5xl mx-auto text-center">
+      <p class="font-body text-body-sm text-light-on-surface-variant">
+        Lahm Admin Web · Session security enforced by backend authentication
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('signin-form');
+      const emailInput = document.getElementById('email-input');
+      const passwordInput = document.getElementById('password-input');
+      const errEmail = document.getElementById('err-email');
+      const errPassword = document.getElementById('err-password');
+      const toggleBtn = document.getElementById('toggle-password-btn');
+      const toggleIcon = document.getElementById('toggle-password-icon');
+      const signinBtn = document.getElementById('signin-btn');
+      const signinSpinner = document.getElementById('signin-spinner');
+      const signinLabel = document.getElementById('signin-btn-label');
+
+      const bannerExpired = document.getElementById('banner-expired');
+      const bannerError = document.getElementById('banner-error');
+      const bannerErrorTitle = document.getElementById('banner-error-title');
+      const bannerErrorDesc = document.getElementById('banner-error-desc');
+      const panelSuccess = document.getElementById('panel-success');
+
+      // Show / Hide Password
+      toggleBtn.addEventListener('click', function () {
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        toggleIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        toggleBtn.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+      });
+
+      function clearFieldErrors() {
+        errEmail.classList.add('hidden');
+        errPassword.classList.add('hidden');
+      }
+
+      function setLoading(isLoading) {
+        signinBtn.disabled = isLoading;
+        emailInput.disabled = isLoading;
+        passwordInput.disabled = isLoading;
+        signinSpinner.classList.toggle('hidden', !isLoading);
+        signinLabel.textContent = isLoading ? 'Signing in...' : 'Sign In';
+        signinBtn.classList.toggle('opacity-80', isLoading);
+        signinBtn.classList.toggle('cursor-wait', isLoading);
+      }
+
+      function applyState(st) {
+        document.querySelectorAll('.state-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-state') === st;
+          btn.className = active
+            ? 'state-btn px-2.5 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm'
+            : 'state-btn px-2.5 py-1 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm';
+        });
+
+        clearFieldErrors();
+        bannerExpired.classList.add('hidden');
+        bannerError.classList.add('hidden');
+        panelSuccess.classList.add('hidden');
+        form.classList.remove('hidden');
+        setLoading(false);
+
+        if (st === 'expired') {
+          bannerExpired.classList.remove('hidden');
+        } else if (st === 'invalid') {
+          emailInput.value = 'amina.rahman@lahm.in';
+          passwordInput.value = '••••••••••••';
+          bannerErrorTitle.textContent = 'Unable to sign in';
+          bannerErrorDesc.textContent = 'Check your email and password and try again.';
+          bannerError.classList.remove('hidden');
+        } else if (st === 'denied') {
+          emailInput.value = 'former.admin@lahm.in';
+          passwordInput.value = '••••••••••••';
+          bannerErrorTitle.textContent = 'Access denied';
+          bannerErrorDesc.textContent = 'Administrator access is not active for this account. Contact your platform administrator.';
+          bannerError.classList.remove('hidden');
+        } else if (st === 'server_error') {
+          emailInput.value = 'amina.rahman@lahm.in';
+          passwordInput.value = '••••••••••••';
+          bannerErrorTitle.textContent = 'Authentication unavailable';
+          bannerErrorDesc.textContent = 'The authentication service is temporarily unavailable. Please try again shortly.';
+          bannerError.classList.remove('hidden');
+        } else if (st === 'loading') {
+          emailInput.value = 'amina.rahman@lahm.in';
+          passwordInput.value = '••••••••••••';
+          setLoading(true);
+        } else if (st === 'success') {
+          form.classList.add('hidden');
+          panelSuccess.classList.remove('hidden');
+        }
+      }
+
+      document.querySelectorAll('.state-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyState(btn.getAttribute('data-state'));
+        });
+      });
+
+      [emailInput, passwordInput].forEach(function (el) {
+        el.addEventListener('input', clearFieldErrors);
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearFieldErrors();
+        bannerError.classList.add('hidden');
+
+        const email = emailInput.value.trim();
+        const pwd = passwordInput.value;
+        let valid = true;
+
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          errEmail.classList.remove('hidden');
+          valid = false;
+        }
+        if (!pwd) {
+          errPassword.classList.remove('hidden');
+          valid = false;
+        }
+        if (!valid) return;
+
+        setLoading(true);
+        setTimeout(function () {
+          applyState('success');
+        }, 500);
+      });
+    })();
+  </script>
+
+
+</body></html>

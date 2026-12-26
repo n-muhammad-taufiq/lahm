@@ -1,0 +1,700 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Admin — Partner Deposits (ADM-DEPOSIT-001)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-light-on-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex bg-light-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar Navigation (Matches ADM-DASH-001) -->
+    <aside id="admin-sidebar" aria-label="Admin navigation" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-light-surface border-r border-light-outline-variant flex flex-col transform -translate-x-full transition-transform duration-surface-enter ease-surface-enter lg:static lg:translate-x-0 lg:shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-16 px-5 flex items-center justify-between border-b border-light-outline-variant shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span data-design-text-token="brand-wordmark" class="font-brand text-brand-wordmark text-light-primary">Lahm</span>
+          <span data-design-text-token="label-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Admin</span>
+        </div>
+        <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded hover:bg-light-surface-container-low text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body-md">Dashboard</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Onboarding</span>
+        </div>
+        <a href="../admin-merchant-applications/MerchantApplications.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">storefront</span>
+            <span data-design-text-token="body-md">Merchant Applications</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm tabular-nums">7</span>
+        </a>
+        <a href="../admin-partner-applications/PartnerApplications.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">badge</span>
+            <span data-design-text-token="body-md">Delivery Partner Applications</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm tabular-nums">12</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Directory</span>
+        </div>
+        <a href="#merchants" data-nav-dest="ADM-MER-DIR-001" data-nav-label="Merchants" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">store</span>
+          <span data-design-text-token="body-md">Merchants</span>
+        </a>
+        <a href="#delivery-partners" data-nav-dest="ADM-DLV-001" data-nav-label="Delivery Partners" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">two_wheeler</span>
+          <span data-design-text-token="body-md">Delivery Partners</span>
+        </a>
+        <a href="#customers" data-nav-dest="ADM-USER-001" data-nav-label="Customers" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">group</span>
+          <span data-design-text-token="body-md">Customers</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Operations</span>
+        </div>
+        <a href="../admin-orders/Orders.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="body-md">Orders</span>
+        </a>
+        <a href="../admin-live-deliveries/LiveDeliveries.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">local_shipping</span>
+          <span data-design-text-token="body-md">Live Deliveries</span>
+        </a>
+        <a href="#returns" data-nav-dest="ADM-RETURN-001" data-nav-label="Returns" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">assignment_return</span>
+          <span data-design-text-token="body-md">Returns</span>
+        </a>
+        <a href="#support" data-nav-dest="ADM-SUPPORT-001" data-nav-label="Support" class="nav-item flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="body-md">Support</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">18</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Finance</span>
+        </div>
+        <a href="#refunds" data-nav-dest="ADM-REFUND-001" data-nav-label="Refunds" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">currency_rupee</span>
+          <span data-design-text-token="body-md">Refunds</span>
+        </a>
+        <a href="#partner-deposits" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">account_balance_wallet</span>
+          <span data-design-text-token="label-sm">Partner Deposits</span>
+        </a>
+        <a href="#merchant-settlements" data-nav-dest="ADM-SETTLE-001" data-nav-label="Merchant Settlements" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">payments</span>
+          <span data-design-text-token="body-md">Merchant Settlements</span>
+        </a>
+        <a href="#partner-payouts" data-nav-dest="ADM-PAYOUT-001" data-nav-label="Partner Payouts" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">account_balance</span>
+          <span data-design-text-token="body-md">Partner Payouts</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Platform</span>
+        </div>
+        <a href="#service-areas" data-nav-dest="ADM-AREA-001" data-nav-label="Service Areas" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">location_on</span>
+          <span data-design-text-token="body-md">Service Areas</span>
+        </a>
+        <a href="#audit-log" data-nav-dest="ADM-AUDIT-001" data-nav-label="Audit Log" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">history</span>
+          <span data-design-text-token="body-md">Audit Log</span>
+        </a>
+        <a href="#settings" data-nav-dest="ADM-SETTINGS-001" data-nav-label="Settings" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">settings</span>
+          <span data-design-text-token="body-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-light-outline-variant px-4 md:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded hover:bg-light-surface-container-low text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-3 min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface min-w-0 truncate">Partner Deposits</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" class="hidden md:flex items-center gap-2 w-56 xl:w-72 h-10 px-3 rounded-md bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search orders, merchants, tickets..." aria-label="Global search" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          </div>
+
+          <button type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="absolute top-1.5 right-1.5 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </button>
+
+          <div class="relative">
+            <button id="account-menu-btn" type="button" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-2.5 h-11 pl-1.5 pr-3 rounded-full hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-deep-teal text-light-on-primary font-label text-label-sm">AR</span>
+              <span class="hidden sm:flex flex-col items-start text-left">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Amina Rahman</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-tight">Operations Admin</span>
+              </span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="account-menu-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-md bg-light-surface border border-light-outline-variant py-1.5 z-30 shadow-sm">
+              <div class="px-4 py-2 border-b border-light-outline-variant">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">amina.rahman@lahm.in</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Chennai Central Ops</p>
+              </div>
+              <a href="#settings" data-nav-dest="ADM-SETTINGS-001" data-nav-label="Settings" class="nav-item flex items-center gap-2.5 px-4 py-2 font-body text-body-md text-light-on-surface hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">settings</span>
+                <span data-design-text-token="body-md">Account Settings</span>
+              </a>
+              <button type="button" class="w-full flex items-center gap-2.5 px-4 py-2 font-body text-body-md text-light-error hover:bg-light-surface-container-low text-left">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                <span data-design-text-token="body-md">Sign out</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Operational Workspace -->
+      <main class="flex-1 p-4 md:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- Destination Preview Banner -->
+        <div id="route-notice" class="hidden px-4 py-3 rounded-md bg-light-surface border border-light-primary/30 flex items-center justify-between gap-4" role="status">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-deep-teal" aria-hidden="true">info</span>
+            <p id="route-notice-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface"></p>
+          </div>
+          <button id="dismiss-route-notice" type="button" aria-label="Dismiss notice" class="text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Page Header -->
+        <section class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-3">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Partner Deposits</h2>
+              <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm tabular-nums">3 Awaiting Verification</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Tracks delivery partner deposits submitted for verification (illustrative sample records, not actual Lahm transactions).
+            </p>
+          </div>
+
+          <!-- Representative Visual State Switcher -->
+          <div role="group" aria-label="Deposit queue state preview" class="inline-flex flex-wrap items-center gap-0.5 p-1 rounded-md bg-light-surface border border-light-outline-variant self-start xl:self-auto">
+            <button type="button" data-state-btn="default" class="state-btn px-2.5 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">All</button>
+            <button type="button" data-state-btn="awaiting" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Awaiting</button>
+            <button type="button" data-state-btn="partially" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Partially Verified</button>
+            <button type="button" data-state-btn="disputed" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Disputed</button>
+            <button type="button" data-state-btn="verified" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Verified</button>
+            <button type="button" data-state-btn="empty_search" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Empty Search</button>
+            <button type="button" data-state-btn="loading" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Loading</button>
+            <button type="button" data-state-btn="error" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Error</button>
+          </div>
+        </section>
+
+        <!-- MAIN QUEUE VIEW -->
+        <div id="view-main" class="flex flex-col gap-5">
+
+          <!-- 4 Summary Metrics -->
+          <section aria-label="Deposit status summary" class="grid grid-cols-2 lg:grid-cols-4 gap-3 items-stretch">
+            <button type="button" data-metric-status="Awaiting Verification" class="metric-card text-left rounded-md bg-light-surface border border-light-outline-variant hover:border-light-primary p-4 flex flex-col justify-between gap-2 transition-colors duration-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Awaiting Verification</span>
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">3</span>
+                <span class="px-2 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm whitespace-nowrap">Pending</span>
+              </div>
+            </button>
+            <button type="button" data-metric-status="Partially Verified" class="metric-card text-left rounded-md bg-light-surface border border-light-outline-variant hover:border-light-primary p-4 flex flex-col justify-between gap-2 transition-colors duration-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Partially Verified</span>
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">1</span>
+                <span class="px-2 py-0.5 rounded-full bg-light-info text-light-on-info font-label text-label-sm whitespace-nowrap">Partial</span>
+              </div>
+            </button>
+            <button type="button" data-metric-status="Disputed" class="metric-card text-left rounded-md bg-light-surface border border-light-outline-variant hover:border-light-primary p-4 flex flex-col justify-between gap-2 transition-colors duration-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Disputed</span>
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-error tabular-nums">1</span>
+                <span class="px-2 py-0.5 rounded-full bg-light-error text-light-on-error font-label text-label-sm whitespace-nowrap">Attention</span>
+              </div>
+            </button>
+            <button type="button" data-metric-status="Verified" class="metric-card text-left rounded-md bg-light-surface border border-light-outline-variant hover:border-light-primary p-4 flex flex-col justify-between gap-2 transition-colors duration-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Verified</span>
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">3</span>
+                <span class="px-2 py-0.5 rounded-full bg-light-success text-light-on-success font-label text-label-sm whitespace-nowrap">Completed</span>
+              </div>
+            </button>
+          </section>
+
+          <!-- Search and Filters -->
+          <section aria-label="Search and filter deposits" class="rounded-md bg-light-surface border border-light-outline-variant p-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+              <div class="flex flex-col gap-1">
+                <label for="search-partner" class="font-label text-label-sm text-light-on-surface">Delivery Partner</label>
+                <input id="search-partner" type="search" placeholder="Partner name..." class="h-10 px-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="search-user-id" class="font-label text-label-sm text-light-on-surface">Partner User ID</label>
+                <input id="search-user-id" type="search" placeholder="e.g. DP-1042" class="h-10 px-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="search-ref" class="font-label text-label-sm text-light-on-surface">Deposit Reference</label>
+                <input id="search-ref" type="search" placeholder="e.g. DEP-9041" class="h-10 px-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="filter-status" class="font-label text-label-sm text-light-on-surface">Deposit Status</label>
+                <select id="filter-status" class="h-10 px-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value>All statuses</option>
+                  <option value="Awaiting Verification">Awaiting Verification</option>
+                  <option value="Partially Verified">Partially Verified</option>
+                  <option value="Disputed">Disputed</option>
+                  <option value="Verified">Verified</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="filter-date" class="font-label text-label-sm text-light-on-surface">Submission Date</label>
+                <select id="filter-date" class="h-10 px-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value>All dates</option>
+                  <option value="10 Dec 2026">10 Dec 2026</option>
+                  <option value="09 Dec 2026">09 Dec 2026</option>
+                  <option value="08 Dec 2026">08 Dec 2026</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="filter-method" class="font-label text-label-sm text-light-on-surface">Deposit Method</label>
+                <select id="filter-method" class="h-10 px-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value>All methods</option>
+                  <option value="UPI Transfer">UPI Transfer</option>
+                  <option value="Bank Transfer / NEFT">Bank Transfer / NEFT</option>
+                  <option value="Cash Deposit Slip">Cash Deposit Slip</option>
+                </select>
+              </div>
+            </div>
+            <div class="mt-3 pt-3 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+              <span id="showing-count-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Showing 8 of 8 deposits</span>
+              <button id="clear-filters-btn" type="button" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_alt_off</span>
+                <span>Clear filters</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 9-Column Deposit Table -->
+          <section aria-label="Partner deposits table" class="rounded-md bg-light-surface border border-light-outline-variant overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <th scope="col" class="pl-4 pr-2.5 py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Deposit Ref</th>
+                    <th scope="col" class="px-2.5 py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Delivery Partner</th>
+                    <th scope="col" class="px-2.5 py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Partner ID</th>
+                    <th scope="col" class="px-2.5 py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Date</th>
+                    <th scope="col" class="px-2.5 py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Method</th>
+                    <th scope="col" class="px-2.5 py-3 font-label text-label-sm text-light-on-surface-variant text-right whitespace-nowrap">Submitted</th>
+                    <th scope="col" class="px-2.5 py-3 font-label text-label-sm text-light-on-surface-variant text-right whitespace-nowrap">Verified</th>
+                    <th scope="col" class="px-2.5 py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Status</th>
+                    <th scope="col" class="pl-2.5 pr-4 py-3 font-label text-label-sm text-light-on-surface-variant text-right whitespace-nowrap">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="deposits-tbody" class="divide-y divide-light-outline-variant">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Empty Search Results -->
+            <div id="empty-search-panel" class="hidden p-10 flex flex-col items-center justify-center text-center gap-2.5">
+              <span class="material-symbols-outlined text-[32px] text-light-on-surface-variant" aria-hidden="true">search_off</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">No deposits match your search</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant max-w-md">
+                Clear or adjust your partner name, user ID, deposit reference, date, method, or status filters.
+              </p>
+              <button id="empty-clear-btn" type="button" class="mt-1 min-h-10 px-4 py-2 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+                Clear filters
+              </button>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- LOADING STATE -->
+        <div id="view-loading" class="hidden flex flex-col gap-5" aria-busy="true" aria-label="Loading partner deposits">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="h-20 rounded-md bg-light-surface border border-light-outline-variant animate-pulse"></div>
+            <div class="h-20 rounded-md bg-light-surface border border-light-outline-variant animate-pulse"></div>
+            <div class="h-20 rounded-md bg-light-surface border border-light-outline-variant animate-pulse"></div>
+            <div class="h-20 rounded-md bg-light-surface border border-light-outline-variant animate-pulse"></div>
+          </div>
+          <div class="h-96 rounded-md bg-light-surface border border-light-outline-variant animate-pulse"></div>
+        </div>
+
+        <!-- ERROR STATE -->
+        <div id="view-error" class="hidden rounded-md bg-light-surface border border-light-error p-8 flex flex-col items-center justify-center text-center gap-4">
+          <span class="material-symbols-outlined text-[36px] text-light-error" aria-hidden="true">error_outline</span>
+          <div class="flex flex-col gap-1 max-w-md">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Unable to load partner deposits</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Partner deposit records could not be retrieved right now. Retry loading to continue verification.
+            </p>
+          </div>
+          <button id="retry-btn" type="button" class="inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span>Retry</span>
+          </button>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DEPOSITS = [
+        { ref: 'DEP-9041', balanceType: 'COD Collection Balance', partner: 'Bilal Ahmed', userId: 'DP-1042', date: '10 Dec 2026', method: 'UPI Transfer', submitted: '₹4,250', verified: 'Unverified', status: 'Awaiting Verification', tone: 'warning' },
+        { ref: 'DEP-9039', balanceType: 'COD Collection Balance', partner: 'Imran Qureshi', userId: 'DP-1018', date: '10 Dec 2026', method: 'Cash Deposit Slip', submitted: '₹6,800', verified: 'Unverified', status: 'Awaiting Verification', tone: 'warning' },
+        { ref: 'DEP-9037', balanceType: 'UPI Collection Balance', partner: 'Karthik Subramanian', userId: 'DP-1091', date: '10 Dec 2026', method: 'UPI Transfer', submitted: '₹2,190', verified: 'Unverified', status: 'Awaiting Verification', tone: 'warning' },
+        { ref: 'DEP-9034', balanceType: 'COD Collection Balance', partner: 'Yusuf Ali', userId: 'DP-1025', date: '09 Dec 2026', method: 'Bank Transfer / NEFT', submitted: '₹5,500', verified: '₹4,900', status: 'Partially Verified', tone: 'info' },
+        { ref: 'DEP-9031', balanceType: 'COD Collection Balance', partner: 'Faizal Khan', userId: 'DP-1033', date: '09 Dec 2026', method: 'Cash Deposit Slip', submitted: '₹3,400', verified: '₹0', status: 'Disputed', tone: 'error' },
+        { ref: 'DEP-9028', balanceType: 'COD Collection Balance', partner: 'Bilal Ahmed', userId: 'DP-1042', date: '09 Dec 2026', method: 'UPI Transfer', submitted: '₹3,920', verified: '₹3,920', status: 'Verified', tone: 'success' },
+        { ref: 'DEP-9022', balanceType: 'COD + UPI Collection', partner: 'Imran Qureshi', userId: 'DP-1018', date: '08 Dec 2026', method: 'Bank Transfer / NEFT', submitted: '₹7,150', verified: '₹7,150', status: 'Verified', tone: 'success' },
+        { ref: 'DEP-9019', balanceType: 'COD Collection Balance', partner: 'Yusuf Ali', userId: 'DP-1025', date: '08 Dec 2026', method: 'UPI Transfer', submitted: '₹2,840', verified: '₹2,840', status: 'Verified', tone: 'success' }
+      ];
+
+      const sPartner = document.getElementById('search-partner');
+      const sUserId = document.getElementById('search-user-id');
+      const sRef = document.getElementById('search-ref');
+      const fStatus = document.getElementById('filter-status');
+      const fDate = document.getElementById('filter-date');
+      const fMethod = document.getElementById('filter-method');
+
+      function badgeTone(tone) {
+        if (tone === 'success') return 'bg-light-success text-light-on-success';
+        if (tone === 'warning') return 'bg-light-warning text-light-on-warning';
+        if (tone === 'error') return 'bg-light-error text-light-on-error';
+        if (tone === 'info') return 'bg-light-info text-light-on-info';
+        return 'bg-light-surface-container text-light-on-surface';
+      }
+
+      function getFiltered() {
+        const qp = sPartner.value.trim().toLowerCase();
+        const qu = sUserId.value.trim().toLowerCase();
+        const qr = sRef.value.trim().toLowerCase();
+        const fs = fStatus.value;
+        const fd = fDate.value;
+        const fm = fMethod.value;
+
+        return DEPOSITS.filter(function (d) {
+          if (qp && d.partner.toLowerCase().indexOf(qp) === -1) return false;
+          if (qu && d.userId.toLowerCase().indexOf(qu) === -1) return false;
+          if (qr && d.ref.toLowerCase().indexOf(qr) === -1) return false;
+          if (fs && d.status !== fs) return false;
+          if (fd && d.date !== fd) return false;
+          if (fm && d.method !== fm) return false;
+          return true;
+        });
+      }
+
+      function renderTable() {
+        const list = getFiltered();
+        document.getElementById('showing-count-text').textContent = 'Showing ' + list.length + ' of ' + DEPOSITS.length + ' sample deposits';
+
+        const tbody = document.getElementById('deposits-tbody');
+        const emptyPanel = document.getElementById('empty-search-panel');
+
+        if (list.length === 0) {
+          tbody.innerHTML = '';
+          emptyPanel.classList.remove('hidden');
+          return;
+        }
+        emptyPanel.classList.add('hidden');
+
+        tbody.innerHTML = list.map(function (d) {
+          return '<tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">' +
+            '<td class="pl-4 pr-2.5 py-3">' +
+              '<p class="font-mono text-mono-md text-light-on-surface tabular-nums">' + d.ref + '</p>' +
+              '<p class="font-body text-body-sm text-light-on-surface-variant">' + d.balanceType + '</p>' +
+            '</td>' +
+            '<td class="px-2.5 py-3 font-label text-label-sm text-light-on-surface">' + d.partner + '</td>' +
+            '<td class="px-2.5 py-3 font-mono text-mono-md text-light-on-surface-variant tabular-nums whitespace-nowrap">' + d.userId + '</td>' +
+            '<td class="px-2.5 py-3 font-body text-body-sm text-light-on-surface tabular-nums whitespace-nowrap">' + d.date + '</td>' +
+            '<td class="px-2.5 py-3 font-body text-body-sm text-light-on-surface">' + d.method + '</td>' +
+            '<td class="px-2.5 py-3 font-label text-label-sm text-light-on-surface text-right tabular-nums whitespace-nowrap">' + d.submitted + '</td>' +
+            '<td class="px-2.5 py-3 font-body text-body-sm ' + (d.verified === 'Unverified' ? 'text-light-on-surface-variant' : 'text-light-on-surface font-label') + ' text-right tabular-nums whitespace-nowrap">' + d.verified + '</td>' +
+            '<td class="px-2.5 py-3">' +
+              '<span class="inline-flex items-center px-2 py-0.5 rounded-full font-label text-label-sm whitespace-nowrap ' + badgeTone(d.tone) + '">' + d.status + '</span>' +
+            '</td>' +
+            '<td class="pl-2.5 pr-4 py-3 text-right">' +
+              '<button type="button" data-review-ref="' + d.ref + '" class="review-deposit-btn inline-flex items-center gap-1 min-h-9 px-2.5 py-1.5 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-deep-teal font-label text-label-sm whitespace-nowrap">' +
+                '<span>Review Deposit</span>' +
+                '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>' +
+              '</button>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+
+        tbody.querySelectorAll('.review-deposit-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const ref = btn.getAttribute('data-review-ref');
+            document.getElementById('route-notice-text').textContent =
+              'Review Deposit for ' + ref + ' links to ADM-DEPOSIT-002 (Deposit Verification & Dispute Resolution), which is outside the scope of this prompt.';
+            document.getElementById('route-notice').classList.remove('hidden');
+          });
+        });
+      }
+
+      function clearFilters() {
+        sPartner.value = '';
+        sUserId.value = '';
+        sRef.value = '';
+        fStatus.value = '';
+        fDate.value = '';
+        fMethod.value = '';
+        renderTable();
+      }
+
+      [sPartner, sUserId, sRef].forEach(function (inp) { inp.addEventListener('input', renderTable); });
+      [fStatus, fDate, fMethod].forEach(function (sel) { sel.addEventListener('change', renderTable); });
+      document.getElementById('clear-filters-btn').addEventListener('click', clearFilters);
+      document.getElementById('empty-clear-btn').addEventListener('click', clearFilters);
+
+      document.querySelectorAll('.metric-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          const st = card.getAttribute('data-metric-status');
+          fStatus.value = (fStatus.value === st) ? '' : st;
+          renderTable();
+        });
+      });
+
+      // State Switcher
+      const viewMain = document.getElementById('view-main');
+      const viewLoading = document.getElementById('view-loading');
+      const viewError = document.getElementById('view-error');
+      const stateBtns = document.querySelectorAll('.state-btn');
+
+      function setState(state) {
+        stateBtns.forEach(function (btn) {
+          const active = btn.getAttribute('data-state-btn') === state;
+          btn.className = active
+            ? 'state-btn px-2.5 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change'
+            : 'state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change';
+        });
+
+        viewMain.classList.add('hidden');
+        viewLoading.classList.add('hidden');
+        viewError.classList.add('hidden');
+
+        if (state === 'loading') {
+          viewLoading.classList.remove('hidden');
+          return;
+        }
+        if (state === 'error') {
+          viewError.classList.remove('hidden');
+          return;
+        }
+
+        viewMain.classList.remove('hidden');
+        clearFilters();
+
+        if (state === 'awaiting') fStatus.value = 'Awaiting Verification';
+        else if (state === 'partially') fStatus.value = 'Partially Verified';
+        else if (state === 'disputed') fStatus.value = 'Disputed';
+        else if (state === 'verified') fStatus.value = 'Verified';
+        else if (state === 'empty_search') sRef.value = 'DEP-9999';
+
+        renderTable();
+      }
+
+      stateBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setState(btn.getAttribute('data-state-btn'));
+        });
+      });
+      document.getElementById('retry-btn').addEventListener('click', function () { setState('default'); });
+
+      // Sidebar & Header
+      const sidebar = document.getElementById('admin-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-sidebar-btn').addEventListener('click', function () {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      });
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      document.getElementById('close-sidebar-btn').addEventListener('click', closeSidebar);
+      backdrop.addEventListener('click', closeSidebar);
+
+      const accountBtn = document.getElementById('account-menu-btn');
+      const accountDropdown = document.getElementById('account-menu-dropdown');
+      accountBtn.addEventListener('click', function () {
+        const isHidden = accountDropdown.classList.contains('hidden');
+        accountDropdown.classList.toggle('hidden');
+        accountBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      });
+
+      const routeNotice = document.getElementById('route-notice');
+      const routeNoticeText = document.getElementById('route-notice-text');
+      document.querySelectorAll('.nav-item').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          routeNoticeText.textContent = el.getAttribute('data-nav-label') + ' (' + el.getAttribute('data-nav-dest') + ') is outside the scope of ADM-DEPOSIT-001.';
+          routeNotice.classList.remove('hidden');
+        });
+      });
+      document.getElementById('dismiss-route-notice').addEventListener('click', function () {
+        routeNotice.classList.add('hidden');
+      });
+
+      setState('default');
+    })();
+  </script>
+
+
+</body></html>

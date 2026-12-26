@@ -1,0 +1,413 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm — Support &amp; Order Help</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-2.5">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../order-details/OrderDetails.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Order Details" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface truncate">
+              Support &amp; Help
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">
+              Order issues, returns &amp; tickets
+            </p>
+          </div>
+        </div>
+
+        <a href="../report-issue/ReportIssue.html" class="shrink-0 inline-flex items-center gap-1 min-h-10 px-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-sm">New issue</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-5 px-page-margin py-4 pb-8">
+
+      <!-- Selected Order Context -->
+      <section aria-labelledby="selected-order-heading" class="flex flex-col gap-2">
+        <h2 id="selected-order-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+          Help with your recent order
+        </h2>
+
+        <div class="p-3.5 rounded-md bg-light-surface-container-low flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <div class="flex items-center gap-2">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">#LHM-4821</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">• Food</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">
+                Cedar &amp; Hearth · Adyar
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                2 items • ₹380 • Delivered today
+              </span>
+            </div>
+            <a href="../order-details/OrderDetails.html" class="shrink-0 text-light-primary-hover font-label text-label-sm hover:underline">
+              <span data-design-text-token="label-sm">View order</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-light-outline-variant">
+            <a href="../report-issue/ReportIssue.html" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 rounded bg-light-surface border border-light-outline-variant hover:bg-light-surface-container text-light-primary-hover font-label text-label-sm transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">report_problem</span>
+              <span data-design-text-token="label-sm">Report order issue</span>
+            </a>
+            <a href="../report-issue/ReportIssue.html" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 rounded bg-light-surface border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-sm transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help_outline</span>
+              <span data-design-text-token="label-sm">General support</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Supported Issue Categories -->
+      <section aria-labelledby="categories-heading" class="flex flex-col gap-2">
+        <h2 id="categories-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+          Start a request by topic
+        </h2>
+        <div class="divide-y divide-light-outline-variant border-t border-b border-light-outline-variant">
+          <a href="../report-issue/ReportIssue.html" class="py-3 flex items-center justify-between gap-3 hover:bg-light-surface-container-low px-1 transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-light-primary-hover shrink-0" aria-hidden="true">receipt_long</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Order Issue</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Missing, damaged, or wrong items; clothing returns</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../report-issue/ReportIssue.html" class="py-3 flex items-center justify-between gap-3 hover:bg-light-surface-container-low px-1 transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-light-primary-hover shrink-0" aria-hidden="true">local_shipping</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Delivery Issue</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Delayed delivery, handover, or partner concern</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../report-issue/ReportIssue.html" class="py-3 flex items-center justify-between gap-3 hover:bg-light-surface-container-low px-1 transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-light-primary-hover shrink-0" aria-hidden="true">payments</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Payment Issue</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">COD or UPI collection question, refund status</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../report-issue/ReportIssue.html" class="py-3 flex items-center justify-between gap-3 hover:bg-light-surface-container-low px-1 transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-light-primary-hover shrink-0" aria-hidden="true">manage_accounts</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Account Issue &amp; Other</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Profile, saved addresses, or general questions</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Support Requests List -->
+      <section aria-labelledby="tickets-heading" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="tickets-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Your support requests
+          </h2>
+          <span id="tickets-count" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+            3 requests
+          </span>
+        </div>
+
+        <!-- Populated List -->
+        <div id="tickets-list" class="flex flex-col gap-3">
+
+          <!-- Ticket 1: Resolved — awaiting customer confirmation -->
+          <a href="../support-detail/SupportDetail.html" class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2 hover:bg-light-surface-container transition-colors">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">#SUP-2041</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Resolved</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                Missing item in Order #LHM-4821
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Order Issue • Cedar &amp; Hearth • Updated 25m ago
+              </span>
+            </div>
+            <div class="pt-2 border-t border-light-outline-variant flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-hover">
+                Confirmation required to close
+              </span>
+              <span class="material-symbols-outlined text-[18px] text-light-primary-hover" aria-hidden="true">chevron_right</span>
+            </div>
+          </a>
+
+          <!-- Ticket 2: In Progress — Clothing Return Request -->
+          <a href="../support-detail/SupportDetail.html" class="p-3.5 rounded-md bg-light-surface-container-low flex flex-col gap-2 hover:bg-light-surface-container transition-colors">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">#RET-1084</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-info text-light-on-info font-label text-label-sm">
+                <span data-design-text-token="label-sm">In Progress</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                Clothing return — Ivory Linen Abaya
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Order #LHM-4790 • Safa Atelier • Awaiting merchant review
+              </span>
+            </div>
+          </a>
+
+          <!-- Ticket 3: Closed -->
+          <a href="../support-detail/SupportDetail.html" class="p-3.5 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-2 hover:bg-light-surface-container-low transition-colors">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">#SUP-1988</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">
+                <span data-design-text-token="label-sm">Closed</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                Delivery address clarification
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Delivery Issue • Order #LHM-4712 • Confirmed closed
+              </span>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- Empty State -->
+        <div id="tickets-empty" class="hidden p-6 rounded-md bg-light-surface-container-low flex flex-col items-center text-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px] text-light-on-surface-variant" aria-hidden="true">support_agent</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              No support requests yet
+            </h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              If you have an issue with an order, delivery, or payment, you can raise a request anytime.
+            </p>
+          </div>
+          <a href="../report-issue/ReportIssue.html" class="inline-flex items-center justify-center min-h-[40px] px-4 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors">
+            <span data-design-text-token="label-sm">Report an issue</span>
+          </a>
+        </div>
+
+        <!-- Network / Loading Error State -->
+        <div id="tickets-error" class="hidden p-5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-3">
+          <span class="material-symbols-outlined text-[28px] text-light-error" aria-hidden="true">cloud_off</span>
+          <div class="flex flex-col gap-1">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Could not load support requests
+            </h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Check your internet connection and try again.
+            </p>
+          </div>
+          <button id="retry-tickets-btn" type="button" class="inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded bg-light-surface border border-light-outline-variant hover:bg-light-surface-container text-light-primary-hover font-label text-label-sm transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-sm">Retry</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- State Switcher for Design Review -->
+      <section aria-label="Preview list state" class="pt-2 border-t border-light-outline-variant flex flex-col gap-2">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Preview support list state
+        </span>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-view-state="list" class="view-chip shrink-0 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Active requests</button>
+          <button type="button" data-view-state="empty" class="view-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">No requests</button>
+          <button type="button" data-view-state="error" class="view-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Network error</button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var listEl = document.getElementById('tickets-list');
+      var emptyEl = document.getElementById('tickets-empty');
+      var errorEl = document.getElementById('tickets-error');
+      var countEl = document.getElementById('tickets-count');
+
+      function setViewState(state) {
+        listEl.classList.toggle('hidden', state !== 'list');
+        emptyEl.classList.toggle('hidden', state !== 'empty');
+        errorEl.classList.toggle('hidden', state !== 'error');
+        countEl.textContent = state === 'list' ? '3 requests' : (state === 'empty' ? '0 requests' : 'Unavailable');
+
+        document.querySelectorAll('.view-chip').forEach(function (chip) {
+          var active = chip.getAttribute('data-view-state') === state;
+          chip.className = active
+            ? 'view-chip shrink-0 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm'
+            : 'view-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant';
+        });
+      }
+
+      document.querySelectorAll('.view-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          setViewState(chip.getAttribute('data-view-state'));
+        });
+      });
+
+      document.getElementById('retry-tickets-btn').addEventListener('click', function () {
+        setViewState('list');
+      });
+    })();
+  </script>
+
+
+
+</body></html>

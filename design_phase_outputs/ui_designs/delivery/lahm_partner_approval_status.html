@@ -1,0 +1,379 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Partner — Approval Status</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../delivery-auth/DeliverySignIn.html" aria-label="Back to Sign In" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+            Application Status
+          </h1>
+          <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">
+            APP-LAHM-0419
+          </p>
+        </div>
+      </div>
+
+      <button id="refresh-status-btn" type="button" aria-label="Refresh approval status" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-primary-hover shrink-0 transition-colors">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">refresh</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-5 px-page-margin py-5 pb-6">
+
+      <!-- Network / API Failure Banner -->
+      <div id="status-error-banner" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex items-start justify-between gap-3" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">cloud_off</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Could not check status
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Check your internet connection and retry to fetch your latest approval status.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="setApprovalState(&#39;pending&#39;)" class="shrink-0 min-h-9 px-3 rounded bg-light-primary text-light-on-primary font-label text-label-sm">
+          Retry
+        </button>
+      </div>
+
+      <!-- Backend-Driven Status Card -->
+      <section id="status-main-card" class="p-5 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-4" aria-label="Application status details">
+        <div class="flex items-start gap-3">
+          <div id="status-icon-wrap" class="w-12 h-12 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
+            <span id="status-main-icon" class="material-symbols-outlined text-[24px] text-light-warning" aria-hidden="true">hourglass_top</span>
+          </div>
+          <div class="flex flex-col gap-1 min-w-0">
+            <span id="status-pill" class="self-start inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-warning">
+              Pending review
+            </span>
+            <h2 id="status-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+              Application submitted
+            </h2>
+            <p id="status-description" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Your registration and documents are being reviewed by Lahm Admin. Delivery operations unlock once your account is approved.
+            </p>
+          </div>
+        </div>
+
+        <!-- Reason / Details Box (for Rejected or Suspended) -->
+        <div id="status-reason-box" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex flex-col gap-1">
+          <span id="status-reason-title" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+            Review note
+          </span>
+          <p id="status-reason-body" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            Submitted identity document image was blurry and unreadable.
+          </p>
+        </div>
+
+        <!-- Approved Partner Profile Summary (only shown when Approved) -->
+        <div id="approved-profile-box" class="hidden pt-3 border-t border-light-outline-variant flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-3">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Partner name</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Karthik Rajan</span>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Partner ID</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">PARTNER-LAHM-0419</span>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mobile</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">+91 ••••• •4210</span>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Assigned zone</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Central Chennai</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Submission Summary (for Pending / Rejected) -->
+      <section id="submission-meta-card" class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2" aria-label="Submission details">
+        <div class="flex items-center justify-between gap-3">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Submitted on</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">09 Dec 2026, 08:02 AM</span>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Service city</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Chennai, Tamil Nadu</span>
+        </div>
+      </section>
+
+      <!-- Primary Contextual Actions -->
+      <div class="flex flex-col gap-2.5">
+        <!-- Pending Action -->
+        <a id="action-pending-docs" href="../delivery-documents/DeliveryDocuments.html" class="w-full min-h-12 px-4 rounded-md bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant font-label text-label-lg text-light-on-surface inline-flex items-center justify-center transition-colors">
+          View submitted documents
+        </a>
+
+        <!-- Approved Action -->
+        <a id="action-approved-dashboard" href="../delivery-dashboard/DeliveryDashboard.html" class="hidden w-full min-h-12 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+          <span>Continue to Partner Dashboard</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <!-- Rejected Action -->
+        <a id="action-rejected-resubmit" href="../delivery-documents/DeliveryDocuments.html" class="hidden w-full min-h-12 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+          <span>Update &amp; Resubmit Documents</span>
+        </a>
+
+        <!-- Suspended Action -->
+        <a id="action-suspended-support" href="../report-issue/ReportIssue.html" class="hidden w-full min-h-12 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">support_agent</span>
+          <span>Contact Partner Support</span>
+        </a>
+      </div>
+
+      <!-- Backend Status Preview Controls -->
+      <section class="pt-4 border-t border-light-outline-variant flex flex-col gap-2" aria-label="Approval status preview">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Preview backend status
+        </span>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="setApprovalState(&#39;pending&#39;)" data-approval-btn="pending" class="approval-btn min-h-9 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors">
+            Pending
+          </button>
+          <button type="button" onclick="setApprovalState(&#39;approved&#39;)" data-approval-btn="approved" class="approval-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors">
+            Approved
+          </button>
+          <button type="button" onclick="setApprovalState(&#39;rejected&#39;)" data-approval-btn="rejected" class="approval-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors">
+            Rejected
+          </button>
+          <button type="button" onclick="setApprovalState(&#39;suspended&#39;)" data-approval-btn="suspended" class="approval-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors">
+            Suspended
+          </button>
+          <button type="button" onclick="setApprovalState(&#39;error&#39;)" data-approval-btn="error" class="approval-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors">
+            Error
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function setApprovalState(state) {
+      const errorBanner = document.getElementById('status-error-banner');
+      const mainCard = document.getElementById('status-main-card');
+      const metaCard = document.getElementById('submission-meta-card');
+      const reasonBox = document.getElementById('status-reason-box');
+      const approvedBox = document.getElementById('approved-profile-box');
+
+      const btnPending = document.getElementById('action-pending-docs');
+      const btnApproved = document.getElementById('action-approved-dashboard');
+      const btnRejected = document.getElementById('action-rejected-resubmit');
+      const btnSuspended = document.getElementById('action-suspended-support');
+
+      errorBanner.classList.add('hidden');
+      mainCard.classList.remove('hidden');
+      metaCard.classList.remove('hidden');
+      reasonBox.classList.add('hidden');
+      approvedBox.classList.add('hidden');
+      btnPending.classList.add('hidden');
+      btnApproved.classList.add('hidden');
+      btnRejected.classList.add('hidden');
+      btnSuspended.classList.add('hidden');
+
+      const icon = document.getElementById('status-main-icon');
+      const pill = document.getElementById('status-pill');
+      const heading = document.getElementById('status-heading');
+      const desc = document.getElementById('status-description');
+
+      if (state === 'error') {
+        errorBanner.classList.remove('hidden');
+        mainCard.classList.add('hidden');
+        metaCard.classList.add('hidden');
+      } else if (state === 'pending') {
+        icon.textContent = 'hourglass_top';
+        icon.className = 'material-symbols-outlined text-[24px] text-light-warning';
+        pill.textContent = 'Pending review';
+        pill.className = 'self-start inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-warning';
+        heading.textContent = 'Application submitted';
+        desc.textContent = 'Your registration and documents are being reviewed by Lahm Admin. Delivery operations unlock once your account is approved.';
+        btnPending.classList.remove('hidden');
+      } else if (state === 'approved') {
+        icon.textContent = 'verified';
+        icon.className = 'material-symbols-outlined text-[24px] text-light-primary-hover';
+        pill.textContent = 'Approved';
+        pill.className = 'self-start inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary-hover';
+        heading.textContent = 'Your partner account is active';
+        desc.textContent = 'You are approved to receive delivery assignments in your registered Chennai service zone.';
+        approvedBox.classList.remove('hidden');
+        metaCard.classList.add('hidden');
+        btnApproved.classList.remove('hidden');
+      } else if (state === 'rejected') {
+        icon.textContent = 'cancel';
+        icon.className = 'material-symbols-outlined text-[24px] text-light-error';
+        pill.textContent = 'Rejected';
+        pill.className = 'self-start inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-error font-label text-label-sm text-light-error';
+        heading.textContent = 'Application requires updates';
+        desc.textContent = 'Your application could not be approved as submitted. Review the reason below and resubmit your documents.';
+        reasonBox.classList.remove('hidden');
+        document.getElementById('status-reason-title').textContent = 'Rejection reason';
+        document.getElementById('status-reason-body').textContent = 'Required Document 2 image was blurry and unreadable. Please upload a clear copy.';
+        btnRejected.classList.remove('hidden');
+      } else if (state === 'suspended') {
+        icon.textContent = 'block';
+        icon.className = 'material-symbols-outlined text-[24px] text-light-error';
+        pill.textContent = 'Suspended';
+        pill.className = 'self-start inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-error font-label text-label-sm text-light-error';
+        heading.textContent = 'Account suspended';
+        desc.textContent = 'Access to delivery assignments and operational features is currently paused by Lahm Admin.';
+        reasonBox.classList.remove('hidden');
+        document.getElementById('status-reason-title').textContent = 'Status explanation';
+        document.getElementById('status-reason-body').textContent = 'Account requires administrative verification before delivery operations can resume.';
+        metaCard.classList.add('hidden');
+        btnSuspended.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.approval-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-approval-btn') === state;
+        btn.className = active
+          ? 'approval-btn min-h-9 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors'
+          : 'approval-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors';
+      });
+    }
+
+    document.getElementById('refresh-status-btn').addEventListener('click', () => {
+      setApprovalState('pending');
+    });
+  </script>
+
+
+</body></html>

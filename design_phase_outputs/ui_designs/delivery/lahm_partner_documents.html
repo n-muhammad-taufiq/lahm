@@ -1,0 +1,423 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Partner — Documents</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header & Progress -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-3 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../delivery-onboarding/DeliveryRegistration.html" aria-label="Back to Registration" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+              Partner Documents
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Step 2 of 3 • Verification Uploads
+            </p>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary-hover shrink-0 tabular-nums">
+          2 / 3
+        </span>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden" role="progressbar" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100">
+        <div class="h-full w-2/3 bg-light-primary rounded-full"></div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-5 px-page-margin py-4 pb-6">
+
+      <!-- Upload / Network Error Banner -->
+      <div id="doc-error-banner" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex items-start justify-between gap-3" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">cloud_off</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Upload failed
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              The file could not be uploaded. Check your connection and retry.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="retryDocUpload()" class="shrink-0 min-h-9 px-3 rounded bg-light-primary text-light-on-primary font-label text-label-sm">
+          Retry
+        </button>
+      </div>
+
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+        Upload clear, readable copies for each required verification slot configured for your onboarding. Sensitive details are masked after submission.
+      </p>
+
+      <!-- Document Slots (Reflects backend-configured requirements) -->
+      <section class="flex flex-col gap-3" aria-label="Configured document slots">
+
+        <!-- Slot 1: Verified / Submitted -->
+        <div class="p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                Required Document 1
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Identity verification (configured by backend)
+              </span>
+            </div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary-hover shrink-0">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+              Submitted
+            </span>
+          </div>
+
+          <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-light-primary-hover shrink-0" aria-hidden="true">description</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface truncate">
+                id_front_back.pdf • 1.2 MB
+              </span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="openPreviewModal(&#39;Required Document 1&#39;, &#39;id_front_back.pdf&#39;)" class="min-h-9 px-2.5 rounded bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+                Preview
+              </button>
+              <button type="button" onclick="triggerUpload(1)" class="min-h-9 px-2.5 rounded bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-primary-hover">
+                Replace
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slot 2: Rejected with Resubmission Guidance -->
+        <div id="slot-2-card" class="p-4 rounded-md bg-light-surface border border-light-error flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                Required Document 2
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Driving / vehicle authorization
+              </span>
+            </div>
+            <span id="slot-2-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-error font-label text-label-sm text-light-error shrink-0">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+              Rejected
+            </span>
+          </div>
+
+          <div id="slot-2-guidance" class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex items-start gap-2">
+            <span class="material-symbols-outlined text-[18px] text-light-error shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Image was blurry and unreadable. Upload a clear photo showing all four corners.
+            </p>
+          </div>
+
+          <!-- Upload Progress Bar (hidden until uploading) -->
+          <div id="slot-2-progress" class="hidden flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Uploading replacement...</span>
+              <span id="slot-2-pct" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-hover tabular-nums">68%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+              <div id="slot-2-bar" class="h-full w-2/3 bg-light-primary rounded-full"></div>
+            </div>
+          </div>
+
+          <button id="slot-2-upload-btn" type="button" onclick="simulateUploadSlot2()" class="w-full min-h-11 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm inline-flex items-center justify-center gap-2 transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span>Replace &amp; Resubmit</span>
+          </button>
+        </div>
+
+        <!-- Slot 3: Not Uploaded -->
+        <div id="slot-3-card" class="p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                Required Document 3
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Vehicle / onboarding support record
+              </span>
+            </div>
+            <span id="slot-3-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant shrink-0">
+              Not uploaded
+            </span>
+          </div>
+
+          <button type="button" onclick="simulateUploadSlot3()" class="w-full min-h-11 px-4 rounded-md bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface inline-flex items-center justify-center gap-2 transition-colors">
+            <span class="material-symbols-outlined text-[18px] text-light-primary-hover" aria-hidden="true">add_photo_alternate</span>
+            <span>Upload document</span>
+          </button>
+        </div>
+
+      </section>
+
+      <!-- Submit Application -->
+      <div class="pt-2 flex flex-col gap-2.5">
+        <button id="submit-docs-btn" type="button" onclick="submitDocuments()" class="w-full min-h-12 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+          <span id="docs-spinner" class="hidden material-symbols-outlined text-[20px] animate-spin" aria-hidden="true">progress_activity</span>
+          <span id="docs-submit-label">Submit for Review</span>
+        </button>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center">
+          Approval is confirmed by Lahm Admin after document verification.
+        </p>
+      </div>
+
+      <!-- State Preview Controls -->
+      <section class="pt-4 border-t border-light-outline-variant flex flex-col gap-2" aria-label="Document state preview">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Preview state
+        </span>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="setDocPreview(&#39;default&#39;)" data-doc-btn="default" class="doc-btn min-h-9 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors">
+            Default
+          </button>
+          <button type="button" onclick="setDocPreview(&#39;uploading&#39;)" data-doc-btn="uploading" class="doc-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors">
+            Uploading
+          </button>
+          <button type="button" onclick="setDocPreview(&#39;error&#39;)" data-doc-btn="error" class="doc-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors">
+            Upload Error
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Document Preview Modal -->
+  <div id="doc-preview-modal" class="hidden fixed inset-0 z-40 bg-black/40 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="doc-preview-title">
+    <div class="w-full max-w-sm rounded-lg bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex flex-col gap-0.5">
+          <h3 id="doc-preview-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Document Preview
+          </h3>
+          <p id="doc-preview-filename" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            id_front_back.pdf
+          </p>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;doc-preview-modal&#39;).classList.add(&#39;hidden&#39;)" aria-label="Close preview" class="w-10 h-10 rounded-full bg-light-surface-container-low flex items-center justify-center text-light-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="h-44 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center justify-center gap-2 text-center p-4">
+        <span class="material-symbols-outlined text-[36px] text-light-primary-hover" aria-hidden="true">verified_user</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Submitted file stored securely. Sensitive identifiers remain masked.
+        </span>
+      </div>
+
+      <button type="button" onclick="document.getElementById(&#39;doc-preview-modal&#39;).classList.add(&#39;hidden&#39;)" class="w-full min-h-11 px-4 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let isSubmittingDocs = false;
+
+    function openPreviewModal(title, filename) {
+      document.getElementById('doc-preview-title').textContent = title;
+      document.getElementById('doc-preview-filename').textContent = filename;
+      document.getElementById('doc-preview-modal').classList.remove('hidden');
+    }
+
+    function simulateUploadSlot2() {
+      const progress = document.getElementById('slot-2-progress');
+      progress.classList.remove('hidden');
+      setTimeout(() => {
+        progress.classList.add('hidden');
+        document.getElementById('slot-2-card').className = 'p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3';
+        document.getElementById('slot-2-guidance').classList.add('hidden');
+        const badge = document.getElementById('slot-2-badge');
+        badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary-hover shrink-0';
+        badge.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted';
+      }, 600);
+    }
+
+    function simulateUploadSlot3() {
+      const badge = document.getElementById('slot-3-badge');
+      badge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary-hover shrink-0';
+      badge.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Submitted';
+    }
+
+    function triggerUpload() {
+      alert('File picker opened to replace document.');
+    }
+
+    function submitDocuments() {
+      if (isSubmittingDocs) return;
+      isSubmittingDocs = true;
+      const btn = document.getElementById('submit-docs-btn');
+      const spinner = document.getElementById('docs-spinner');
+      const label = document.getElementById('docs-submit-label');
+      btn.disabled = true;
+      spinner.classList.remove('hidden');
+      label.textContent = 'Submitting application...';
+
+      setTimeout(() => {
+        window.location.href = '../delivery-status/DeliveryApprovalStatus.html';
+      }, 500);
+    }
+
+    function retryDocUpload() {
+      document.getElementById('doc-error-banner').classList.add('hidden');
+    }
+
+    function setDocPreview(mode) {
+      const banner = document.getElementById('doc-error-banner');
+      const progress = document.getElementById('slot-2-progress');
+      banner.classList.add('hidden');
+      progress.classList.add('hidden');
+
+      if (mode === 'uploading') {
+        progress.classList.remove('hidden');
+      } else if (mode === 'error') {
+        banner.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.doc-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-doc-btn') === mode;
+        btn.className = active
+          ? 'doc-btn min-h-9 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors'
+          : 'doc-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors';
+      });
+    }
+  </script>
+
+
+</body></html>

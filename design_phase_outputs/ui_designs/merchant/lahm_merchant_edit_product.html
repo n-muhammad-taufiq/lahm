@@ -1,0 +1,525 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Merchant — Edit Product</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-2.5">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="back-btn" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Products" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface truncate">
+              Edit Product
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">
+              Za&#39;atar &amp; Olive Flatbread • Adyar
+            </p>
+          </div>
+        </div>
+
+        <span id="dirty-badge" class="hidden shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-warning text-light-warning font-label text-label-sm">
+          <span data-design-text-token="label-sm">Unsaved</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-5 px-page-margin py-4 pb-8">
+
+      <!-- Outlet Scope Notice -->
+      <div class="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-start gap-2.5">
+        <span class="material-symbols-outlined text-[18px] text-light-primary-hover shrink-0 mt-0.5" aria-hidden="true">storefront</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+          Edits apply to <span class="font-label text-label-sm text-light-on-surface">Cedar &amp; Hearth · Adyar</span> only. Other outlets are not affected.
+        </p>
+      </div>
+
+      <!-- Concurrent Change / Deleted Elsewhere Banner (409) -->
+      <div id="conflict-banner" class="hidden p-3.5 rounded-md bg-light-surface-container-low border border-light-warning flex items-center justify-between gap-3" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-warning shrink-0 mt-0.5" aria-hidden="true">sync_problem</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Product updated elsewhere</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Newer changes exist on the server. Refresh before saving to avoid overwriting them.
+            </span>
+          </div>
+        </div>
+        <button id="refresh-conflict-btn" type="button" class="shrink-0 min-h-9 px-3 rounded bg-light-surface border border-light-outline-variant text-light-primary-hover font-label text-label-sm">
+          <span data-design-text-token="label-sm">Refresh</span>
+        </button>
+      </div>
+
+      <!-- Unsaved Changes Confirmation Panel -->
+      <section id="unsaved-panel" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-warning flex flex-col gap-3" aria-labelledby="unsaved-heading">
+        <div class="flex flex-col gap-1">
+          <h2 id="unsaved-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Discard unsaved changes?
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            You have modified this product without saving.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="stay-editing-btn" type="button" class="min-h-11 px-3 rounded bg-light-primary text-light-on-primary font-label text-label-sm">
+            <span data-design-text-token="label-sm">Continue editing</span>
+          </button>
+          <a href="../merchant-products/MerchantProducts.html" class="inline-flex items-center justify-center min-h-11 px-3 rounded bg-light-surface border border-light-outline-variant text-light-error font-label text-label-sm">
+            <span data-design-text-token="label-sm">Discard changes</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Save Success / Failure / Delete Result Banners -->
+      <div id="save-success-banner" class="hidden p-3.5 rounded-md bg-light-surface-container-low border border-light-primary flex items-start gap-2.5" role="status">
+        <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-hover">Changes saved</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Za&#39;atar &amp; Olive Flatbread has been updated for Cedar &amp; Hearth · Adyar.
+          </span>
+        </div>
+      </div>
+
+      <div id="save-error-banner" class="hidden p-3.5 rounded-md bg-light-surface-container-low border border-light-error flex items-center justify-between gap-3" role="alert">
+        <div class="flex items-start gap-2 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-error">Could not save changes</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Your edits are preserved. Check your connection and retry.
+            </span>
+          </div>
+        </div>
+        <button id="retry-save-btn" type="button" class="shrink-0 min-h-9 px-3 rounded bg-light-surface border border-light-outline-variant text-light-primary-hover font-label text-label-sm">
+          <span data-design-text-token="label-sm">Retry</span>
+        </button>
+      </div>
+
+      <div id="delete-success-banner" class="hidden p-3.5 rounded-md bg-light-surface-container-low border border-light-primary flex items-start gap-2.5" role="status">
+        <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-hover">Outlet listing removed</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            This product has been removed from Cedar &amp; Hearth · Adyar. Past order records remain intact.
+          </span>
+          <a href="../merchant-products/MerchantProducts.html" class="font-label text-label-sm text-light-primary-hover underline pt-0.5">
+            <span data-design-text-token="label-sm">Back to Products</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Delete Confirmation Panel -->
+      <section id="delete-confirm-panel" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex flex-col gap-3" aria-labelledby="delete-heading">
+        <div class="flex flex-col gap-1">
+          <h2 id="delete-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-error">
+            Remove outlet listing?
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            This removes Za&#39;atar &amp; Olive Flatbread from Cedar &amp; Hearth · Adyar only. Other outlets and historical order records are unaffected.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="cancel-delete-btn" type="button" class="min-h-11 px-3 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+            <span data-design-text-token="label-sm">Keep product</span>
+          </button>
+          <button id="confirm-delete-btn" type="button" class="min-h-11 px-3 rounded bg-light-error text-light-on-error font-label text-label-sm">
+            <span data-design-text-token="label-sm">Remove listing</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Edit Product Form (Same Structure & Components as Add Product) -->
+      <form id="edit-product-form" class="flex flex-col gap-5" novalidate>
+
+        <!-- A. Product Identity -->
+        <section aria-labelledby="identity-heading" class="flex flex-col gap-3.5">
+          <h2 id="identity-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Product identity
+          </h2>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="prod-name" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Product name <span class="text-light-error">*</span>
+            </label>
+            <input id="prod-name" type="text" value="Za&#39;atar &amp; Olive Flatbread" class="w-full min-h-11 px-3 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <p id="err-name" class="hidden font-body text-body-sm text-light-error" role="alert">
+              Product name cannot be empty.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="prod-category" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Category <span class="text-light-error">*</span>
+            </label>
+            <select id="prod-category" class="w-full min-h-11 px-3 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="food" selected>Food</option>
+              <option value="meat">Meat</option>
+              <option value="clothing">Clothing</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="prod-desc" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Description <span class="font-body text-body-sm text-light-on-surface-variant">(optional)</span>
+            </label>
+            <textarea id="prod-desc" rows="3" class="w-full p-3 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">Stone-baked flatbread topped with wild za&#39;atar, cold-pressed olive oil, and toasted sesame.</textarea>
+          </div>
+
+          <!-- Existing Product Image -->
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Product image
+            </span>
+
+            <div id="img-preview-box" class="p-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-14 h-14 rounded bg-light-surface overflow-hidden shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmzOOa5dg4W-1RkJJK4i0Ib6kZNP51pCTXnhXmstajI6DXYncg-uZGMDznb54uz_GihtElMz_FqALk-ppCEzrBqKHpXFzKBv-AwvoV8BdoteoaKZKmC8UP88JHrMFy-xf_JMeU1ZtEHtbkQvKwptn8ZBJey8_WjZB4p8gg0dNsQjH-z5D12QajPpyy0umTGzk9GniZTbsCS3YtbocPkxL4ht2pBDoQe-axUJKpwtgjuKk" alt="Za&#39;atar and Olive Flatbread" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col min-w-0">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Current photo</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Saved with outlet listing</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button id="replace-img-btn" type="button" class="px-2.5 py-1.5 rounded bg-light-surface border border-light-outline-variant text-light-primary-hover font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Replace</span>
+                </button>
+                <button id="remove-img-btn" type="button" class="px-2 py-1.5 rounded text-light-error font-label text-label-sm hover:bg-light-surface">
+                  <span data-design-text-token="label-sm">Remove</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Image Upload / Removal In Progress -->
+            <div id="img-busy-box" class="hidden p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[20px] text-light-primary-hover shrink-0" aria-hidden="true">hourglass_top</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">
+                Updating product photo...
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- B. Product Pricing -->
+        <section aria-labelledby="pricing-heading" class="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+          <h2 id="pricing-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Outlet pricing
+          </h2>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="prod-price" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Outlet price (INR) <span class="text-light-error">*</span>
+            </label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 font-title text-title-md text-light-on-surface-variant pointer-events-none">₹</span>
+              <input id="prod-price" type="number" inputmode="decimal" min="1" value="160" class="w-full min-h-11 pl-8 pr-3 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+            <p id="err-price" class="hidden font-body text-body-sm text-light-error" role="alert">
+              Enter a valid price in ₹.
+            </p>
+          </div>
+        </section>
+
+        <!-- E. Availability & Optional Stock -->
+        <section aria-labelledby="availability-heading" class="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+          <h2 id="availability-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Availability &amp; stock
+          </h2>
+
+          <div class="p-3.5 rounded-md bg-light-surface-container-low flex items-center justify-between gap-3">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Available at Adyar outlet</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Customers can order this item</span>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Available at Adyar outlet" class="shrink-0 w-11 h-6 rounded-full bg-light-primary p-0.5 flex items-center justify-end">
+              <span class="w-5 h-5 rounded-full bg-light-surface"></span>
+            </button>
+          </div>
+
+          <div class="p-3.5 rounded-md bg-light-surface-container-low flex items-center justify-between gap-3">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Track stock quantity</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Not enabled for this Food item</span>
+            </div>
+            <button type="button" role="switch" aria-checked="false" aria-label="Track stock quantity" class="shrink-0 w-11 h-6 rounded-full bg-light-surface-container-high p-0.5 flex items-center justify-start">
+              <span class="w-5 h-5 rounded-full bg-light-surface"></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- D. Actions (Save Changes Primary, Delete Isolated at Bottom) -->
+        <div class="flex flex-col gap-3 pt-2">
+          <button id="save-changes-btn" type="submit" disabled class="w-full min-h-12 px-4 rounded bg-light-surface-container-high text-light-on-surface-variant font-label text-label-lg cursor-not-allowed">
+            <span id="save-changes-text" data-design-text-token="label-lg">Save changes</span>
+          </button>
+
+          <button id="delete-listing-btn" type="button" class="w-full min-h-11 px-4 rounded bg-light-surface border border-light-outline-variant hover:bg-light-surface-container-low text-light-error font-label text-label-sm transition-colors">
+            <span data-design-text-token="label-sm">Delete outlet listing</span>
+          </button>
+        </div>
+
+      </form>
+
+      <!-- Interactive State Switcher for Design Review -->
+      <section aria-label="Preview edit state" class="pt-2 border-t border-light-outline-variant flex flex-col gap-2">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Preview edit &amp; concurrency state
+        </span>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-edit-state="loaded" class="edit-chip shrink-0 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">No changes</button>
+          <button type="button" data-edit-state="editing" class="edit-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Editing</button>
+          <button type="button" data-edit-state="validation" class="edit-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Validation</button>
+          <button type="button" data-edit-state="img-busy" class="edit-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Image busy</button>
+          <button type="button" data-edit-state="saving" class="edit-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Saving</button>
+          <button type="button" data-edit-state="updated" class="edit-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Updated</button>
+          <button type="button" data-edit-state="failed" class="edit-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Update failed</button>
+          <button type="button" data-edit-state="conflict" class="edit-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Changed elsewhere</button>
+          <button type="button" data-edit-state="unsaved" class="edit-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Unsaved exit</button>
+          <button type="button" data-edit-state="delete-confirm" class="edit-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Delete confirm</button>
+          <button type="button" data-edit-state="deleted" class="edit-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Deleted</button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var dirtyBadge = document.getElementById('dirty-badge');
+      var conflictBanner = document.getElementById('conflict-banner');
+      var unsavedPanel = document.getElementById('unsaved-panel');
+      var saveSuccess = document.getElementById('save-success-banner');
+      var saveError = document.getElementById('save-error-banner');
+      var deleteSuccess = document.getElementById('delete-success-banner');
+      var deletePanel = document.getElementById('delete-confirm-panel');
+
+      var errName = document.getElementById('err-name');
+      var errPrice = document.getElementById('err-price');
+      var imgPreview = document.getElementById('img-preview-box');
+      var imgBusy = document.getElementById('img-busy-box');
+
+      var saveBtn = document.getElementById('save-changes-btn');
+      var saveText = document.getElementById('save-changes-text');
+
+      function applyEditState(state) {
+        dirtyBadge.classList.toggle('hidden', state !== 'editing' && state !== 'unsaved' && state !== 'failed');
+        conflictBanner.classList.toggle('hidden', state !== 'conflict');
+        unsavedPanel.classList.toggle('hidden', state !== 'unsaved');
+        saveSuccess.classList.toggle('hidden', state !== 'updated');
+        saveError.classList.toggle('hidden', state !== 'failed');
+        deleteSuccess.classList.toggle('hidden', state !== 'deleted');
+        deletePanel.classList.toggle('hidden', state !== 'delete-confirm');
+
+        errName.classList.toggle('hidden', state !== 'validation');
+        errPrice.classList.toggle('hidden', state !== 'validation');
+
+        imgPreview.classList.toggle('hidden', state === 'img-busy');
+        imgBusy.classList.toggle('hidden', state !== 'img-busy');
+
+        if (state === 'loaded' || state === 'updated' || state === 'deleted' || state === 'conflict') {
+          saveBtn.disabled = true;
+          saveBtn.className = 'w-full min-h-12 px-4 rounded bg-light-surface-container-high text-light-on-surface-variant font-label text-label-lg cursor-not-allowed';
+          saveText.textContent = 'Save changes';
+        } else if (state === 'saving') {
+          saveBtn.disabled = true;
+          saveBtn.className = 'w-full min-h-12 px-4 rounded bg-light-primary-hover text-light-on-primary font-label text-label-lg cursor-wait';
+          saveText.textContent = 'Saving changes...';
+        } else {
+          saveBtn.disabled = false;
+          saveBtn.className = 'w-full min-h-12 px-4 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg transition-colors';
+          saveText.textContent = 'Save changes';
+        }
+
+        document.querySelectorAll('.edit-chip').forEach(function (chip) {
+          var active = chip.getAttribute('data-edit-state') === state;
+          chip.className = active
+            ? 'edit-chip shrink-0 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm'
+            : 'edit-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant';
+        });
+      }
+
+      document.querySelectorAll('.edit-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          applyEditState(chip.getAttribute('data-edit-state'));
+        });
+      });
+
+      document.getElementById('prod-name').addEventListener('input', function () {
+        applyEditState('editing');
+      });
+
+      document.getElementById('prod-price').addEventListener('input', function () {
+        applyEditState('editing');
+      });
+
+      document.getElementById('delete-listing-btn').addEventListener('click', function () {
+        applyEditState('delete-confirm');
+      });
+
+      document.getElementById('cancel-delete-btn').addEventListener('click', function () {
+        applyEditState('loaded');
+      });
+
+      document.getElementById('confirm-delete-btn').addEventListener('click', function () {
+        applyEditState('deleted');
+      });
+
+      document.getElementById('back-btn').addEventListener('click', function () {
+        applyEditState('unsaved');
+      });
+
+      document.getElementById('stay-editing-btn').addEventListener('click', function () {
+        applyEditState('editing');
+      });
+
+      document.getElementById('retry-save-btn').addEventListener('click', function () {
+        applyEditState('updated');
+      });
+
+      document.getElementById('refresh-conflict-btn').addEventListener('click', function () {
+        applyEditState('loaded');
+      });
+
+      document.getElementById('edit-product-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        applyEditState('updated');
+      });
+    })();
+  </script>
+
+
+
+</body></html>

@@ -1,0 +1,755 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Admin — Outlet Ordering Control (ADM-OUTLET-002)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-light-on-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex bg-light-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar Navigation (Matches ADM-DASH-001) -->
+    <aside id="admin-sidebar" aria-label="Admin navigation" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-light-surface border-r border-light-outline-variant flex flex-col transform -translate-x-full transition-transform duration-surface-enter ease-surface-enter lg:static lg:translate-x-0 lg:shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-16 px-5 flex items-center justify-between border-b border-light-outline-variant shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span data-design-text-token="brand-wordmark" class="font-brand text-brand-wordmark text-light-primary">Lahm</span>
+          <span data-design-text-token="label-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Admin</span>
+        </div>
+        <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded hover:bg-light-surface-container-low text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body-md">Dashboard</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Onboarding</span>
+        </div>
+        <a href="../admin-merchant-applications/MerchantApplications.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">storefront</span>
+            <span data-design-text-token="body-md">Merchant Applications</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm tabular-nums">7</span>
+        </a>
+        <a href="../admin-partner-applications/PartnerApplications.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">badge</span>
+            <span data-design-text-token="body-md">Delivery Partner Applications</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm tabular-nums">12</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Directory</span>
+        </div>
+        <a href="#merchants" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">store</span>
+          <span data-design-text-token="label-sm">Merchants</span>
+        </a>
+        <a href="#delivery-partners" data-nav-dest="ADM-DLV-001" data-nav-label="Delivery Partners" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">two_wheeler</span>
+          <span data-design-text-token="body-md">Delivery Partners</span>
+        </a>
+        <a href="#customers" data-nav-dest="ADM-USER-001" data-nav-label="Customers" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">group</span>
+          <span data-design-text-token="body-md">Customers</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Operations</span>
+        </div>
+        <a href="../admin-orders/Orders.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="body-md">Orders</span>
+        </a>
+        <a href="../admin-live-deliveries/LiveDeliveries.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">local_shipping</span>
+          <span data-design-text-token="body-md">Live Deliveries</span>
+        </a>
+        <a href="#returns" data-nav-dest="ADM-RETURN-001" data-nav-label="Returns" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">assignment_return</span>
+          <span data-design-text-token="body-md">Returns</span>
+        </a>
+        <a href="#support" data-nav-dest="ADM-SUPPORT-001" data-nav-label="Support" class="nav-item flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="body-md">Support</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">18</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Finance</span>
+        </div>
+        <a href="#refunds" data-nav-dest="ADM-REFUND-001" data-nav-label="Refunds" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">currency_rupee</span>
+          <span data-design-text-token="body-md">Refunds</span>
+        </a>
+        <a href="#partner-deposits" data-nav-dest="ADM-DEPOSIT-001" data-nav-label="Partner Deposits" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">account_balance_wallet</span>
+          <span data-design-text-token="body-md">Partner Deposits</span>
+        </a>
+        <a href="#merchant-settlements" data-nav-dest="ADM-SETTLE-001" data-nav-label="Merchant Settlements" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">payments</span>
+          <span data-design-text-token="body-md">Merchant Settlements</span>
+        </a>
+        <a href="#partner-payouts" data-nav-dest="ADM-PAYOUT-001" data-nav-label="Partner Payouts" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">account_balance</span>
+          <span data-design-text-token="body-md">Partner Payouts</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Platform</span>
+        </div>
+        <a href="#service-areas" data-nav-dest="ADM-AREA-001" data-nav-label="Service Areas" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">location_on</span>
+          <span data-design-text-token="body-md">Service Areas</span>
+        </a>
+        <a href="#audit-log" data-nav-dest="ADM-AUDIT-001" data-nav-label="Audit Log" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">history</span>
+          <span data-design-text-token="body-md">Audit Log</span>
+        </a>
+        <a href="#settings" data-nav-dest="ADM-SETTINGS-001" data-nav-label="Settings" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">settings</span>
+          <span data-design-text-token="body-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-light-outline-variant px-4 md:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded hover:bg-light-surface-container-low text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-3 min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface min-w-0 truncate">Outlet Ordering Control</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" class="hidden md:flex items-center gap-2 w-56 xl:w-72 h-10 px-3 rounded-md bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search orders, merchants, tickets..." aria-label="Global search" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          </div>
+
+          <button type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="absolute top-1.5 right-1.5 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </button>
+
+          <div class="relative">
+            <button id="account-menu-btn" type="button" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-2.5 h-11 pl-1.5 pr-3 rounded-full hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-deep-teal text-light-on-primary font-label text-label-sm">AR</span>
+              <span class="hidden sm:flex flex-col items-start text-left">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Amina Rahman</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-tight">Operations Admin</span>
+              </span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="account-menu-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-md bg-light-surface border border-light-outline-variant py-1.5 z-30 shadow-sm">
+              <div class="px-4 py-2 border-b border-light-outline-variant">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">amina.rahman@lahm.in</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Chennai Central Ops</p>
+              </div>
+              <a href="#settings" data-nav-dest="ADM-SETTINGS-001" data-nav-label="Settings" class="nav-item flex items-center gap-2.5 px-4 py-2 font-body text-body-md text-light-on-surface hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">settings</span>
+                <span data-design-text-token="body-md">Account Settings</span>
+              </a>
+              <button type="button" class="w-full flex items-center gap-2.5 px-4 py-2 font-body text-body-md text-light-error hover:bg-light-surface-container-low text-left">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                <span data-design-text-token="body-md">Sign out</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Operational Workspace -->
+      <main class="flex-1 p-4 md:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- Destination Preview Banner -->
+        <div id="route-notice" class="hidden px-4 py-3 rounded-md bg-light-surface border border-light-primary/30 flex items-center justify-between gap-4" role="status">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-deep-teal" aria-hidden="true">info</span>
+            <p id="route-notice-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface"></p>
+          </div>
+          <button id="dismiss-route-notice" type="button" aria-label="Dismiss notice" class="text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Audit Confirmation Banner -->
+        <div id="audit-banner" class="hidden px-4 py-3 rounded-md bg-light-surface border border-light-primary flex items-center justify-between gap-4" role="status">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-deep-teal" aria-hidden="true">verified_user</span>
+            <p id="audit-banner-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface"></p>
+          </div>
+          <button id="dismiss-audit-banner" type="button" aria-label="Dismiss audit confirmation" class="text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Page Header -->
+        <section class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-3">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Outlet Ordering Control</h2>
+              <span id="total-outlets-badge" data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm tabular-nums">8 Outlets</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Manage outlet ordering availability for new customer orders (illustrative sample records). Disabling ordering does not cancel or alter existing orders.
+            </p>
+          </div>
+
+          <!-- Representative Visual State Switcher -->
+          <div role="group" aria-label="Outlet control state preview" class="inline-flex flex-wrap items-center gap-0.5 p-1 rounded-md bg-light-surface border border-light-outline-variant self-start xl:self-auto">
+            <button type="button" data-state-btn="default" class="state-btn px-2.5 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">Default</button>
+            <button type="button" data-state-btn="confirm_disable" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Confirm Disable</button>
+            <button type="button" data-state-btn="confirm_enable" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Confirm Enable</button>
+            <button type="button" data-state-btn="empty_search" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Empty Search</button>
+            <button type="button" data-state-btn="loading" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Loading</button>
+            <button type="button" data-state-btn="error" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Error</button>
+          </div>
+        </section>
+
+        <!-- DEFAULT / MAIN VIEW -->
+        <div id="view-main" class="flex flex-col gap-5">
+
+          <!-- Search and Filters -->
+          <section aria-label="Search and filter outlets" class="rounded-md bg-light-surface border border-light-outline-variant p-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+              <div class="flex flex-col gap-1">
+                <label for="search-outlet" class="font-label text-label-sm text-light-on-surface">Outlet Name</label>
+                <input id="search-outlet" type="search" placeholder="Search outlet..." class="h-10 px-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="search-merchant" class="font-label text-label-sm text-light-on-surface">Merchant Name</label>
+                <input id="search-merchant" type="search" placeholder="Search merchant..." class="h-10 px-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="search-area" class="font-label text-label-sm text-light-on-surface">Address / Service Area</label>
+                <input id="search-area" type="search" placeholder="Area or street..." class="h-10 px-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="filter-status" class="font-label text-label-sm text-light-on-surface">Ordering Status</label>
+                <select id="filter-status" class="h-10 px-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value>All statuses</option>
+                  <option value="Ordering Enabled">Ordering Enabled</option>
+                  <option value="Ordering Disabled">Ordering Disabled</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-end">
+                <button id="clear-filters-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_alt_off</span>
+                  <span>Clear filters</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Outlet Ordering Status Table -->
+          <section aria-label="Outlets ordering availability table" class="rounded-md bg-light-surface border border-light-outline-variant overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-2">
+              <span id="showing-count-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Showing 8 of 8 outlets</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ordering availability is independent of merchant account approval</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <th scope="col" class="px-5 py-3 font-label text-label-sm text-light-on-surface-variant">Outlet Name</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Merchant Name</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Service Area</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Current Ordering Status</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant">Last Updated</th>
+                    <th scope="col" class="px-5 py-3 font-label text-label-sm text-light-on-surface-variant text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="outlets-tbody" class="divide-y divide-light-outline-variant">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Empty Search Results -->
+            <div id="empty-search-panel" class="hidden p-10 flex flex-col items-center justify-center text-center gap-2.5">
+              <span class="material-symbols-outlined text-[32px] text-light-on-surface-variant" aria-hidden="true">search_off</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">No outlets match your search</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant max-w-md">
+                Try clearing or adjusting the outlet name, merchant name, service area, or ordering status filters.
+              </p>
+              <button id="empty-clear-btn" type="button" class="mt-1 min-h-10 px-4 py-2 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+                Clear filters
+              </button>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- LOADING STATE -->
+        <div id="view-loading" class="hidden flex flex-col gap-5" aria-busy="true" aria-label="Loading outlets">
+          <div class="h-20 rounded-md bg-light-surface border border-light-outline-variant animate-pulse"></div>
+          <div class="h-96 rounded-md bg-light-surface border border-light-outline-variant animate-pulse"></div>
+        </div>
+
+        <!-- ERROR STATE -->
+        <div id="view-error" class="hidden rounded-md bg-light-surface border border-light-error p-8 flex flex-col items-center justify-center text-center gap-4">
+          <span class="material-symbols-outlined text-[36px] text-light-error" aria-hidden="true">error_outline</span>
+          <div class="flex flex-col gap-1 max-w-md">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Unable to load outlets</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Outlet ordering statuses could not be retrieved right now. Retry loading to manage outlet availability.
+            </p>
+          </div>
+          <button id="retry-btn" type="button" class="inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span>Retry</span>
+          </button>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ENABLE / DISABLE ORDERING CONFIRMATION MODAL -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-light-on-surface/50" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-lg rounded-md bg-light-surface border border-light-outline-variant overflow-hidden">
+      <div class="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span id="modal-icon" class="material-symbols-outlined text-[20px] text-light-error" aria-hidden="true">block</span>
+          <h3 id="modal-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Disable Outlet Ordering</h3>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-9 h-9 rounded hover:bg-light-surface-container-low text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="confirm-form" class="p-5 flex flex-col gap-4">
+        <div class="p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Selected Outlet</span>
+          <span id="modal-outlet-name" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Adyar Kitchen · Cedar &amp; Hearth</span>
+          <span id="modal-outlet-area" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Adyar, Chennai</span>
+        </div>
+
+        <div class="px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-deep-teal mt-0.5 shrink-0" aria-hidden="true">info</span>
+          <p id="modal-effect-copy" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">
+            Disabling ordering prevents this outlet from receiving new customer orders. Existing in-progress orders will NOT be cancelled or altered. The backend remains authoritative for the final ordering status.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="modal-reason" class="font-label text-label-sm text-light-on-surface">Administrator Reason (Required)</label>
+          <textarea id="modal-reason" rows="3" required placeholder="State operational reason for enabling or disabling ordering..." class="w-full p-3 rounded bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+        </div>
+
+        <label class="flex items-start gap-2.5 cursor-pointer select-none">
+          <input id="modal-confirm-check" type="checkbox" required class="mt-0.5 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">
+            I confirm this ordering control change and understand it is recorded in the Admin audit log.
+          </span>
+        </label>
+
+        <p id="modal-error" class="hidden font-body text-body-sm text-light-error" role="alert"></p>
+
+        <div class="pt-2 border-t border-light-outline-variant flex items-center justify-end gap-3">
+          <button id="modal-cancel-btn" type="button" class="min-h-10 px-4 py-2 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+            Cancel
+          </button>
+          <button id="modal-submit-btn" type="submit" class="min-h-10 px-4 py-2 rounded bg-light-error text-light-on-error font-label text-label-sm">
+            Confirm Disable Ordering
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const OUTLETS = [
+        { id: 'OUT-101', outlet: 'Adyar Kitchen', address: '18, Lattice Bridge Road', merchant: 'Cedar & Hearth', area: 'Adyar', enabled: true, updated: '10 Dec 2026, 09:45 IST' },
+        { id: 'OUT-102', outlet: 'Anna Nagar Branch', address: '2nd Avenue, Anna Nagar West', merchant: 'Bayt Al-Mandi', area: 'Anna Nagar', enabled: true, updated: '10 Dec 2026, 08:30 IST' },
+        { id: 'OUT-103', outlet: 'Royapettah Outlet', address: '42, Peters Road', merchant: 'Noor Bakery', area: 'Royapettah', enabled: true, updated: '09 Dec 2026, 21:10 IST' },
+        { id: 'OUT-104', outlet: 'Mylapore Market', address: '14, Luz Church Road', merchant: 'Al-Barakah', area: 'Mylapore', enabled: false, updated: '10 Dec 2026, 10:05 IST' },
+        { id: 'OUT-105', outlet: 'T. Nagar Boutique', address: '27, Habibullah Road', merchant: 'Safa Atelier', area: 'T. Nagar', enabled: true, updated: '09 Dec 2026, 19:20 IST' },
+        { id: 'OUT-106', outlet: 'Velachery Express', address: '100 Feet Bypass Road', merchant: 'Cedar & Hearth', area: 'Velachery', enabled: false, updated: '09 Dec 2026, 17:55 IST' },
+        { id: 'OUT-107', outlet: 'Nungambakkam Hub', address: 'Khader Nawaz Khan Road', merchant: 'Noor Bakery', area: 'Nungambakkam', enabled: true, updated: '10 Dec 2026, 07:15 IST' },
+        { id: 'OUT-108', outlet: 'Kilpauk Counter', address: 'Poonamallee High Road', merchant: 'Al-Barakah', area: 'Kilpauk', enabled: true, updated: '08 Dec 2026, 20:40 IST' }
+      ];
+
+      let targetOutletId = null;
+
+      const sOutlet = document.getElementById('search-outlet');
+      const sMerchant = document.getElementById('search-merchant');
+      const sArea = document.getElementById('search-area');
+      const fStatus = document.getElementById('filter-status');
+
+      function getFiltered() {
+        const qo = sOutlet.value.trim().toLowerCase();
+        const qm = sMerchant.value.trim().toLowerCase();
+        const qa = sArea.value.trim().toLowerCase();
+        const fs = fStatus.value;
+
+        return OUTLETS.filter(function (o) {
+          if (qo && o.outlet.toLowerCase().indexOf(qo) === -1) return false;
+          if (qm && o.merchant.toLowerCase().indexOf(qm) === -1) return false;
+          if (qa && o.area.toLowerCase().indexOf(qa) === -1 && o.address.toLowerCase().indexOf(qa) === -1) return false;
+          const statusText = o.enabled ? 'Ordering Enabled' : 'Ordering Disabled';
+          if (fs && statusText !== fs) return false;
+          return true;
+        });
+      }
+
+      function renderTable() {
+        const list = getFiltered();
+        document.getElementById('total-outlets-badge').textContent = list.length + (list.length === 1 ? ' Outlet' : ' Outlets');
+        document.getElementById('showing-count-text').textContent = 'Showing ' + list.length + ' of ' + OUTLETS.length + ' outlets';
+
+        const tbody = document.getElementById('outlets-tbody');
+        const emptyPanel = document.getElementById('empty-search-panel');
+
+        if (list.length === 0) {
+          tbody.innerHTML = '';
+          emptyPanel.classList.remove('hidden');
+          return;
+        }
+        emptyPanel.classList.add('hidden');
+
+        tbody.innerHTML = list.map(function (o) {
+          const statusBadge = o.enabled
+            ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-success text-light-on-success font-label text-label-sm whitespace-nowrap">Ordering Enabled</span>'
+            : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-error text-light-on-error font-label text-label-sm whitespace-nowrap">Ordering Disabled</span>';
+
+          const actionBtn = o.enabled
+            ? '<button type="button" data-toggle-id="' + o.id + '" class="toggle-ordering-btn inline-flex items-center justify-center min-h-9 px-3 py-1.5 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-light-error font-label text-label-sm whitespace-nowrap">Disable Ordering</button>'
+            : '<button type="button" data-toggle-id="' + o.id + '" class="toggle-ordering-btn inline-flex items-center justify-center min-h-9 px-3 py-1.5 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm whitespace-nowrap">Enable Ordering</button>';
+
+          return '<tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">' +
+            '<td class="px-5 py-3.5">' +
+              '<p class="font-label text-label-sm text-light-on-surface">' + o.outlet + '</p>' +
+              '<p class="font-body text-body-sm text-light-on-surface-variant">' + o.address + '</p>' +
+            '</td>' +
+            '<td class="px-4 py-3.5 font-body text-body-md text-light-on-surface">' + o.merchant + '</td>' +
+            '<td class="px-4 py-3.5 font-body text-body-md text-light-on-surface">' + o.area + '</td>' +
+            '<td class="px-4 py-3.5">' + statusBadge + '</td>' +
+            '<td class="px-4 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">' + o.updated + '</td>' +
+            '<td class="px-5 py-3.5 text-right">' + actionBtn + '</td>' +
+          '</tr>';
+        }).join('');
+
+        tbody.querySelectorAll('.toggle-ordering-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openConfirmModal(btn.getAttribute('data-toggle-id'));
+          });
+        });
+      }
+
+      // Confirmation Modal
+      const modal = document.getElementById('confirm-modal');
+      const modalIcon = document.getElementById('modal-icon');
+      const modalTitle = document.getElementById('modal-title');
+      const modalOutletName = document.getElementById('modal-outlet-name');
+      const modalOutletArea = document.getElementById('modal-outlet-area');
+      const modalEffect = document.getElementById('modal-effect-copy');
+      const modalReason = document.getElementById('modal-reason');
+      const modalCheck = document.getElementById('modal-confirm-check');
+      const modalError = document.getElementById('modal-error');
+      const modalSubmit = document.getElementById('modal-submit-btn');
+
+      function openConfirmModal(outletId) {
+        const o = OUTLETS.find(function (item) { return item.id === outletId; });
+        if (!o) return;
+        targetOutletId = outletId;
+        modalError.classList.add('hidden');
+        modalReason.value = '';
+        modalCheck.checked = false;
+
+        modalOutletName.textContent = o.outlet + ' · ' + o.merchant;
+        modalOutletArea.textContent = o.address + ', ' + o.area;
+
+        if (o.enabled) {
+          modalTitle.textContent = 'Disable Outlet Ordering';
+          modalIcon.textContent = 'block';
+          modalIcon.className = 'material-symbols-outlined text-[20px] text-light-error';
+          modalEffect.textContent = 'Disabling ordering prevents this outlet from receiving new customer orders. Existing in-progress orders will NOT be cancelled or altered. The backend remains authoritative for the final ordering status.';
+          modalSubmit.className = 'min-h-10 px-4 py-2 rounded bg-light-error text-light-on-error font-label text-label-sm';
+          modalSubmit.textContent = 'Confirm Disable Ordering';
+        } else {
+          modalTitle.textContent = 'Enable Outlet Ordering';
+          modalIcon.textContent = 'check_circle';
+          modalIcon.className = 'material-symbols-outlined text-[20px] text-deep-teal';
+          modalEffect.textContent = 'Enabling ordering allows this outlet to receive new customer orders, subject to its existing eligibility and platform serviceability rules. The backend remains authoritative for the final ordering status.';
+          modalSubmit.className = 'min-h-10 px-4 py-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm';
+          modalSubmit.textContent = 'Confirm Enable Ordering';
+        }
+        modal.classList.remove('hidden');
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+      }
+
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('modal-cancel-btn').addEventListener('click', closeModal);
+
+      document.getElementById('confirm-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!modalReason.value.trim() || !modalCheck.checked) {
+          modalError.textContent = 'Please enter an administrator reason and confirm the audit-log acknowledgement.';
+          modalError.classList.remove('hidden');
+          return;
+        }
+        const o = OUTLETS.find(function (item) { return item.id === targetOutletId; });
+        if (!o) return;
+
+        o.enabled = !o.enabled;
+        o.updated = '10 Dec 2026, 21:43 IST';
+        closeModal();
+        renderTable();
+
+        const actionText = o.enabled ? 'Ordering Enabled' : 'Ordering Disabled';
+        document.getElementById('audit-banner-text').textContent =
+          actionText + ' for ' + o.outlet + ' (' + o.merchant + ') at ' + o.updated + ' and recorded in the Admin audit log.';
+        document.getElementById('audit-banner').classList.remove('hidden');
+      });
+
+      document.getElementById('dismiss-audit-banner').addEventListener('click', function () {
+        document.getElementById('audit-banner').classList.add('hidden');
+      });
+
+      function clearFilters() {
+        sOutlet.value = '';
+        sMerchant.value = '';
+        sArea.value = '';
+        fStatus.value = '';
+        renderTable();
+      }
+
+      [sOutlet, sMerchant, sArea].forEach(function (inp) { inp.addEventListener('input', renderTable); });
+      fStatus.addEventListener('change', renderTable);
+      document.getElementById('clear-filters-btn').addEventListener('click', clearFilters);
+      document.getElementById('empty-clear-btn').addEventListener('click', clearFilters);
+
+      // State Switcher
+      const viewMain = document.getElementById('view-main');
+      const viewLoading = document.getElementById('view-loading');
+      const viewError = document.getElementById('view-error');
+      const stateBtns = document.querySelectorAll('.state-btn');
+
+      function setState(state) {
+        stateBtns.forEach(function (btn) {
+          const active = btn.getAttribute('data-state-btn') === state;
+          btn.className = active
+            ? 'state-btn px-2.5 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change'
+            : 'state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change';
+        });
+
+        viewMain.classList.add('hidden');
+        viewLoading.classList.add('hidden');
+        viewError.classList.add('hidden');
+        closeModal();
+
+        if (state === 'loading') {
+          viewLoading.classList.remove('hidden');
+          return;
+        }
+        if (state === 'error') {
+          viewError.classList.remove('hidden');
+          return;
+        }
+
+        viewMain.classList.remove('hidden');
+        if (state === 'empty_search') {
+          sOutlet.value = 'Nonexistent Outlet';
+          renderTable();
+          return;
+        }
+
+        clearFilters();
+        if (state === 'confirm_disable') openConfirmModal('OUT-101');
+        else if (state === 'confirm_enable') openConfirmModal('OUT-104');
+      }
+
+      stateBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setState(btn.getAttribute('data-state-btn'));
+        });
+      });
+      document.getElementById('retry-btn').addEventListener('click', function () { setState('default'); });
+
+      // Sidebar & Header
+      const sidebar = document.getElementById('admin-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-sidebar-btn').addEventListener('click', function () {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      });
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      document.getElementById('close-sidebar-btn').addEventListener('click', closeSidebar);
+      backdrop.addEventListener('click', closeSidebar);
+
+      const accountBtn = document.getElementById('account-menu-btn');
+      const accountDropdown = document.getElementById('account-menu-dropdown');
+      accountBtn.addEventListener('click', function () {
+        const isHidden = accountDropdown.classList.contains('hidden');
+        accountDropdown.classList.toggle('hidden');
+        accountBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      });
+
+      const routeNotice = document.getElementById('route-notice');
+      const routeNoticeText = document.getElementById('route-notice-text');
+      document.querySelectorAll('.nav-item').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          routeNoticeText.textContent = el.getAttribute('data-nav-label') + ' (' + el.getAttribute('data-nav-dest') + ') is outside the scope of ADM-OUTLET-002.';
+          routeNotice.classList.remove('hidden');
+        });
+      });
+      document.getElementById('dismiss-route-notice').addEventListener('click', function () {
+        routeNotice.classList.add('hidden');
+      });
+
+      setState('default');
+    })();
+  </script>
+
+
+</body></html>

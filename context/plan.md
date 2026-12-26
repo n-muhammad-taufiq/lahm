@@ -5,6 +5,14 @@
 
 ---
 
+## Phase 1 — Repository Code Cleanup — [x] Completed
+
+- Removed the existing Lahm feature implementations from the Customer, Merchant, and Delivery apps, NestJS backend, and shared API/UI packages.
+- Preserved app/backend roots, Expo and NestJS configuration, package manifests and lockfiles, environment files, assets, token configuration, documentation, and design outputs. Retained minimal app and backend bootstraps.
+- Verification: `npm run build` passes for the backend and all three Expo apps.
+
+---
+
 ## 🎯 Target Launch & Velocity Scoreboard
 
 - **Target Completion Date:** **October 27, 2026 IST** (Hard Launch Deadline)

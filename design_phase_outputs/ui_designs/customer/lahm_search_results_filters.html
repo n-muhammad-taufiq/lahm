@@ -1,0 +1,772 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm — Search Results &amp; Filters</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header with Back Navigation & Active Search Input -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin pt-2.5 pb-2.5 flex flex-col gap-2">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../home/LahmHome.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Home" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <!-- COMPONENT: searchbar-standard -->
+        <form id="search-results-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex-1 flex items-center h-11 rounded-md bg-light-surface-container-low px-3 focus-within:ring-2 focus-within:ring-light-primary transition-shadow duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant mr-2 shrink-0" aria-hidden="true">search</span>
+          <input id="results-search-input" type="search" value="Adyar" autocomplete="off" aria-label="Search food, meat, clothing, or outlets" placeholder="Search food, meat, clothing, or outlets" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          <button id="clear-results-search" type="button" aria-label="Clear search query" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container ml-1 shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Search Context Line -->
+      <div class="flex items-center justify-between gap-2 px-1">
+        <a href="../delivery-location/DeliveryLocation.html" class="inline-flex items-center gap-1 min-w-0 text-left rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[14px] text-light-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">14 Gandhi Nagar, Adyar</span>
+        </a>
+        <span id="results-count-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums shrink-0">
+          4 products
+        </span>
+      </div>
+    </header>
+
+    <!-- Result Type Tabs: Products vs Outlets (Separated per requirements) -->
+    <nav aria-label="Result type" class="bg-light-surface border-b border-light-outline-variant px-page-margin">
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" role="tablist" aria-label="Search result types" class="flex gap-6">
+        <button type="button" role="tab" data-result-tab="products" aria-selected="true" class="result-type-tab min-h-[44px] py-2.5 border-b-2 border-light-primary text-light-primary-hover font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span data-design-text-token="label-lg">Products</span>
+        </button>
+        <button type="button" role="tab" data-result-tab="outlets" aria-selected="false" class="result-type-tab min-h-[44px] py-2.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span data-design-text-token="label-lg">Outlets</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-md px-page-margin py-3.5 pb-8">
+
+      <!-- Filter & Sort Bar -->
+      <section aria-label="Filter and sort controls" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button id="open-filters-btn" type="button" class="shrink-0 inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-full bg-light-surface border border-light-outline-variant hover:bg-light-surface-container-low text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-sm">Filters</span>
+          <span id="active-filter-badge" class="hidden min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm items-center justify-center tabular-nums">1</span>
+        </button>
+
+        <button id="quick-sort-btn" type="button" class="shrink-0 inline-flex items-center gap-1 min-h-[36px] px-3 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">swap_vert</span>
+          <span id="active-sort-label" data-design-text-token="label-sm">Sort: Relevance</span>
+        </button>
+
+        <!-- Active Category Filter Chip (shown when a category filter is selected) -->
+        <button id="active-category-pill" type="button" class="hidden shrink-0 items-center gap-1 min-h-[36px] px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span id="active-category-pill-text" data-design-text-token="label-sm">Food</span>
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+        </button>
+
+        <!-- Active Availability Chip (shown when Available/Open only is selected) -->
+        <button id="active-avail-pill" type="button" class="hidden shrink-0 items-center gap-1 min-h-[36px] px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span id="active-avail-pill-text" data-design-text-token="label-sm">Available now</span>
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+        </button>
+      </section>
+
+      <!-- Calm Loading State (hidden by default) -->
+      <section id="search-loading-state" aria-live="polite" class="hidden py-10 flex flex-col items-center justify-center gap-2 text-center">
+        <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">progress_activity</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Updating search results...
+        </p>
+      </section>
+
+      <!-- Recoverable Error State (hidden by default) -->
+      <section id="search-error-state" role="alert" class="hidden py-8 px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-3">
+        <span class="material-symbols-outlined text-[28px] text-light-error" aria-hidden="true">wifi_off</span>
+        <div class="flex flex-col gap-1 max-w-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Unable to load search results
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            We could not reach the search service right now. Please try again.
+          </p>
+        </div>
+        <button id="retry-search-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span data-design-text-token="label-sm">Retry search</span>
+        </button>
+      </section>
+
+      <!-- Empty State (hidden by default) -->
+      <section id="search-empty-state" aria-live="polite" class="hidden py-10 px-4 rounded-md bg-light-surface-container-low flex flex-col items-center text-center gap-3">
+        <span class="material-symbols-outlined text-[28px] text-light-on-surface-variant" aria-hidden="true">search_off</span>
+        <div class="flex flex-col gap-1 max-w-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            No matching results
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            Try a different search term or reset your active filters.
+          </p>
+        </div>
+        <button id="reset-search-filters-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded bg-light-surface border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span data-design-text-token="label-sm">Reset filters</span>
+        </button>
+      </section>
+
+      <!-- Results Container -->
+      <section id="results-list-container" aria-label="Search results" class="flex flex-col divide-y divide-light-outline-variant border-t border-b border-light-outline-variant">
+
+        <!-- Default Product Results (matching "Adyar") -->
+        <a href="../outlet-storefront/OutletStorefront.html" class="py-3.5 flex items-start justify-between gap-3 hover:bg-light-surface-container-low px-1 rounded transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <div class="w-20 h-20 rounded bg-light-surface-container-low overflow-hidden shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTdRoJpl9VaLRlbHxMWMswwxU6eb1zUB-taxDYDWLWndiKEddIJ2gLGEpgbHXcW19bji7n7jYDoPHE1gKk-PEC-sEInsjd0g_3m51pcCntQpLXXfrfYcJnWMTfHZRDsEB2RPHC0LqAe058V4Umz3fvxwpPPq49fTEbFWtiXvD00972i9iFgemsl0CffL-UjUXreCIq9xTo3FhESWbbarmPQeLhEbzUnGRkX6eOzZ0tG7fJnLqE6VbN3Q" alt="Saffron Lamb Mandi" class="w-full h-full object-cover">
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Saffron Lamb Mandi</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Al-Marwa Kitchen · Adyar • Food</p>
+            <div class="flex items-center gap-2 mt-1">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">₹380</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-hover">Available</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="../outlet-storefront/OutletStorefront.html" class="py-3.5 flex items-start justify-between gap-3 hover:bg-light-surface-container-low px-1 rounded transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <div class="w-20 h-20 rounded bg-light-surface-container-low overflow-hidden shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAb_yMf0PNCjxFc2BGNxgi0DUFCYQ-nghMIH4Oq9UzjL5qRKb6wrS6HcxoL56xHiTFZXrRCPazoNv9H4MWkrOjHMWIPtOLBASZzeR2vySDj_uDgMnRBlDfFVS-DlQE_kcrcIfALGQ5CwjAMyxFLXxxz0aqtTgENpUm8zJIbd4NCJpTdLQMd6xtqTtcIUfnhhKawTr0JBgEuEs8EN62lSQvOb09rP9I3bGKjYb_0qqI5yWAAN04cvp7bnrFfW3P" alt="Herb Chicken Shawarma" class="w-full h-full object-cover">
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Herb Chicken Shawarma</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Cedar &amp; Hearth · Adyar • Food</p>
+            <div class="flex items-center gap-2 mt-1">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">₹210</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-hover">Available</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="../outlet-storefront/OutletStorefront.html" class="py-3.5 flex items-start justify-between gap-3 hover:bg-light-surface-container-low px-1 rounded transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <div class="w-20 h-20 rounded bg-light-surface-container-low overflow-hidden shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnQRrKZWrYVk0B1CqW8ulAlMgqwgHfLoqywj55H2uhhaGfsISxIpN4hjfNLcZeSNFGSWJ62hcoCIYds7yjyHHmpk2mVxeTUGiPWKvgtYPpdGy7jklwM9-IWFUdNcIdlF0h-k3BWvnWX2eBb1RVqaiQa2jj21Ssh8Qj8_hh2b5ILMRxiQA_7Gu7NANO6GFRvnMi5GTRz4On_0kMc0pOqDXbP2sH0JW62ZGN6W8uCwPzilLLab7PDOPwCiE" alt="Wrapped halal butcher parcel with rosemary" class="w-full h-full object-cover">
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Herb Cut Pack</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Crescent Culinary Cuts · Adyar • Meat</p>
+            <div class="flex items-center gap-2 mt-1">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">₹560</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-hover">Available</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="../outlet-storefront/OutletStorefront.html" class="py-3.5 flex items-start justify-between gap-3 hover:bg-light-surface-container-low px-1 rounded transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <div class="w-20 h-20 rounded bg-light-surface-container-low overflow-hidden shrink-0 opacity-60">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCWRRFMYVkI1ISmfxfjyjZKj2n6RfTSpors-RrcCD9HGT3EboyBufxlYihCy8nUqM3jg-JbMNHfWGWTHKS_9jG-HP5yW0CXSaV4cSjQpkipz2yLbEWh2Exldfj8bx3S2IikyYyJovkWaJni6_24HuzO4Mk6wRWOR3U50Bu-rdseL6oQmoNS9pL4PxkAjUw-5mFdy2wVLJMQJeizpQoJGzy0Vh-VQNoVNuuAPurqjFevaP5iDZrzoYS64NtYSiU" alt="Tailored ivory linen abaya" class="w-full h-full object-cover">
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">Ivory Linen Abaya</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Noora Modest Studio · Adyar • Clothing</p>
+            <div class="flex items-center gap-2 mt-1">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant tabular-nums">₹2,450</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Unavailable</span>
+            </div>
+          </div>
+        </a>
+
+      </section>
+
+    </main>
+
+    <!-- Filter & Sort Bottom Sheet (hidden by default) -->
+    <div id="filter-sheet-backdrop" class="hidden fixed inset-0 z-30 bg-light-on-surface/40 flex items-end justify-center" role="dialog" aria-modal="true" aria-labelledby="filter-sheet-title">
+      <div class="w-full max-w-md bg-light-surface rounded-t-lg border-t border-light-outline-variant px-page-margin pt-4 pb-6 flex flex-col gap-5">
+        <div class="flex items-center justify-between">
+          <h2 id="filter-sheet-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+            Filters &amp; Sort
+          </h2>
+          <button id="close-filters-btn" type="button" aria-label="Close filters" class="inline-flex items-center justify-center w-10 h-10 rounded-full hover:bg-light-surface-container-low text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Supported Category Filter (Food, Meat, Clothing only) -->
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Category</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-sheet-cat="All" class="sheet-cat-btn min-h-[36px] px-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">All</button>
+            <button type="button" data-sheet-cat="Food" class="sheet-cat-btn min-h-[36px] px-3.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Food</button>
+            <button type="button" data-sheet-cat="Meat" class="sheet-cat-btn min-h-[36px] px-3.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Meat</button>
+            <button type="button" data-sheet-cat="Clothing" class="sheet-cat-btn min-h-[36px] px-3.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Clothing</button>
+          </div>
+        </div>
+
+        <!-- Supported Availability Filter -->
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Availability</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-sheet-avail="all" class="sheet-avail-btn min-h-[36px] px-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Show all</button>
+            <button type="button" data-sheet-avail="available" class="sheet-avail-btn min-h-[36px] px-3.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Available / Open now</button>
+          </div>
+        </div>
+
+        <!-- Supported Sort Options -->
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sort by</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-sheet-sort="relevance" class="sheet-sort-btn min-h-[36px] px-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Relevance</button>
+            <button type="button" data-sheet-sort="price-asc" class="sheet-sort-btn min-h-[36px] px-3.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Price: Low to High</button>
+            <button type="button" data-sheet-sort="price-desc" class="sheet-sort-btn min-h-[36px] px-3.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Price: High to Low</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 pt-2 border-t border-light-outline-variant">
+          <button id="sheet-reset-btn" type="button" class="flex-1 min-h-[44px] px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant hover:bg-light-surface-container-low text-light-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Reset</span>
+          </button>
+          <button id="sheet-apply-btn" type="button" class="flex-1 min-h-[44px] px-4 py-2.5 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Apply</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="cbb5c8aec93c9f70===../../images/food_lamb_mandi.jpg|||157d50f645235745===../../images/food_chicken_shawarma.jpg|||6dbb3abcd13434c4===../../images/meat_butcher_box.jpg|||f46eb592f8acc531===../../images/clothing_linen_abaya.jpg|||6dbb3abcd13434c4===../../images/meat_butcher_box.jpg|||0c5c7a8072f1da69===../../images/food_kunafa_pistachio.jpg|||9cbb3f9ba953de5d===../../images/merchant_cedar_hearth.jpg|||cbb5c8aec93c9f70===../../images/food_lamb_mandi.jpg|||6dbb3abcd13434c4===../../images/meat_butcher_box.jpg|||f46eb592f8acc531===../../images/clothing_linen_abaya.jpg|||d85c90d2c60f3e20===../../images/merchant_al_barakah.jpg">
+    (function () {
+      const productsData = [
+        {
+          name: 'Saffron Lamb Mandi',
+          outlet: 'Al-Marwa Kitchen · Adyar',
+          category: 'Food',
+          price: 380,
+          available: true,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBTdRoJpl9VaLRlbHxMWMswwxU6eb1zUB-taxDYDWLWndiKEddIJ2gLGEpgbHXcW19bji7n7jYDoPHE1gKk-PEC-sEInsjd0g_3m51pcCntQpLXXfrfYcJnWMTfHZRDsEB2RPHC0LqAe058V4Umz3fvxwpPPq49fTEbFWtiXvD00972i9iFgemsl0CffL-UjUXreCIq9xTo3FhESWbbarmPQeLhEbzUnGRkX6eOzZ0tG7fJnLqE6VbN3Q',
+          alt: 'Saffron Lamb Mandi'
+        },
+        {
+          name: 'Herb Chicken Shawarma',
+          outlet: 'Cedar & Hearth · Adyar',
+          category: 'Food',
+          price: 210,
+          available: true,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAAb_yMf0PNCjxFc2BGNxgi0DUFCYQ-nghMIH4Oq9UzjL5qRKb6wrS6HcxoL56xHiTFZXrRCPazoNv9H4MWkrOjHMWIPtOLBASZzeR2vySDj_uDgMnRBlDfFVS-DlQE_kcrcIfALGQ5CwjAMyxFLXxxz0aqtTgENpUm8zJIbd4NCJpTdLQMd6xtqTtcIUfnhhKawTr0JBgEuEs8EN62lSQvOb09rP9I3bGKjYb_0qqI5yWAAN04cvp7bnrFfW3P',
+          alt: 'Herb Chicken Shawarma'
+        },
+        {
+          name: 'Herb Cut Pack',
+          outlet: 'Crescent Culinary Cuts · Adyar',
+          category: 'Meat',
+          price: 560,
+          available: true,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAnQRrKZWrYVk0B1CqW8ulAlMgqwgHfLoqywj55H2uhhaGfsISxIpN4hjfNLcZeSNFGSWJ62hcoCIYds7yjyHHmpk2mVxeTUGiPWKvgtYPpdGy7jklwM9-IWFUdNcIdlF0h-k3BWvnWX2eBb1RVqaiQa2jj21Ssh8Qj8_hh2b5ILMRxiQA_7Gu7NANO6GFRvnMi5GTRz4On_0kMc0pOqDXbP2sH0JW62ZGN6W8uCwPzilLLab7PDOPwCiE',
+          alt: 'Wrapped halal butcher parcel with rosemary'
+        },
+        {
+          name: 'Ivory Linen Abaya',
+          outlet: 'Noora Modest Studio · Adyar',
+          category: 'Clothing',
+          price: 2450,
+          available: false,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCWRRFMYVkI1ISmfxfjyjZKj2n6RfTSpors-RrcCD9HGT3EboyBufxlYihCy8nUqM3jg-JbMNHfWGWTHKS_9jG-HP5yW0CXSaV4cSjQpkipz2yLbEWh2Exldfj8bx3S2IikyYyJovkWaJni6_24HuzO4Mk6wRWOR3U50Bu-rdseL6oQmoNS9pL4PxkAjUw-5mFdy2wVLJMQJeizpQoJGzy0Vh-VQNoVNuuAPurqjFevaP5iDZrzoYS64NtYSiU',
+          alt: 'Tailored ivory linen abaya'
+        },
+        {
+          name: 'Mutton Curry Cut',
+          outlet: 'Al-Barakah Butcher · Mylapore',
+          category: 'Meat',
+          price: 490,
+          available: true,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAnQRrKZWrYVk0B1CqW8ulAlMgqwgHfLoqywj55H2uhhaGfsISxIpN4hjfNLcZeSNFGSWJ62hcoCIYds7yjyHHmpk2mVxeTUGiPWKvgtYPpdGy7jklwM9-IWFUdNcIdlF0h-k3BWvnWX2eBb1RVqaiQa2jj21Ssh8Qj8_hh2b5ILMRxiQA_7Gu7NANO6GFRvnMi5GTRz4On_0kMc0pOqDXbP2sH0JW62ZGN6W8uCwPzilLLab7PDOPwCiE',
+          alt: 'Wrapped halal butcher parcel'
+        },
+        {
+          name: 'Pistachio Kunafa',
+          outlet: 'Noor Bakery · T. Nagar',
+          category: 'Food',
+          price: 220,
+          available: true,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAObCXGMw2fRKogmgWnCp6wTFOAY6mywSeC5mBI5ZtaISLca3xNVGm8cKlY7838ja1SisV9PrJ3xTXogLXha40xtd7RuaNxFVRy304XMKMT93FbTRH_D7gYxphryWpxD7q0IseTCejXMCn7QMtDTnXiIKKz-qrOKYN9Fl6UD1TFhYR5ayDaiSNPoJBSOKWmDatm4P0ppBnRLo7VEojVy8v-k09cxw6t7FPIsdVEuF7o0Bu1EOf6Cdn9zUJGBajknw',
+          alt: 'Pistachio Kunafa pastry'
+        }
+      ];
+
+      const outletsData = [
+        {
+          name: 'Cedar & Hearth · Adyar',
+          category: 'Food',
+          delivery: '20–30 min delivery',
+          open: true,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBqfoagEVEikLtGlCChTtUCVhV5eUjcMPjG4KnH-qEwKGVEc9A2ocyQAGzHzD7Cja3ClL0g89XVVKx5MCrPFa0SER6Lr556n8I6uIbjmr1khW-KTMZ27PVb2oWfpPmuFRyUmx3hMvRHz0Yi61wflYGxfBWp1_XwKA1J9fXBa3Yet4dCekoJcM5EkwjnYbC4jLl5E7aFMUEAH4upNwhcEv2LEVIwpEv-EhP1m0WXpuaI-6NvoOK3phLRfTbL26AZbw',
+          alt: 'Cedar and Hearth kitchen counter'
+        },
+        {
+          name: 'Al-Marwa Kitchen · Adyar',
+          category: 'Food',
+          delivery: '25–35 min delivery',
+          open: true,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBTdRoJpl9VaLRlbHxMWMswwxU6eb1zUB-taxDYDWLWndiKEddIJ2gLGEpgbHXcW19bji7n7jYDoPHE1gKk-PEC-sEInsjd0g_3m51pcCntQpLXXfrfYcJnWMTfHZRDsEB2RPHC0LqAe058V4Umz3fvxwpPPq49fTEbFWtiXvD00972i9iFgemsl0CffL-UjUXreCIq9xTo3FhESWbbarmPQeLhEbzUnGRkX6eOzZ0tG7fJnLqE6VbN3Q',
+          alt: 'Al-Marwa Kitchen Saffron Lamb Mandi'
+        },
+        {
+          name: 'Crescent Culinary Cuts · Adyar',
+          category: 'Meat',
+          delivery: 'Same-day delivery',
+          open: true,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAnQRrKZWrYVk0B1CqW8ulAlMgqwgHfLoqywj55H2uhhaGfsISxIpN4hjfNLcZeSNFGSWJ62hcoCIYds7yjyHHmpk2mVxeTUGiPWKvgtYPpdGy7jklwM9-IWFUdNcIdlF0h-k3BWvnWX2eBb1RVqaiQa2jj21Ssh8Qj8_hh2b5ILMRxiQA_7Gu7NANO6GFRvnMi5GTRz4On_0kMc0pOqDXbP2sH0JW62ZGN6W8uCwPzilLLab7PDOPwCiE',
+          alt: 'Crescent Culinary Cuts butcher parcel'
+        },
+        {
+          name: 'Noora Modest Studio · Adyar',
+          category: 'Clothing',
+          delivery: 'Opens at 10:00 AM',
+          open: false,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCWRRFMYVkI1ISmfxfjyjZKj2n6RfTSpors-RrcCD9HGT3EboyBufxlYihCy8nUqM3jg-JbMNHfWGWTHKS_9jG-HP5yW0CXSaV4cSjQpkipz2yLbEWh2Exldfj8bx3S2IikyYyJovkWaJni6_24HuzO4Mk6wRWOR3U50Bu-rdseL6oQmoNS9pL4PxkAjUw-5mFdy2wVLJMQJeizpQoJGzy0Vh-VQNoVNuuAPurqjFevaP5iDZrzoYS64NtYSiU',
+          alt: 'Noora Modest Studio linen abaya'
+        },
+        {
+          name: 'Al-Barakah Butcher · Mylapore',
+          category: 'Meat',
+          delivery: 'Same-day delivery',
+          open: true,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAJOgMEJeoGSq7PPOGyOa1JS6l6vRdefdJLjZHb82kIZmv0xCbn4k_ke5FF3gmOnq-Q1dmQW8MtxlqVRAkKBEU4VLuhx6mH-3iZ-n-K5UlZcGtz67_4-UBitBd2CBoz9rui86oyhxMvCZ61RqBP98PEY0r3OD9O5LhtCOL-pA9vQozrJdMy9LodSlBfYwtxqrS40AvVXwEsYxwolXuJbCKI7JexRlXX8JgSxBsVKQtLkBGMYXX9PvX8KXEdJTI',
+          alt: 'Al-Barakah Butcher counter'
+        }
+      ];
+
+      let activeTab = 'products';
+      let query = 'Adyar';
+      let filterCategory = 'All';
+      let filterAvail = 'all';
+      let sortBy = 'relevance';
+
+      let draftCategory = 'All';
+      let draftAvail = 'all';
+      let draftSort = 'relevance';
+
+      const searchInput = document.getElementById('results-search-input');
+      const clearBtn = document.getElementById('clear-results-search');
+      const countLabel = document.getElementById('results-count-label');
+      const resultTabs = document.querySelectorAll('.result-type-tab');
+      const listContainer = document.getElementById('results-list-container');
+      const emptyState = document.getElementById('search-empty-state');
+      const loadingState = document.getElementById('search-loading-state');
+      const errorState = document.getElementById('search-error-state');
+      const retryBtn = document.getElementById('retry-search-btn');
+      const resetEmptyBtn = document.getElementById('reset-search-filters-btn');
+
+      const filterBadge = document.getElementById('active-filter-badge');
+      const sortLabel = document.getElementById('active-sort-label');
+      const catPill = document.getElementById('active-category-pill');
+      const catPillText = document.getElementById('active-category-pill-text');
+      const availPill = document.getElementById('active-avail-pill');
+      const availPillText = document.getElementById('active-avail-pill-text');
+
+      const sheetBackdrop = document.getElementById('filter-sheet-backdrop');
+      const openFiltersBtn = document.getElementById('open-filters-btn');
+      const closeFiltersBtn = document.getElementById('close-filters-btn');
+      const quickSortBtn = document.getElementById('quick-sort-btn');
+      const sheetApplyBtn = document.getElementById('sheet-apply-btn');
+      const sheetResetBtn = document.getElementById('sheet-reset-btn');
+
+      function updateFilterChips() {
+        let count = 0;
+        if (filterCategory !== 'All') {
+          count += 1;
+          catPill.classList.remove('hidden');
+          catPill.classList.add('inline-flex');
+          catPillText.textContent = filterCategory;
+        } else {
+          catPill.classList.add('hidden');
+          catPill.classList.remove('inline-flex');
+        }
+
+        if (filterAvail !== 'all') {
+          count += 1;
+          availPill.classList.remove('hidden');
+          availPill.classList.add('inline-flex');
+          availPillText.textContent = activeTab === 'products' ? 'Available now' : 'Open now';
+        } else {
+          availPill.classList.add('hidden');
+          availPill.classList.remove('inline-flex');
+        }
+
+        if (count > 0) {
+          filterBadge.textContent = String(count);
+          filterBadge.classList.remove('hidden');
+          filterBadge.classList.add('inline-flex');
+        } else {
+          filterBadge.classList.add('hidden');
+          filterBadge.classList.remove('inline-flex');
+        }
+
+        if (sortBy === 'price-asc') sortLabel.textContent = 'Sort: Price Low–High';
+        else if (sortBy === 'price-desc') sortLabel.textContent = 'Sort: Price High–Low';
+        else sortLabel.textContent = 'Sort: Relevance';
+      }
+
+      function renderResults() {
+        updateFilterChips();
+        const q = query.trim().toLowerCase();
+        errorState.classList.add('hidden');
+
+        if (activeTab === 'products') {
+          let items = productsData.filter(function (p) {
+            const matchQ =
+              !q ||
+              p.name.toLowerCase().includes(q) ||
+              p.outlet.toLowerCase().includes(q) ||
+              p.category.toLowerCase().includes(q);
+            const matchCat = filterCategory === 'All' || p.category === filterCategory;
+            const matchAvail = filterAvail === 'all' || p.available;
+            return matchQ && matchCat && matchAvail;
+          });
+
+          if (sortBy === 'price-asc') items = items.slice().sort(function (a, b) { return a.price - b.price; });
+          if (sortBy === 'price-desc') items = items.slice().sort(function (a, b) { return b.price - a.price; });
+
+          countLabel.textContent = items.length === 1 ? '1 product' : items.length + ' products';
+
+          if (items.length === 0) {
+            listContainer.classList.add('hidden');
+            emptyState.classList.remove('hidden');
+            return;
+          }
+
+          emptyState.classList.add('hidden');
+          listContainer.classList.remove('hidden');
+          listContainer.innerHTML = items
+            .map(function (p) {
+              const titleColor = p.available ? 'text-light-on-surface' : 'text-light-on-surface-variant';
+              const statusColor = p.available ? 'text-light-primary-hover' : 'text-light-on-surface-variant';
+              const statusText = p.available ? 'Available' : 'Unavailable';
+              const imgOpacity = p.available ? '' : ' opacity-60';
+              return (
+                '<a href="../outlet-storefront/OutletStorefront.html" class="py-3.5 flex items-start justify-between gap-3 hover:bg-light-surface-container-low px-1 rounded transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">' +
+                '<div class="w-20 h-20 rounded bg-light-surface-container-low overflow-hidden shrink-0' + imgOpacity + '">' +
+                '<img src="' + p.img + '" alt="' + p.alt + '" class="w-full h-full object-cover" />' +
+                '</div>' +
+                '<div class="flex-1 min-w-0 flex flex-col gap-0.5">' +
+                '<h2 data-design-text-token="title-md" class="font-title text-title-md ' + titleColor + '">' + p.name + '</h2>' +
+                '<p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">' + p.outlet + ' • ' + p.category + '</p>' +
+                '<div class="flex items-center gap-2 mt-1">' +
+                '<span data-design-text-token="title-md" class="font-title text-title-md ' + titleColor + ' tabular-nums">₹' + p.price.toLocaleString('en-IN') + '</span>' +
+                '<span data-design-text-token="label-sm" class="font-label text-label-sm ' + statusColor + '">' + statusText + '</span>' +
+                '</div></div></a>'
+              );
+            })
+            .join('');
+        } else {
+          const items = outletsData.filter(function (o) {
+            const matchQ =
+              !q ||
+              o.name.toLowerCase().includes(q) ||
+              o.category.toLowerCase().includes(q);
+            const matchCat = filterCategory === 'All' || o.category === filterCategory;
+            const matchAvail = filterAvail === 'all' || o.open;
+            return matchQ && matchCat && matchAvail;
+          });
+
+          countLabel.textContent = items.length === 1 ? '1 outlet' : items.length + ' outlets';
+
+          if (items.length === 0) {
+            listContainer.classList.add('hidden');
+            emptyState.classList.remove('hidden');
+            return;
+          }
+
+          emptyState.classList.add('hidden');
+          listContainer.classList.remove('hidden');
+          listContainer.innerHTML = items
+            .map(function (o) {
+              const statusColor = o.open ? 'text-light-primary-hover' : 'text-light-on-surface-variant';
+              const statusText = o.open ? 'Open now' : 'Closed';
+              return (
+                '<a href="../outlet-storefront/OutletStorefront.html" class="py-3.5 flex items-start justify-between gap-3 hover:bg-light-surface-container-low px-1 rounded transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">' +
+                '<div class="w-20 h-20 rounded bg-light-surface-container-low overflow-hidden shrink-0">' +
+                '<img src="' + o.img + '" alt="' + o.alt + '" class="w-full h-full object-cover" />' +
+                '</div>' +
+                '<div class="flex-1 min-w-0 flex flex-col gap-0.5">' +
+                '<div class="flex items-baseline justify-between gap-2">' +
+                '<h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">' + o.name + '</h2>' +
+                '<span data-design-text-token="label-sm" class="font-label text-label-sm ' + statusColor + ' shrink-0">' + statusText + '</span>' +
+                '</div>' +
+                '<p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">' + o.category + '</p>' +
+                '<p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">' + o.delivery + '</p>' +
+                '</div></a>'
+              );
+            })
+            .join('');
+        }
+      }
+
+      function syncSheetButtons() {
+        document.querySelectorAll('.sheet-cat-btn').forEach(function (b) {
+          const on = b.getAttribute('data-sheet-cat') === draftCategory;
+          b.classList.toggle('bg-light-primary', on);
+          b.classList.toggle('text-light-on-primary', on);
+          b.classList.toggle('bg-light-surface-container-low', !on);
+          b.classList.toggle('text-light-on-surface', !on);
+        });
+        document.querySelectorAll('.sheet-avail-btn').forEach(function (b) {
+          const on = b.getAttribute('data-sheet-avail') === draftAvail;
+          b.classList.toggle('bg-light-primary', on);
+          b.classList.toggle('text-light-on-primary', on);
+          b.classList.toggle('bg-light-surface-container-low', !on);
+          b.classList.toggle('text-light-on-surface', !on);
+        });
+        document.querySelectorAll('.sheet-sort-btn').forEach(function (b) {
+          const on = b.getAttribute('data-sheet-sort') === draftSort;
+          b.classList.toggle('bg-light-primary', on);
+          b.classList.toggle('text-light-on-primary', on);
+          b.classList.toggle('bg-light-surface-container-low', !on);
+          b.classList.toggle('text-light-on-surface', !on);
+        });
+      }
+
+      function openSheet() {
+        draftCategory = filterCategory;
+        draftAvail = filterAvail;
+        draftSort = sortBy;
+        syncSheetButtons();
+        sheetBackdrop.classList.remove('hidden');
+      }
+
+      openFiltersBtn.addEventListener('click', openSheet);
+      quickSortBtn.addEventListener('click', openSheet);
+      closeFiltersBtn.addEventListener('click', function () {
+        sheetBackdrop.classList.add('hidden');
+      });
+
+      document.querySelectorAll('.sheet-cat-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          draftCategory = b.getAttribute('data-sheet-cat');
+          syncSheetButtons();
+        });
+      });
+      document.querySelectorAll('.sheet-avail-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          draftAvail = b.getAttribute('data-sheet-avail');
+          syncSheetButtons();
+        });
+      });
+      document.querySelectorAll('.sheet-sort-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          draftSort = b.getAttribute('data-sheet-sort');
+          syncSheetButtons();
+        });
+      });
+
+      sheetResetBtn.addEventListener('click', function () {
+        draftCategory = 'All';
+        draftAvail = 'all';
+        draftSort = 'relevance';
+        syncSheetButtons();
+      });
+
+      sheetApplyBtn.addEventListener('click', function () {
+        filterCategory = draftCategory;
+        filterAvail = draftAvail;
+        sortBy = draftSort;
+        sheetBackdrop.classList.add('hidden');
+        renderResults();
+      });
+
+      catPill.addEventListener('click', function () {
+        filterCategory = 'All';
+        renderResults();
+      });
+
+      availPill.addEventListener('click', function () {
+        filterAvail = 'all';
+        renderResults();
+      });
+
+      resultTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeTab = tab.getAttribute('data-result-tab');
+          resultTabs.forEach(function (t) {
+            const on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.classList.toggle('border-light-primary', on);
+            t.classList.toggle('text-light-primary-hover', on);
+            t.classList.toggle('border-transparent', !on);
+            t.classList.toggle('text-light-on-surface-variant', !on);
+          });
+          listContainer.classList.add('hidden');
+          emptyState.classList.add('hidden');
+          loadingState.classList.remove('hidden');
+          setTimeout(function () {
+            loadingState.classList.add('hidden');
+            renderResults();
+          }, 200);
+        });
+      });
+
+      searchInput.addEventListener('input', function () {
+        query = searchInput.value;
+        if (query.length > 0) {
+          clearBtn.classList.remove('hidden');
+          clearBtn.classList.add('inline-flex');
+        } else {
+          clearBtn.classList.add('hidden');
+          clearBtn.classList.remove('inline-flex');
+        }
+        renderResults();
+      });
+
+      clearBtn.addEventListener('click', function () {
+        query = '';
+        searchInput.value = '';
+        clearBtn.classList.add('hidden');
+        clearBtn.classList.remove('inline-flex');
+        renderResults();
+        searchInput.focus();
+      });
+
+      resetEmptyBtn.addEventListener('click', function () {
+        query = '';
+        searchInput.value = '';
+        filterCategory = 'All';
+        filterAvail = 'all';
+        sortBy = 'relevance';
+        clearBtn.classList.add('hidden');
+        renderResults();
+      });
+
+      retryBtn.addEventListener('click', function () {
+        errorState.classList.add('hidden');
+        renderResults();
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,809 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Admin — Create / Edit Service Area (ADM-SERVICE-002)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-light-on-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex bg-light-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar Navigation (Matches Existing Admin Screens) -->
+    <aside id="admin-sidebar" aria-label="Admin navigation" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-light-surface border-r border-light-outline-variant flex flex-col transform -translate-x-full transition-transform duration-surface-enter ease-surface-enter lg:static lg:translate-x-0 lg:shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-16 px-5 flex items-center justify-between border-b border-light-outline-variant shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span data-design-text-token="brand-wordmark" class="font-brand text-brand-wordmark text-light-primary">Lahm</span>
+          <span data-design-text-token="label-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Admin</span>
+        </div>
+        <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded hover:bg-light-surface-container-low text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body-md">Dashboard</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Onboarding</span>
+        </div>
+        <a href="../admin-merchant-applications/MerchantApplications.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">storefront</span>
+            <span data-design-text-token="body-md">Merchant Applications</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm tabular-nums">7</span>
+        </a>
+        <a href="../admin-partner-applications/PartnerApplications.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">badge</span>
+            <span data-design-text-token="body-md">Delivery Partner Applications</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm tabular-nums">12</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Directory</span>
+        </div>
+        <a href="#merchants" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">store</span>
+          <span data-design-text-token="body-md">Merchants</span>
+        </a>
+        <a href="#delivery-partners" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">two_wheeler</span>
+          <span data-design-text-token="body-md">Delivery Partners</span>
+        </a>
+        <a href="#customers" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">group</span>
+          <span data-design-text-token="body-md">Customers</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Operations</span>
+        </div>
+        <a href="../admin-orders/Orders.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="body-md">Orders</span>
+        </a>
+        <a href="../admin-live-deliveries/LiveDeliveries.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">local_shipping</span>
+          <span data-design-text-token="body-md">Live Deliveries</span>
+        </a>
+        <a href="#returns" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">assignment_return</span>
+          <span data-design-text-token="body-md">Returns</span>
+        </a>
+        <a href="../admin-support-tickets/AdminSupportTickets.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="body-md">Support</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">5</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Finance</span>
+        </div>
+        <a href="#refunds" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">currency_rupee</span>
+          <span data-design-text-token="body-md">Refunds</span>
+        </a>
+        <a href="../admin-partner-deposits/PartnerDeposits.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">account_balance_wallet</span>
+          <span data-design-text-token="body-md">Partner Deposits</span>
+        </a>
+        <a href="#merchant-settlements" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">payments</span>
+          <span data-design-text-token="body-md">Merchant Settlements</span>
+        </a>
+        <a href="#partner-payouts" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">account_balance</span>
+          <span data-design-text-token="body-md">Partner Payouts</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Platform</span>
+        </div>
+        <a href="../admin-service-areas/ServiceAreas.html" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+          <span data-design-text-token="label-sm">Service Areas</span>
+        </a>
+        <a href="#audit-log" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">history</span>
+          <span data-design-text-token="body-md">Audit Log</span>
+        </a>
+        <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">settings</span>
+          <span data-design-text-token="body-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-light-outline-variant px-4 md:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded hover:bg-light-surface-container-low text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-3 min-w-0">
+            <span id="top-bar-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface min-w-0 truncate">Create Service Area</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" class="hidden md:flex items-center gap-2 w-56 xl:w-72 h-10 px-3 rounded-md bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search orders, merchants, tickets..." aria-label="Global search" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          </div>
+
+          <button type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="absolute top-1.5 right-1.5 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </button>
+
+          <button type="button" class="inline-flex items-center gap-2.5 h-11 pl-1.5 pr-3 rounded-full hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-deep-teal text-light-on-primary font-label text-label-sm">AR</span>
+            <span class="hidden sm:flex flex-col items-start text-left">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Amina Rahman</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-tight">Operations Admin</span>
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Main -->
+      <main class="flex-1 p-4 md:p-6 flex flex-col gap-5">
+
+        <!-- Page Header + Mode Switcher -->
+        <div class="flex flex-col xl:flex-row xl:items-start xl:justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <div class="flex flex-wrap items-center gap-3">
+              <button id="back-to-list-btn" type="button" class="inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+                <span>Back to Service Areas</span>
+              </button>
+              <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+                <a href="../admin-service-areas/ServiceAreas.html" id="breadcrumb-list-link" class="hover:text-light-primary">Service Areas</a>
+                <span aria-hidden="true">/</span>
+                <span id="breadcrumb-current" class="text-light-on-surface font-label">Create Service Area</span>
+              </nav>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <h1 id="page-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Create Service Area</h1>
+              <span id="unsaved-pill" class="hidden inline-flex items-center px-2 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm">Unsaved changes</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-2xl">
+              Define the service area name, city, locality description, geographic coverage boundary, and activation status. Saving a service area does not automatically change existing orders.
+            </p>
+          </div>
+
+          <!-- Mode / State Preview Switcher -->
+          <div role="group" aria-label="Preview editor states" class="inline-flex flex-wrap items-center gap-1 p-1 rounded-md bg-light-surface border border-light-outline-variant self-start">
+            <button type="button" data-mode="create" class="mode-btn px-2.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Create Mode</button>
+            <button type="button" data-mode="edit" class="mode-btn px-2.5 py-1.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm">Edit Mode</button>
+            <button type="button" data-mode="validation" class="mode-btn px-2.5 py-1.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm">Validation Error</button>
+            <button type="button" data-mode="save_error" class="mode-btn px-2.5 py-1.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm">Save Error</button>
+          </div>
+        </div>
+
+        <!-- Save Error Banner -->
+        <div id="save-error-banner" role="alert" class="hidden rounded-md bg-light-surface border border-light-error p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">error_outline</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-light-error">Unable to save service area</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">The service area configuration could not be saved right now. Review your entries and try again.</span>
+            </div>
+          </div>
+          <button id="dismiss-save-error-btn" type="button" class="px-3 py-1.5 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface">Dismiss</button>
+        </div>
+
+        <!-- Save Success Banner -->
+        <div id="save-success-banner" role="status" class="hidden rounded-md bg-light-surface border border-light-primary p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-deep-teal shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col gap-0.5">
+              <span id="save-success-title" class="font-label text-label-sm text-deep-teal">Service area saved</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Configuration recorded. Existing orders are not modified by this change.</span>
+            </div>
+          </div>
+          <a href="../admin-service-areas/ServiceAreas.html" class="px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Return to List</a>
+        </div>
+
+        <!-- Main Two-Column Editor: Left Form (5 cols) + Right Boundary Map (7 cols) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+
+          <!-- Left 5 Columns: Service Area Form -->
+          <form id="service-area-form" novalidate class="xl:col-span-5 rounded-md bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Area Details</h2>
+              <span class="font-body text-body-sm text-light-on-surface-variant"><span class="text-light-error">*</span> Required</span>
+            </div>
+
+            <!-- Service Area Name -->
+            <div class="flex flex-col gap-1.5">
+              <label for="area-name-input" class="font-label text-label-sm text-light-on-surface">
+                Service Area Name <span class="text-light-error">*</span>
+              </label>
+              <input id="area-name-input" type="text" required placeholder="e.g. Royapettah" class="h-11 px-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <p id="err-area-name" class="hidden font-body text-body-sm text-light-error">Service area name is required.</p>
+            </div>
+
+            <!-- City -->
+            <div class="flex flex-col gap-1.5">
+              <label for="area-city-input" class="font-label text-label-sm text-light-on-surface">
+                City <span class="text-light-error">*</span>
+              </label>
+              <input id="area-city-input" type="text" required placeholder="e.g. Chennai" class="h-11 px-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <p id="err-area-city" class="hidden font-body text-body-sm text-light-error">City is required.</p>
+            </div>
+
+            <!-- Locality / Area Description -->
+            <div class="flex flex-col gap-1.5">
+              <label for="area-desc-input" class="font-label text-label-sm text-light-on-surface">Locality / Area Description</label>
+              <textarea id="area-desc-input" rows="3" placeholder="Describe the covered neighbourhoods or operational landmarks..." class="px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+            </div>
+
+            <!-- Geographic Boundary Summary Field -->
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-light-on-surface">
+                Geographic Boundary <span class="text-light-error">*</span>
+              </span>
+              <div id="boundary-summary-box" class="rounded bg-light-surface-container-low border border-light-outline-variant p-3.5 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="boundary-status-text" class="font-label text-label-sm text-light-on-surface-variant">No boundary defined</span>
+                  <span id="boundary-vertex-badge" class="px-2 py-0.5 rounded bg-light-surface-container font-mono text-mono-md text-light-on-surface tabular-nums">0 points</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">
+                  Use the interactive map editor to draw or adjust at least 3 boundary points.
+                </p>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="form-edit-boundary-btn" type="button" class="px-3 py-1.5 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-deep-teal">
+                    Draw / Edit on Map
+                  </button>
+                  <button id="form-clear-boundary-btn" type="button" class="px-3 py-1.5 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+                    Clear Boundary
+                  </button>
+                </div>
+              </div>
+              <p id="err-boundary" class="hidden font-body text-body-sm text-light-error">Define a geographic boundary with at least 3 points on the map.</p>
+            </div>
+
+            <!-- Status -->
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-light-on-surface">
+                Status <span class="text-light-error">*</span>
+              </span>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="cursor-pointer rounded border border-light-outline-variant bg-light-surface-container-low p-3 flex items-center gap-2.5 has-[:checked]:border-light-primary has-[:checked]:bg-light-surface">
+                  <input type="radio" name="area-status" value="Active" checked class="text-light-primary focus:ring-light-primary">
+                  <span class="font-label text-label-sm text-light-on-surface">Active</span>
+                </label>
+                <label class="cursor-pointer rounded border border-light-outline-variant bg-light-surface-container-low p-3 flex items-center gap-2.5 has-[:checked]:border-light-primary has-[:checked]:bg-light-surface">
+                  <input type="radio" name="area-status" value="Inactive" class="text-light-primary focus:ring-light-primary">
+                  <span class="font-label text-label-sm text-light-on-surface">Inactive</span>
+                </label>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                Inactive areas do not accept new orders. Existing orders remain unaffected.
+              </p>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="pt-3 border-t border-light-outline-variant flex flex-wrap items-center justify-end gap-2.5">
+              <button id="cancel-btn" type="button" class="min-h-11 px-4 py-2.5 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+                Cancel
+              </button>
+              <button id="submit-btn" type="submit" class="min-h-11 px-5 py-2.5 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+                Create Service Area
+              </button>
+            </div>
+          </form>
+
+          <!-- Right 7 Columns: Large Interactive Geographic Boundary Editor -->
+          <section aria-label="Geographic boundary editor" class="xl:col-span-7 rounded-md bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col">
+
+            <!-- Editor Toolbar -->
+            <div class="p-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-col gap-0.5">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Geographic Boundary Editor</h2>
+                <p id="map-instruction-text" class="font-body text-body-sm text-light-on-surface-variant">
+                  Click on the map canvas to place boundary points (minimum 3 points).
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="tool-draw-btn" type="button" class="inline-flex items-center gap-1.5 h-9 px-3 rounded bg-light-primary text-light-on-primary font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit_location_alt</span>
+                  <span>Draw / Add Point</span>
+                </button>
+                <button id="tool-undo-btn" type="button" class="inline-flex items-center gap-1.5 h-9 px-3 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">undo</span>
+                  <span>Undo Point</span>
+                </button>
+                <button id="tool-clear-btn" type="button" class="inline-flex items-center gap-1.5 h-9 px-3 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_outline</span>
+                  <span>Clear</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Map Canvas -->
+            <div class="relative bg-light-surface-container-low h-[460px] overflow-hidden select-none">
+              <svg id="boundary-editor-svg" viewBox="0 0 760 460" class="w-full h-full cursor-crosshair" role="img" aria-label="Interactive boundary editor map">
+                <!-- Neutral Schematic Canvas (No fabricated coordinates) -->
+                <rect x="0" y="0" width="760" height="460" fill="#F7F7F5"></rect>
+                <path d="M 640 0 C 635 140, 625 280, 610 460 L 760 460 L 760 0 Z" fill="#E9EEEC"></path>
+                <path d="M 640 0 C 635 140, 625 280, 610 460" fill="none" stroke="#D9DEDA" stroke-width="2"></path>
+
+                <!-- Subtle grid -->
+                <g stroke="#E2E3E1" stroke-width="1.5" fill="none">
+                  <line x1="60" y1="90" x2="625" y2="90"></line>
+                  <line x1="60" y1="200" x2="620" y2="200"></line>
+                  <line x1="60" y1="320" x2="615" y2="320"></line>
+                  <line x1="170" y1="30" x2="170" y2="430"></line>
+                  <line x1="340" y1="30" x2="340" y2="430"></line>
+                  <line x1="510" y1="30" x2="510" y2="430"></line>
+                </g>
+
+                <!-- Active Boundary Layer -->
+                <g id="editor-polygon-layer"></g>
+              </svg>
+
+              <!-- Zoom Controls (Top Right) -->
+              <div role="group" aria-label="Map zoom controls" class="absolute top-3 right-3 inline-flex items-center rounded border border-light-outline-variant bg-light-surface overflow-hidden">
+                <button id="zoom-out-btn" type="button" aria-label="Zoom out" class="w-9 h-9 inline-flex items-center justify-center hover:bg-light-surface-container-low text-light-on-surface border-r border-light-outline-variant">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                </button>
+                <button id="zoom-reset-btn" type="button" aria-label="Reset zoom" class="px-2.5 h-9 inline-flex items-center justify-center hover:bg-light-surface-container-low text-light-on-surface font-label text-label-sm border-r border-light-outline-variant">
+                  Reset
+                </button>
+                <button id="zoom-in-btn" type="button" aria-label="Zoom in" class="w-9 h-9 inline-flex items-center justify-center hover:bg-light-surface-container-low text-light-on-surface">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+
+              <!-- Map Legend (Bottom Left) -->
+              <div class="absolute bottom-3 left-3 rounded bg-light-surface border border-light-outline-variant px-3.5 py-2 flex flex-wrap items-center gap-4">
+                <div class="flex items-center gap-2">
+                  <span class="w-3.5 h-3.5 rounded-sm border-2 border-deep-teal bg-light-primary/25 inline-block"></span>
+                  <span class="font-label text-label-sm text-light-on-surface">Defined Boundary</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-deep-teal inline-block"></span>
+                  <span class="font-label text-label-sm text-light-on-surface">Boundary Point</span>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Illustrative editor (no fabricated GIS coordinates)</span>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Unsaved Changes Confirmation Modal -->
+  <div id="unsaved-modal" role="dialog" aria-modal="true" aria-labelledby="unsaved-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-light-on-surface/50">
+    <div class="w-full max-w-md rounded-md bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-[24px] text-light-warning shrink-0 mt-0.5" aria-hidden="true">warning</span>
+        <div class="flex flex-col gap-1">
+          <h2 id="unsaved-modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Discard unsaved changes?</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">
+            You have unsaved changes to this service area. Leaving now will discard your edits.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="keep-editing-btn" type="button" class="min-h-10 px-4 py-2 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm">Keep Editing</button>
+        <a href="../admin-service-areas/ServiceAreas.html" class="inline-flex items-center justify-center min-h-10 px-4 py-2 rounded bg-light-error text-light-on-error font-label text-label-sm">Discard &amp; Leave</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let editorMode = 'create'; // 'create' | 'edit'
+      let isDirty = false;
+      let points = []; // Array of {x, y}
+      let zoomScale = 1;
+
+      const nameInput = document.getElementById('area-name-input');
+      const cityInput = document.getElementById('area-city-input');
+      const descInput = document.getElementById('area-desc-input');
+      const svgEl = document.getElementById('boundary-editor-svg');
+      const polygonLayer = document.getElementById('editor-polygon-layer');
+
+      function markDirty() {
+        isDirty = true;
+        document.getElementById('unsaved-pill').classList.remove('hidden');
+      }
+
+      function clearDirty() {
+        isDirty = false;
+        document.getElementById('unsaved-pill').classList.add('hidden');
+      }
+
+      function clearErrors() {
+        document.getElementById('err-area-name').classList.add('hidden');
+        document.getElementById('err-area-city').classList.add('hidden');
+        document.getElementById('err-boundary').classList.add('hidden');
+      }
+
+      function renderBoundary() {
+        const statusText = document.getElementById('boundary-status-text');
+        const vertexBadge = document.getElementById('boundary-vertex-badge');
+        vertexBadge.textContent = points.length + (points.length === 1 ? ' point' : ' points');
+
+        if (points.length === 0) {
+          statusText.textContent = 'No boundary defined';
+          statusText.className = 'font-label text-label-sm text-light-on-surface-variant';
+          polygonLayer.innerHTML = '';
+          return;
+        }
+
+        if (points.length < 3) {
+          statusText.textContent = 'Incomplete boundary (add ' + (3 - points.length) + ' more)';
+          statusText.className = 'font-label text-label-sm text-light-warning';
+        } else {
+          statusText.textContent = 'Boundary defined';
+          statusText.className = 'font-label text-label-sm text-deep-teal';
+        }
+
+        let html = '';
+        if (points.length >= 3) {
+          const ptsStr = points.map(function (p) { return p.x + ',' + p.y; }).join(' ');
+          html += '<polygon points="' + ptsStr + '" fill="rgba(7, 134, 111, 0.22)" stroke="#075C4B" stroke-width="2.5" />';
+        } else if (points.length === 2) {
+          html += '<line x1="' + points[0].x + '" y1="' + points[0].y + '" x2="' + points[1].x + '" y2="' + points[1].y + '" stroke="#075C4B" stroke-width="2" stroke-dasharray="4 4" />';
+        }
+
+        points.forEach(function (p, idx) {
+          html += '<circle cx="' + p.x + '" cy="' + p.y + '" r="6" fill="#075C4B" stroke="#FFFFFF" stroke-width="2" />' +
+            '<text x="' + (p.x + 10) + '" y="' + (p.y - 8) + '" fill="#075C4B" font-family="Manrope, sans-serif" font-size="11" font-weight="700">' + (idx + 1) + '</text>';
+        });
+
+        polygonLayer.innerHTML = html;
+      }
+
+      // Click on SVG canvas to add boundary point
+      svgEl.addEventListener('click', function (e) {
+        const rect = svgEl.getBoundingClientRect();
+        const x = Math.round(((e.clientX - rect.left) / rect.width) * 760);
+        const y = Math.round(((e.clientY - rect.top) / rect.height) * 460);
+        points.push({ x: x, y: y });
+        markDirty();
+        clearErrors();
+        renderBoundary();
+      });
+
+      document.getElementById('tool-undo-btn').addEventListener('click', function () {
+        if (points.length > 0) {
+          points.pop();
+          markDirty();
+          renderBoundary();
+        }
+      });
+
+      function clearBoundary() {
+        points = [];
+        markDirty();
+        renderBoundary();
+      }
+      document.getElementById('tool-clear-btn').addEventListener('click', clearBoundary);
+      document.getElementById('form-clear-boundary-btn').addEventListener('click', clearBoundary);
+      document.getElementById('form-edit-boundary-btn').addEventListener('click', function () {
+        svgEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      // Zoom Controls
+      function applyZoom() {
+        svgEl.style.transform = 'scale(' + zoomScale + ')';
+        svgEl.style.transformOrigin = 'center center';
+      }
+      document.getElementById('zoom-in-btn').addEventListener('click', function () {
+        zoomScale = Math.min(1.5, +(zoomScale + 0.15).toFixed(2));
+        applyZoom();
+      });
+      document.getElementById('zoom-out-btn').addEventListener('click', function () {
+        zoomScale = Math.max(0.85, +(zoomScale - 0.15).toFixed(2));
+        applyZoom();
+      });
+      document.getElementById('zoom-reset-btn').addEventListener('click', function () {
+        zoomScale = 1;
+        applyZoom();
+      });
+
+      // Input change listeners
+      [nameInput, cityInput, descInput].forEach(function (el) {
+        el.addEventListener('input', function () {
+          markDirty();
+          clearErrors();
+        });
+      });
+      document.querySelectorAll('input[name="area-status"]').forEach(function (r) {
+        r.addEventListener('change', markDirty);
+      });
+
+      function validateForm() {
+        clearErrors();
+        let valid = true;
+        if (!nameInput.value.trim()) {
+          document.getElementById('err-area-name').classList.remove('hidden');
+          valid = false;
+        }
+        if (!cityInput.value.trim()) {
+          document.getElementById('err-area-city').classList.remove('hidden');
+          valid = false;
+        }
+        if (points.length < 3) {
+          document.getElementById('err-boundary').classList.remove('hidden');
+          valid = false;
+        }
+        return valid;
+      }
+
+      document.getElementById('service-area-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('save-error-banner').classList.add('hidden');
+        document.getElementById('save-success-banner').classList.add('hidden');
+
+        if (!validateForm()) return;
+
+        clearDirty();
+        document.getElementById('save-success-title').textContent = editorMode === 'edit' ? 'Service area changes saved' : 'Service area created';
+        document.getElementById('save-success-banner').classList.remove('hidden');
+      });
+
+      // Unsaved Changes Navigation Guard
+      function attemptLeave() {
+        if (isDirty) {
+          const modal = document.getElementById('unsaved-modal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        } else {
+          window.location.href = '../admin-service-areas/ServiceAreas.html';
+        }
+      }
+      document.getElementById('cancel-btn').addEventListener('click', attemptLeave);
+      document.getElementById('back-to-list-btn').addEventListener('click', attemptLeave);
+      document.getElementById('breadcrumb-list-link').addEventListener('click', function (e) {
+        if (isDirty) {
+          e.preventDefault();
+          attemptLeave();
+        }
+      });
+      document.getElementById('keep-editing-btn').addEventListener('click', function () {
+        const modal = document.getElementById('unsaved-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      // Mode / State Switcher
+      function applyMode(mode) {
+        document.querySelectorAll('.mode-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-mode') === mode;
+          btn.className = active
+            ? 'mode-btn px-2.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm'
+            : 'mode-btn px-2.5 py-1.5 rounded text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm';
+        });
+
+        document.getElementById('save-error-banner').classList.add('hidden');
+        document.getElementById('save-success-banner').classList.add('hidden');
+        clearErrors();
+
+        if (mode === 'create') {
+          editorMode = 'create';
+          document.getElementById('top-bar-title').textContent = 'Create Service Area';
+          document.getElementById('page-title').textContent = 'Create Service Area';
+          document.getElementById('breadcrumb-current').textContent = 'Create Service Area';
+          document.getElementById('submit-btn').textContent = 'Create Service Area';
+          nameInput.value = '';
+          cityInput.value = '';
+          descInput.value = '';
+          points = [];
+          clearDirty();
+          renderBoundary();
+        } else if (mode === 'edit') {
+          editorMode = 'edit';
+          document.getElementById('top-bar-title').textContent = 'Edit Service Area';
+          document.getElementById('page-title').textContent = 'Edit Service Area';
+          document.getElementById('breadcrumb-current').textContent = 'Edit Service Area';
+          document.getElementById('submit-btn').textContent = 'Save Changes';
+          nameInput.value = 'Royapettah';
+          cityInput.value = 'Chennai';
+          descInput.value = 'Central Chennai — Royapettah, Gopalapuram, and adjacent blocks';
+          points = [{ x: 260, y: 120 }, { x: 460, y: 115 }, { x: 480, y: 270 }, { x: 250, y: 280 }];
+          clearDirty();
+          renderBoundary();
+        } else if (mode === 'validation') {
+          editorMode = 'create';
+          document.getElementById('top-bar-title').textContent = 'Create Service Area';
+          document.getElementById('page-title').textContent = 'Create Service Area';
+          document.getElementById('breadcrumb-current').textContent = 'Create Service Area';
+          document.getElementById('submit-btn').textContent = 'Create Service Area';
+          nameInput.value = '';
+          cityInput.value = '';
+          descInput.value = '';
+          points = [];
+          renderBoundary();
+          validateForm();
+        } else if (mode === 'save_error') {
+          editorMode = 'edit';
+          document.getElementById('top-bar-title').textContent = 'Edit Service Area';
+          document.getElementById('page-title').textContent = 'Edit Service Area';
+          document.getElementById('breadcrumb-current').textContent = 'Edit Service Area';
+          document.getElementById('submit-btn').textContent = 'Save Changes';
+          nameInput.value = 'Royapettah';
+          cityInput.value = 'Chennai';
+          descInput.value = 'Central Chennai — Royapettah, Gopalapuram, and adjacent blocks';
+          points = [{ x: 260, y: 120 }, { x: 460, y: 115 }, { x: 480, y: 270 }, { x: 250, y: 280 }];
+          markDirty();
+          renderBoundary();
+          document.getElementById('save-error-banner').classList.remove('hidden');
+        }
+      }
+
+      document.querySelectorAll('.mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyMode(btn.getAttribute('data-mode'));
+        });
+      });
+
+      document.getElementById('dismiss-save-error-btn').addEventListener('click', function () {
+        document.getElementById('save-error-banner').classList.add('hidden');
+      });
+
+      // Mobile Sidebar Drawer
+      const sidebar = document.getElementById('admin-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-sidebar-btn').addEventListener('click', function () {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      });
+      function closeDrawer() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      document.getElementById('close-sidebar-btn').addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+
+      applyMode('create');
+    })();
+  </script>
+
+
+</body></html>

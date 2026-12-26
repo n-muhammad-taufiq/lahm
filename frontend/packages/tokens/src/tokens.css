@@ -1,0 +1,90 @@
+/*
+ * Lahm Cross-Application Design System — CSS Custom Properties
+ * Platform-neutral web token stylesheet (no React Native dependencies).
+ * Mirror 1:1 with tokens.json.
+ */
+
+:root {
+  /* Core brand & neutral constants */
+  --lahm-primary-teal: #07866F;
+  --lahm-deep-teal: #075C4B;
+  --lahm-off-white: #F7F7F5;
+  --lahm-primary-text: #252B28;
+  --lahm-neutral-border: #D9DEDA;
+
+  /* Light semantic palette (default) */
+  --lahm-surface: #FFFFFF;
+  --lahm-on-surface: #252B28;
+  --lahm-surface-container-low: #F7F7F5;
+  --lahm-surface-container: #F1F1EF;
+  --lahm-surface-container-high: #E2E3E1;
+  --lahm-on-surface-variant: #5D5F5D;
+  --lahm-outline-variant: #D9DEDA;
+  --lahm-primary: #07866F;
+  --lahm-on-primary: #FFFFFF;
+  --lahm-primary-hover: #075C4B;
+  --lahm-success: #07866F;
+  --lahm-on-success: #FFFFFF;
+  --lahm-warning: #9A5B00;
+  --lahm-on-warning: #FFFFFF;
+  --lahm-error: #BA1A1A;
+  --lahm-on-error: #FFFFFF;
+  --lahm-info: #1E5E7A;
+  --lahm-on-info: #FFFFFF;
+  --lahm-secondary-text: #858B87;
+
+  /* Font families */
+  --lahm-font-brand: 'Satisfy', cursive;
+  --lahm-font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --lahm-font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing */
+  --lahm-gutter-xs: 4px;
+  --lahm-gutter-sm: 8px;
+  --lahm-gutter-card: 12px;
+  --lahm-gutter-md: 16px;
+  --lahm-gutter-lg: 24px;
+  --lahm-gutter-xl: 32px;
+  --lahm-page-margin: 16px;
+  --lahm-section: 28px;
+
+  /* Radii */
+  --lahm-radius-none: 0px;
+  --lahm-radius-sm: 6px;
+  --lahm-radius-default: 8px;
+  --lahm-radius-md: 12px;
+  --lahm-radius-lg: 16px;
+  --lahm-radius-full: 9999px;
+
+  /* Layout */
+  --lahm-min-touch-target: 44px;
+  --lahm-mobile-baseline-width: 390px;
+  --lahm-mobile-columns: 4;
+  --lahm-admin-sidebar-width: 240px;
+  --lahm-admin-desktop-min-width: 1280px;
+  --lahm-hairline-width: 1px;
+  --lahm-focus-ring-width: 2px;
+}
+
+.dark,
+[data-theme="dark"] {
+  --lahm-surface: #111413;
+  --lahm-on-surface: #E8ECEA;
+  --lahm-surface-container-low: #181C1A;
+  --lahm-surface-container: #212724;
+  --lahm-surface-container-high: #2C3330;
+  --lahm-on-surface-variant: #A8B0AC;
+  --lahm-outline-variant: #2F3734;
+  --lahm-primary: #2FB89D;
+  --lahm-on-primary: #002B22;
+  --lahm-primary-hover: #4FD0B5;
+  --lahm-success: #2FB89D;
+  --lahm-on-success: #002B22;
+  --lahm-warning: #F5B841;
+  --lahm-on-warning: #2B1900;
+  --lahm-error: #FF897D;
+  --lahm-on-error: #410002;
+  --lahm-info: #6BC4E8;
+  --lahm-on-info: #002636;
+  --lahm-secondary-text: #A8B0AC;
+}

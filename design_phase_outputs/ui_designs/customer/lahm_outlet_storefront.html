@@ -1,0 +1,584 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm — Outlet Storefront</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Top Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-2">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../category-results/CategoryResults.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Category Results" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+
+          <a href="../delivery-location/DeliveryLocation.html" aria-label="Change delivery location: 14 Gandhi Nagar, Adyar" class="flex items-center gap-1.5 min-h-[44px] min-w-0 text-left rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[16px] text-light-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-none">Deliver to</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface truncate">14 Gandhi Nagar, Adyar</span>
+            </div>
+            <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0" aria-hidden="true">expand_more</span>
+          </a>
+        </div>
+
+        <!-- Cart Access Point -->
+        <button id="header-cart-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open cart, 2 items" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_bag</span>
+          <span id="header-cart-count" data-design-text-token="label-sm" class="absolute -top-0.5 -right-0.5 min-w-5 h-5 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 flex flex-col gap-gutter-md pb-24">
+
+      <!-- Outlet Information -->
+      <section aria-label="Outlet overview" class="flex flex-col gap-3 px-page-margin pt-4">
+        <div class="w-full aspect-[16/9] rounded-md bg-light-surface-container-low overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkf400qqzgjSm3TYEOLKIAeCGVY_Du5r2Z6u-sVdz695jbBNK3vS_YsgoIQG0N71tS8rWMYKnsDEx9GfaI2IMdQODumB0JLdIzmUjOlp68CMCcKQwoOF7VrTxoCE53V2vR6bmjBpyRnOXCcIrditWWEC7l-3k6w1tSFnyfZl2AlhvwO24ElXZsalrttiIaGovVH1LvdFeWfLmYJKFs1nyH7z9ckKgUgPkXLfF0A1CJGfRhisfhoR2G2mnFkvTSzQ" alt="Cedar and Hearth kitchen counter with fresh flatbreads" class="w-full h-full object-cover">
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <div class="flex items-start justify-between gap-2">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+              Cedar &amp; Hearth · Adyar
+            </h1>
+            <span id="outlet-status-pill" data-design-text-token="label-sm" class="shrink-0 mt-1 px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-primary-hover font-label text-label-sm">Open now</span>
+          </div>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Food • Levantine grill &amp; flatbreads
+          </p>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            20–30 min delivery • Adyar, Chennai
+          </p>
+        </div>
+
+        <!-- Outlet Unavailable Notice (shown only when outlet is closed/unavailable) -->
+        <div id="outlet-unavailable-banner" role="status" class="hidden flex items-start gap-2.5 px-3.5 py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">schedule</span>
+          <div class="flex-1 min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-error">
+              Outlet currently unavailable for ordering
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              You can browse items below, but ordering is paused until the outlet reopens.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search Within Current Outlet -->
+      <section aria-label="Search within outlet" class="px-page-margin">
+        <!-- COMPONENT: searchbar-standard -->
+        <form id="store-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full h-12 rounded-md bg-light-surface-container-low px-3.5 focus-within:ring-2 focus-within:ring-light-primary transition-shadow duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant mr-2.5 shrink-0" aria-hidden="true">search</span>
+          <input id="store-search-input" type="search" autocomplete="off" aria-label="Search items in Cedar and Hearth" placeholder="Search in Cedar &amp; Hearth" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          <button id="clear-store-search" type="button" aria-label="Clear search" class="hidden items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container ml-1 shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Compact Product Section Navigation -->
+      <nav aria-label="Outlet product sections" class="px-page-margin">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar" role="tablist" aria-label="Menu sections">
+          <button type="button" role="tab" data-section="all" aria-selected="true" class="section-pill shrink-0 inline-flex items-center min-h-[36px] px-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-sm">All items</span>
+          </button>
+          <button type="button" role="tab" data-section="grill" aria-selected="false" class="section-pill shrink-0 inline-flex items-center min-h-[36px] px-3.5 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-sm">Flatbreads &amp; Grill</span>
+          </button>
+          <button type="button" role="tab" data-section="platters" aria-selected="false" class="section-pill shrink-0 inline-flex items-center min-h-[36px] px-3.5 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-sm">Rice &amp; Platters</span>
+          </button>
+          <button type="button" role="tab" data-section="desserts" aria-selected="false" class="section-pill shrink-0 inline-flex items-center min-h-[36px] px-3.5 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-sm">Desserts</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Product Listing -->
+      <section aria-label="Outlet products" class="px-page-margin flex flex-col gap-5">
+
+        <!-- Section: Flatbreads & Grill -->
+        <div id="section-grill" class="product-section flex flex-col gap-3">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+            Flatbreads &amp; Grill
+          </h2>
+
+          <div class="flex flex-col divide-y divide-light-outline-variant border-t border-b border-light-outline-variant">
+
+            <!-- Item 1: Customizable (opens Product Details) -->
+            <article data-section-key="grill" data-product-name="Herb Chicken Shawarma" data-product-price="210" class="product-row py-3.5 flex items-start justify-between gap-3">
+              <div class="flex-1 min-w-0 flex flex-col gap-1">
+                <a href="#product-details-shawarma" class="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface group-hover:text-light-primary-hover">
+                    Herb Chicken Shawarma
+                  </h3>
+                </a>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                  Charcoal-roasted chicken wrapped in warm flatbread with pickled turnips and tahini.
+                </p>
+                <div class="flex items-center gap-2.5 mt-0.5">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">₹210</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">• Customizable</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col items-center gap-2 shrink-0">
+                <div class="w-20 h-20 rounded bg-light-surface-container-low overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXMPEA0SIX4Tave12gHNkyuYaNoOeH5wDLZq1S-kZPBHuiSC22VEQxBzUus0pofIxDawety20Nk2dLahAIju-_zdhVtwHQH7I3Z_lDtk4h34SeDm6AVds78jVtUFZN3DFf4R9iKlFTCl2Pf6fFmFZ4PvQmaebv77HDIvsuoWdU06FryjUNVEuPSlTeJ4yJR-6Yw7QhBuFuz_Jjd2IcWqMRziK__PUIYu8AjZaXdc_MgcYqqRaIweZeFFQv2dui" alt="Herb Chicken Shawarma Wrap" class="w-full h-full object-cover">
+                </div>
+                <a href="#product-details-shawarma" class="inline-flex items-center justify-center min-w-[80px] min-h-[36px] px-3 rounded bg-light-surface border border-light-outline-variant hover:bg-light-surface-container-low text-light-primary-hover font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span data-design-text-token="label-sm">Select</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Item 2: Direct Add / Stepper (currently 1 in cart) -->
+            <article data-section-key="grill" data-product-name="Za&#39;atar &amp; Olive Flatbread" data-product-price="160" class="product-row py-3.5 flex items-start justify-between gap-3">
+              <div class="flex-1 min-w-0 flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                  Za&#39;atar &amp; Olive Flatbread
+                </h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                  Stone-baked flatbread brushed with olive oil, wild thyme, and toasted sesame.
+                </p>
+                <div class="flex items-center gap-2.5 mt-0.5">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">₹160</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary-hover">Available</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col items-center gap-2 shrink-0">
+                <div class="w-20 h-20 rounded bg-light-surface-container-low overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtePIXLC1F0OV9rcotxT_w-VOG7fwqbTKt24POvlVdJCcJHxIE-2OU6vxKMLqhM6xWQrY4wZW0eEVPIqab3G0WKy4zHbEE7_m05aLY4vXWEkyg_h5P8RiTrOhvPOosD7mP5YDBeR7CHBIv6tTopmEuJCqr7EQpPobWW3DnTGHPiMmvdgnD6nbNmSL3Zpnyv63ocfMe4dzcfeLgsU9zHfWc_ifURKO-HtUFXpyexu9ity8" alt="Stone-baked Za&#39;atar flatbread with olives" class="w-full h-full object-cover">
+                </div>
+                <div class="cart-control" data-qty="1" data-price="160">
+                  <div class="inline-flex items-center justify-between min-w-[80px] min-h-[36px] rounded bg-light-primary text-light-on-primary">
+                    <button type="button" aria-label="Decrease quantity of Za&#39;atar and Olive Flatbread" class="qty-dec w-7 h-9 inline-flex items-center justify-center rounded-l hover:bg-light-primary-hover">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                    </button>
+                    <span data-design-text-token="label-sm" class="qty-val font-label text-label-sm tabular-nums px-1">1</span>
+                    <button type="button" aria-label="Increase quantity of Za&#39;atar and Olive Flatbread" class="qty-inc w-7 h-9 inline-flex items-center justify-center rounded-r hover:bg-light-primary-hover">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Item 3: Unavailable Product -->
+            <article data-section-key="grill" data-product-name="Smoked Eggplant Kibbeh" data-product-price="240" class="product-row py-3.5 flex items-start justify-between gap-3">
+              <div class="flex-1 min-w-0 flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">
+                  Smoked Eggplant Kibbeh
+                </h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                  Crisp bulgur shells filled with roasted eggplant, walnuts, and pomegranate molasses.
+                </p>
+                <div class="flex items-center gap-2.5 mt-0.5">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant tabular-nums">₹240</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">• Unavailable</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col items-center gap-2 shrink-0">
+                <div class="w-20 h-20 rounded bg-light-surface-container-low overflow-hidden opacity-60">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkf400qqzgjSm3TYEOLKIAeCGVY_Du5r2Z6u-sVdz695jbBNK3vS_YsgoIQG0N71tS8rWMYKnsDEx9GfaI2IMdQODumB0JLdIzmUjOlp68CMCcKQwoOF7VrTxoCE53V2vR6bmjBpyRnOXCcIrditWWEC7l-3k6w1tSFnyfZl2AlhvwO24ElXZsalrttiIaGovVH1LvdFeWfLmYJKFs1nyH7z9ckKgUgPkXLfF0A1CJGfRhisfhoR2G2mnFkvTSzQ" alt="Smoked Eggplant Kibbeh (currently unavailable)" class="w-full h-full object-cover">
+                </div>
+                <button type="button" disabled class="inline-flex items-center justify-center min-w-[80px] min-h-[36px] px-3 rounded bg-light-surface-container text-light-on-surface-variant cursor-not-allowed font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Unavailable</span>
+                </button>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Section: Rice & Platters -->
+        <div id="section-platters" class="product-section flex flex-col gap-3">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+            Rice &amp; Platters
+          </h2>
+
+          <div class="flex flex-col divide-y divide-light-outline-variant border-t border-b border-light-outline-variant">
+
+            <!-- Item 4: Customizable -->
+            <article data-section-key="platters" data-product-name="Saffron Lamb Mandi" data-product-price="380" class="product-row py-3.5 flex items-start justify-between gap-3">
+              <div class="flex-1 min-w-0 flex flex-col gap-1">
+                <a href="#product-details-mandi" class="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface group-hover:text-light-primary-hover">
+                    Saffron Lamb Mandi
+                  </h3>
+                </a>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                  Slow-cooked spiced lamb over aromatic saffron rice with toasted almonds and tomato salsa.
+                </p>
+                <div class="flex items-center gap-2.5 mt-0.5">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">₹380</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">• Portion options</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col items-center gap-2 shrink-0">
+                <div class="w-20 h-20 rounded bg-light-surface-container-low overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTdRoJpl9VaLRlbHxMWMswwxU6eb1zUB-taxDYDWLWndiKEddIJ2gLGEpgbHXcW19bji7n7jYDoPHE1gKk-PEC-sEInsjd0g_3m51pcCntQpLXXfrfYcJnWMTfHZRDsEB2RPHC0LqAe058V4Umz3fvxwpPPq49fTEbFWtiXvD00972i9iFgemsl0CffL-UjUXreCIq9xTo3FhESWbbarmPQeLhEbzUnGRkX6eOzZ0tG7fJnLqE6VbN3Q" alt="Saffron Lamb Mandi with toasted almonds" class="w-full h-full object-cover">
+                </div>
+                <a href="#product-details-mandi" class="inline-flex items-center justify-center min-w-[80px] min-h-[36px] px-3 rounded bg-light-surface border border-light-outline-variant hover:bg-light-surface-container-low text-light-primary-hover font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span data-design-text-token="label-sm">Select</span>
+                </a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Section: Desserts -->
+        <div id="section-desserts" class="product-section flex flex-col gap-3">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+            Desserts
+          </h2>
+
+          <div class="flex flex-col divide-y divide-light-outline-variant border-t border-b border-light-outline-variant">
+
+            <!-- Item 5: Direct Add (currently 1 in cart) -->
+            <article data-section-key="desserts" data-product-name="Pistachio Kunafa" data-product-price="220" class="product-row py-3.5 flex items-start justify-between gap-3">
+              <div class="flex-1 min-w-0 flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                  Pistachio Kunafa
+                </h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                  Crisp spun pastry layered with sweet cheese, orange blossom syrup, and crushed pistachios.
+                </p>
+                <div class="flex items-center gap-2.5 mt-0.5">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">₹220</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary-hover">Available</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col items-center gap-2 shrink-0">
+                <div class="w-20 h-20 rounded bg-light-surface-container-low overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5g0JlCCHFEmh80NTkKECTwuMUV3IpNVhg-f6zcgTsCEp26GoHXwBMxGCovKAPIBSNL8mTt6Ossm-y27V2MzuBWFgZfE8MCDZQNaJRqF3DO7YhWey1R0rWt2XHnqkzGf2sNzwrE_uNJG3mYE7-4QnD4UPhiPpkdD7W0C2R7XDSsrWMzV_fqXn7DpnqHlnUt5Sy28-Hq5bQD_hA3KgSVuC8hC6tHYBUKlXZcauhgHUWbQEmq97RTE5gM3Rd747p6g" alt="Warm Pistachio Kunafa pastry" class="w-full h-full object-cover">
+                </div>
+                <div class="cart-control" data-qty="1" data-price="220">
+                  <div class="inline-flex items-center justify-between min-w-[80px] min-h-[36px] rounded bg-light-primary text-light-on-primary">
+                    <button type="button" aria-label="Decrease quantity of Pistachio Kunafa" class="qty-dec w-7 h-9 inline-flex items-center justify-center rounded-l hover:bg-light-primary-hover">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                    </button>
+                    <span data-design-text-token="label-sm" class="qty-val font-label text-label-sm tabular-nums px-1">1</span>
+                    <button type="button" aria-label="Increase quantity of Pistachio Kunafa" class="qty-inc w-7 h-9 inline-flex items-center justify-center rounded-r hover:bg-light-primary-hover">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Search Empty State (hidden by default) -->
+        <div id="store-empty-search" class="hidden py-8 px-4 rounded-md bg-light-surface-container-low text-center flex flex-col items-center gap-2">
+          <span class="material-symbols-outlined text-[26px] text-light-on-surface-variant" aria-hidden="true">search_off</span>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">No matching items</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            No items in Cedar &amp; Hearth match your search.
+          </p>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Single-Outlet Cart Bar -->
+    <footer id="bottom-cart-bar" class="sticky bottom-0 z-20 bg-light-surface border-t border-light-outline-variant px-page-margin py-2.5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex flex-col min-w-0">
+          <span id="bottom-cart-summary" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">
+            2 items • ₹380
+          </span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">
+            Cart for Cedar &amp; Hearth · Adyar only
+          </span>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <a href="#cart" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <span data-design-text-token="label-lg">View Cart</span>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('store-search-input');
+      const clearBtn = document.getElementById('clear-store-search');
+      const sectionPills = document.querySelectorAll('.section-pill');
+      const sections = document.querySelectorAll('.product-section');
+      const productRows = document.querySelectorAll('.product-row');
+      const emptySearch = document.getElementById('store-empty-search');
+      const headerCartCount = document.getElementById('header-cart-count');
+      const bottomCartSummary = document.getElementById('bottom-cart-summary');
+      const bottomCartBar = document.getElementById('bottom-cart-bar');
+
+      let activeSection = 'all';
+      let searchQuery = '';
+
+      function filterProducts() {
+        const q = searchQuery.trim().toLowerCase();
+        let totalVisible = 0;
+
+        sections.forEach(function (sec) {
+          const rows = sec.querySelectorAll('.product-row');
+          let secVisible = 0;
+
+          rows.forEach(function (row) {
+            const key = row.getAttribute('data-section-key');
+            const name = (row.getAttribute('data-product-name') || '').toLowerCase();
+            const text = row.textContent.toLowerCase();
+            const matchesSection = activeSection === 'all' || key === activeSection;
+            const matchesQuery = !q || name.includes(q) || text.includes(q);
+
+            if (matchesSection && matchesQuery) {
+              row.classList.remove('hidden');
+              secVisible += 1;
+              totalVisible += 1;
+            } else {
+              row.classList.add('hidden');
+            }
+          });
+
+          if (secVisible > 0) {
+            sec.classList.remove('hidden');
+          } else {
+            sec.classList.add('hidden');
+          }
+        });
+
+        if (totalVisible === 0) {
+          emptySearch.classList.remove('hidden');
+        } else {
+          emptySearch.classList.add('hidden');
+        }
+      }
+
+      sectionPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeSection = pill.getAttribute('data-section');
+          sectionPills.forEach(function (p) {
+            const isSelected = p === pill;
+            p.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            p.classList.toggle('bg-light-primary', isSelected);
+            p.classList.toggle('text-light-on-primary', isSelected);
+            p.classList.toggle('bg-light-surface-container-low', !isSelected);
+            p.classList.toggle('text-light-on-surface', !isSelected);
+          });
+          filterProducts();
+        });
+      });
+
+      searchInput.addEventListener('input', function () {
+        searchQuery = searchInput.value;
+        if (searchQuery.length > 0) {
+          clearBtn.classList.remove('hidden');
+          clearBtn.classList.add('inline-flex');
+        } else {
+          clearBtn.classList.add('hidden');
+          clearBtn.classList.remove('inline-flex');
+        }
+        filterProducts();
+      });
+
+      clearBtn.addEventListener('click', function () {
+        searchQuery = '';
+        searchInput.value = '';
+        clearBtn.classList.add('hidden');
+        clearBtn.classList.remove('inline-flex');
+        filterProducts();
+        searchInput.focus();
+      });
+
+      function updateCartTotals() {
+        let totalItems = 0;
+        let totalAmount = 0;
+        document.querySelectorAll('.cart-control').forEach(function (ctrl) {
+          const qty = Number(ctrl.getAttribute('data-qty') || 0);
+          const price = Number(ctrl.getAttribute('data-price') || 0);
+          totalItems += qty;
+          totalAmount += qty * price;
+        });
+
+        headerCartCount.textContent = String(totalItems);
+        if (totalItems === 0) {
+          headerCartCount.classList.add('hidden');
+          bottomCartBar.classList.add('hidden');
+        } else {
+          headerCartCount.classList.remove('hidden');
+          bottomCartBar.classList.remove('hidden');
+          const label = totalItems === 1 ? '1 item' : totalItems + ' items';
+          bottomCartSummary.textContent = label + ' • ₹' + totalAmount.toLocaleString('en-IN');
+        }
+      }
+
+      document.querySelectorAll('.cart-control').forEach(function (ctrl) {
+        const decBtn = ctrl.querySelector('.qty-dec');
+        const incBtn = ctrl.querySelector('.qty-inc');
+        const valEl = ctrl.querySelector('.qty-val');
+
+        decBtn.addEventListener('click', function () {
+          let qty = Number(ctrl.getAttribute('data-qty') || 0);
+          if (qty > 0) {
+            qty -= 1;
+            ctrl.setAttribute('data-qty', String(qty));
+            valEl.textContent = String(qty);
+            updateCartTotals();
+          }
+        });
+
+        incBtn.addEventListener('click', function () {
+          let qty = Number(ctrl.getAttribute('data-qty') || 0);
+          qty += 1;
+          ctrl.setAttribute('data-qty', String(qty));
+          valEl.textContent = String(qty);
+          updateCartTotals();
+        });
+      });
+
+      updateCartTotals();
+    })();
+  </script>
+
+
+</body></html>

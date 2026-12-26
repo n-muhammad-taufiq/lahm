@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm — Phone Number Entry</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-page-margin pt-3 pb-2 flex items-center justify-between gap-gutter-sm">
+      <a href="../cart-checkout/CartCheckout.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Cart and Checkout" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <span data-component-id="typography-wordmark" data-component-type="typography" data-component-variant="wordmark" data-design-text-token="brand-wordmark" class="font-brand text-brand-wordmark text-deep-teal">Lahm</span>
+
+      <div class="w-11 shrink-0" aria-hidden="true"></div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col justify-between px-page-margin pt-6 pb-8">
+
+      <div class="flex flex-col gap-6">
+
+        <!-- Stage & Heading -->
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-hover">
+            Checkout verification • Step 1 of 2
+          </span>
+          <h1 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface text-balance">
+            Verify your mobile number
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            We will send a one-time verification code (OTP) by SMS so you can place your order.
+          </p>
+        </div>
+
+        <!-- Phone Input Form -->
+        <form id="phone-entry-form" class="flex flex-col gap-4" novalidate>
+          <div class="flex flex-col gap-1.5">
+            <label for="mobile-number-input" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Mobile number
+            </label>
+
+            <div class="flex items-stretch gap-2">
+              <!-- Country Code Selector (+91 India default) -->
+              <div class="relative shrink-0">
+                <select id="country-code-select" aria-label="Country code" class="h-12 pl-3 pr-8 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary">
+                  <option value="+91" selected>IN +91</option>
+                </select>
+              </div>
+
+              <!-- 10-digit Mobile Number Input -->
+              <div id="phone-input-wrapper" class="flex-1 flex items-center h-12 rounded bg-light-surface-container-low border border-light-outline-variant px-3.5 focus-within:border-light-primary focus-within:ring-2 focus-within:ring-light-primary transition-colors duration-state-change ease-state-change">
+                <input id="mobile-number-input" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile number" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 tabular-nums">
+              </div>
+            </div>
+
+            <!-- Inline Validation Error -->
+            <p id="phone-validation-error" role="alert" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-light-error">
+              Enter a valid 10-digit mobile number.
+            </p>
+          </div>
+
+          <!-- Request / Rate-limit Failure Banner (hidden by default) -->
+          <div id="phone-request-error" role="alert" class="hidden flex items-start gap-2.5 px-3.5 py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+            <span class="material-symbols-outlined text-[18px] text-light-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <p id="phone-request-error-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Unable to send OTP right now. Please try again shortly.
+            </p>
+          </div>
+
+          <!-- Primary Action -->
+          <button id="send-otp-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span id="send-otp-spinner" class="hidden material-symbols-outlined text-[18px]" aria-hidden="true">progress_activity</span>
+            <span id="send-otp-label" data-design-text-token="label-lg">Send OTP</span>
+          </button>
+        </form>
+
+      </div>
+
+      <!-- Cart Preservation Assurance -->
+      <div class="pt-6 flex items-start gap-2.5 px-3.5 py-3 rounded-md bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[18px] text-light-primary-hover shrink-0 mt-0.5" aria-hidden="true">shopping_bag</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+          Your cart from Cedar &amp; Hearth · Adyar (₹380) is preserved and will continue straight to order placement after verification.
+        </p>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('phone-entry-form');
+      const phoneInput = document.getElementById('mobile-number-input');
+      const inputWrapper = document.getElementById('phone-input-wrapper');
+      const validationError = document.getElementById('phone-validation-error');
+      const requestError = document.getElementById('phone-request-error');
+      const submitBtn = document.getElementById('send-otp-submit-btn');
+      const spinner = document.getElementById('send-otp-spinner');
+      const label = document.getElementById('send-otp-label');
+
+      phoneInput.addEventListener('input', function () {
+        phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+        validationError.classList.add('hidden');
+        requestError.classList.add('hidden');
+        inputWrapper.classList.remove('border-light-error');
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const digits = phoneInput.value.trim();
+        if (!/^[6-9]\d{9}$/.test(digits)) {
+          validationError.classList.remove('hidden');
+          inputWrapper.classList.add('border-light-error');
+          phoneInput.focus();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+        spinner.classList.remove('hidden');
+        label.textContent = 'Sending OTP...';
+
+        setTimeout(function () {
+          window.location.href = '../auth-otp/OtpVerification.html';
+        }, 500);
+      });
+    })();
+  </script>
+
+
+</body></html>

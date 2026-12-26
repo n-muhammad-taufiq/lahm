@@ -1,0 +1,557 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Partner — Payment Collection</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Header & Order Context -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-3">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../delivery-task/DeliveryTask.html" aria-label="Back to Active Delivery Details" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+              Payment Collection
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Order #LM-1048 • Food
+            </p>
+          </div>
+        </div>
+
+        <span id="payment-status-pill" data-design-text-token="label-sm" class="shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-primary font-label text-label-sm text-light-primary-hover">
+          Due
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-5 px-page-margin py-4 pb-6">
+
+      <!-- 9. Amount or Payment Status Changed on Server Banner -->
+      <div id="payment-server-changed" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex items-start justify-between gap-3" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">sync_problem</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Payment details updated
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              The amount due or payment status changed on the server. Refresh to load the latest details.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="setPaymentState(&#39;cod_required&#39;)" class="shrink-0 min-h-9 px-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors">
+          Refresh
+        </button>
+      </div>
+
+      <!-- 10. Network / API Failure Banner -->
+      <div id="payment-error-banner" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex items-start justify-between gap-3" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">cloud_off</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Connection error
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Could not reach the server to verify or record payment. Check your connection and retry.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="setPaymentState(&#39;cod_required&#39;)" class="shrink-0 min-h-9 px-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors">
+          Retry
+        </button>
+      </div>
+
+      <!-- 11. No Active Delivery State -->
+      <section id="payment-empty" class="hidden p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px] text-light-on-surface-variant" aria-hidden="true">local_shipping</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            No active delivery
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            You do not have an active delivery requiring payment collection right now.
+          </p>
+        </div>
+        <a href="../delivery-dashboard/DeliveryDashboard.html" class="w-full min-h-11 px-5 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center transition-colors">
+          Back to Dashboard
+        </a>
+      </section>
+
+      <!-- Active Payment Content -->
+      <div id="payment-active-content" class="flex flex-col gap-5">
+
+        <!-- 2. Amount Due Card (Read-only, Backend-Authoritative) -->
+        <section class="p-5 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-4" aria-label="Amount due">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+              Total amount due
+            </span>
+            <span data-design-text-token="mono-md" class="px-2 py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface-variant">
+              INR
+            </span>
+          </div>
+
+          <div class="flex items-baseline justify-between gap-3">
+            <p id="amount-due-value" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface tabular-nums">
+              ₹845.00
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-light-outline-variant flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Expected payment method
+              </span>
+              <span id="payment-method-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+                Cash on Delivery (COD)
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Outstanding balance
+              </span>
+              <span id="outstanding-balance-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">
+                ₹845.00
+              </span>
+            </div>
+          </div>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant">
+            Amount and payment method are set by Lahm and cannot be edited.
+          </p>
+        </section>
+
+        <!-- 3a. COD Collection Guidance -->
+        <section id="cod-instructions-card" class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-start gap-3" aria-label="Cash collection instructions">
+          <span class="material-symbols-outlined text-[20px] text-light-primary-hover shrink-0 mt-0.5" aria-hidden="true">payments</span>
+          <div class="flex flex-col gap-1 min-w-0">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Collect cash from customer
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Collect ₹845.00 in cash from the customer before completing delivery handoff. Payment is recorded only after server confirmation.
+            </p>
+          </div>
+        </section>
+
+        <!-- 3b. UPI Awaiting Verification State (State 5) -->
+        <section id="upi-awaiting-card" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2.5" role="status">
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-light-primary-hover shrink-0 mt-0.5" aria-hidden="true">hourglass_top</span>
+            <div class="flex flex-col gap-1 min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                Awaiting provider verification
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                Waiting for UPI payment confirmation from the payment provider. Do not accept screenshots or verbal confirmation as proof of payment.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3c. UPI Payment Failed / Not Verified State (State 7) -->
+        <section id="upi-failed-card" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex flex-col gap-2.5" role="alert">
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <div class="flex flex-col gap-1 min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                Payment not verified
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                The payment provider has not confirmed ₹845.00, or UPI verification is currently unavailable. Required payment verification cannot be bypassed.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Collection Result Card (States 4, 6, 8) -->
+        <section id="payment-result-card" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-primary flex flex-col gap-3" role="status">
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[22px] text-light-primary-hover shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">task_alt</span>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <h2 id="result-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                Payment collected
+              </h2>
+              <p id="result-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                Confirmed by server. Proceed to delivery OTP verification to complete handoff.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded bg-light-surface border border-light-outline-variant divide-y divide-light-outline-variant">
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Confirmed amount</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">₹845.00</span>
+            </div>
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Method</span>
+              <span id="result-method" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Cash on Delivery (COD)</span>
+            </div>
+            <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Confirmed at</span>
+              <span id="result-timestamp" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">1:26 PM</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- Action Footer -->
+    <footer id="payment-footer" class="sticky bottom-0 z-20 bg-light-surface border-t border-light-outline-variant px-page-margin py-3">
+
+      <!-- State 1: COD Payment Collection Required -->
+      <div id="footer-cod-required" class="flex flex-col gap-2">
+        <button id="record-cash-btn" type="button" class="w-full min-h-12 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+          <span>Record cash collected</span>
+        </button>
+      </div>
+
+      <!-- States 2 & 3: COD Confirmation & Processing -->
+      <div id="footer-cod-confirm" class="hidden flex flex-col gap-3">
+        <div class="flex flex-col gap-0.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+            Confirm ₹845.00 cash received?
+          </span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Confirm only after collecting the full cash amount from the customer.
+          </span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button id="cancel-cod-confirm" type="button" class="flex-1 min-h-11 px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-lg transition-colors">
+            Cancel
+          </button>
+          <button id="submit-cod-btn" type="button" class="flex-[1.5] min-h-11 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg transition-colors">
+            Yes, confirm cash
+          </button>
+        </div>
+      </div>
+
+      <!-- States 5 & 7: UPI Verification Action -->
+      <div id="footer-upi-verify" class="hidden flex flex-col gap-2">
+        <button id="check-upi-btn" type="button" class="w-full min-h-12 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">refresh</span>
+          <span id="check-upi-label">Check payment status</span>
+        </button>
+        <a href="../delivery-task/DeliveryTask.html" class="w-full min-h-11 px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-sm inline-flex items-center justify-center transition-colors">
+          Back to Active Delivery
+        </a>
+      </div>
+
+      <!-- States 4, 6, 8: Payment Collected / Verified / Already Collected -->
+      <div id="footer-payment-done" class="hidden flex flex-col gap-2">
+        <a href="../delivery-task/DeliveryTask.html" class="w-full min-h-12 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+          <span>Continue to Delivery OTP</span>
+        </a>
+        <a href="../delivery-task/DeliveryTask.html" class="w-full min-h-11 px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-sm inline-flex items-center justify-center transition-colors">
+          Back to Active Delivery
+        </a>
+      </div>
+
+    </footer>
+
+  </div>
+
+  <script>
+    const statusPill = document.getElementById('payment-status-pill');
+    const serverChangedBanner = document.getElementById('payment-server-changed');
+    const errorBanner = document.getElementById('payment-error-banner');
+    const emptySection = document.getElementById('payment-empty');
+    const activeContent = document.getElementById('payment-active-content');
+    const paymentFooter = document.getElementById('payment-footer');
+
+    const methodLabel = document.getElementById('payment-method-label');
+    const balanceLabel = document.getElementById('outstanding-balance-label');
+    const codInstructions = document.getElementById('cod-instructions-card');
+    const upiAwaitingCard = document.getElementById('upi-awaiting-card');
+    const upiFailedCard = document.getElementById('upi-failed-card');
+    const resultCard = document.getElementById('payment-result-card');
+    const resultTitle = document.getElementById('result-title');
+    const resultSubtitle = document.getElementById('result-subtitle');
+    const resultMethod = document.getElementById('result-method');
+
+    const footerCodRequired = document.getElementById('footer-cod-required');
+    const footerCodConfirm = document.getElementById('footer-cod-confirm');
+    const footerUpiVerify = document.getElementById('footer-upi-verify');
+    const footerPaymentDone = document.getElementById('footer-payment-done');
+
+    const recordCashBtn = document.getElementById('record-cash-btn');
+    const cancelCodConfirm = document.getElementById('cancel-cod-confirm');
+    const submitCodBtn = document.getElementById('submit-cod-btn');
+    const checkUpiBtn = document.getElementById('check-upi-btn');
+    const checkUpiLabel = document.getElementById('check-upi-label');
+
+    let isSubmitting = false;
+
+    function resetAllSections() {
+      [serverChangedBanner, errorBanner, emptySection, codInstructions, upiAwaitingCard, upiFailedCard, resultCard,
+       footerCodRequired, footerCodConfirm, footerUpiVerify, footerPaymentDone].forEach((el) => {
+        el.classList.add('hidden');
+      });
+      activeContent.classList.remove('hidden');
+      paymentFooter.classList.remove('hidden');
+      statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-primary font-label text-label-sm text-light-primary-hover';
+    }
+
+    function setPaymentState(state) {
+      resetAllSections();
+
+      if (state === 'cod_required') {
+        statusPill.textContent = 'Collection required';
+        methodLabel.textContent = 'Cash on Delivery (COD)';
+        balanceLabel.textContent = '₹845.00';
+        codInstructions.classList.remove('hidden');
+        footerCodRequired.classList.remove('hidden');
+      } else if (state === 'cod_confirm') {
+        statusPill.textContent = 'Confirm cash';
+        methodLabel.textContent = 'Cash on Delivery (COD)';
+        balanceLabel.textContent = '₹845.00';
+        codInstructions.classList.remove('hidden');
+        footerCodConfirm.classList.remove('hidden');
+      } else if (state === 'cod_collected') {
+        statusPill.textContent = 'Collected';
+        methodLabel.textContent = 'Cash on Delivery (COD)';
+        balanceLabel.textContent = '₹0.00';
+        resultTitle.textContent = 'Payment collected';
+        resultSubtitle.textContent = 'Confirmed by server. Proceed to delivery OTP verification to complete handoff.';
+        resultMethod.textContent = 'Cash on Delivery (COD)';
+        resultCard.classList.remove('hidden');
+        footerPaymentDone.classList.remove('hidden');
+      } else if (state === 'upi_awaiting') {
+        statusPill.textContent = 'Awaiting verification';
+        methodLabel.textContent = 'UPI';
+        balanceLabel.textContent = '₹845.00';
+        upiAwaitingCard.classList.remove('hidden');
+        footerUpiVerify.classList.remove('hidden');
+      } else if (state === 'upi_verified') {
+        statusPill.textContent = 'Verified';
+        methodLabel.textContent = 'UPI';
+        balanceLabel.textContent = '₹0.00';
+        resultTitle.textContent = 'Payment verified by provider';
+        resultSubtitle.textContent = 'Confirmed by payment provider. Proceed to delivery OTP verification to complete handoff.';
+        resultMethod.textContent = 'UPI';
+        resultCard.classList.remove('hidden');
+        footerPaymentDone.classList.remove('hidden');
+      } else if (state === 'upi_failed') {
+        statusPill.textContent = 'Not verified';
+        statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-error font-label text-label-sm text-light-error';
+        methodLabel.textContent = 'UPI';
+        balanceLabel.textContent = '₹845.00';
+        upiFailedCard.classList.remove('hidden');
+        footerUpiVerify.classList.remove('hidden');
+      } else if (state === 'already_collected') {
+        statusPill.textContent = 'Already collected';
+        methodLabel.textContent = 'UPI';
+        balanceLabel.textContent = '₹0.00';
+        resultTitle.textContent = 'Payment already collected';
+        resultSubtitle.textContent = 'This order payment was already confirmed. Proceed to delivery OTP verification.';
+        resultMethod.textContent = 'UPI';
+        resultCard.classList.remove('hidden');
+        footerPaymentDone.classList.remove('hidden');
+      } else if (state === 'server_changed') {
+        statusPill.textContent = 'Status updated';
+        statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-error font-label text-label-sm text-light-error';
+        serverChangedBanner.classList.remove('hidden');
+        codInstructions.classList.remove('hidden');
+        footerCodRequired.classList.remove('hidden');
+      } else if (state === 'network_error') {
+        statusPill.textContent = 'Sync error';
+        statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-error font-label text-label-sm text-light-error';
+        errorBanner.classList.remove('hidden');
+        codInstructions.classList.remove('hidden');
+        footerCodRequired.classList.remove('hidden');
+      } else if (state === 'no_active_delivery') {
+        statusPill.textContent = 'No task';
+        activeContent.classList.add('hidden');
+        paymentFooter.classList.add('hidden');
+        emptySection.classList.remove('hidden');
+      }
+    }
+
+    recordCashBtn.addEventListener('click', () => {
+      if (isSubmitting) return;
+      setPaymentState('cod_confirm');
+    });
+
+    cancelCodConfirm.addEventListener('click', () => {
+      if (isSubmitting) return;
+      setPaymentState('cod_required');
+    });
+
+    submitCodBtn.addEventListener('click', () => {
+      if (isSubmitting) return;
+      isSubmitting = true;
+      submitCodBtn.disabled = true;
+      cancelCodConfirm.disabled = true;
+      submitCodBtn.classList.remove('bg-light-primary', 'hover:bg-light-primary-hover', 'text-light-on-primary');
+      submitCodBtn.classList.add('bg-light-surface-container-high', 'text-light-on-surface-variant');
+      submitCodBtn.textContent = 'Recording payment...';
+
+      setTimeout(() => {
+        isSubmitting = false;
+        submitCodBtn.disabled = false;
+        cancelCodConfirm.disabled = false;
+        submitCodBtn.classList.remove('bg-light-surface-container-high', 'text-light-on-surface-variant');
+        submitCodBtn.classList.add('bg-light-primary', 'hover:bg-light-primary-hover', 'text-light-on-primary');
+        submitCodBtn.textContent = 'Yes, confirm cash';
+        setPaymentState('cod_collected');
+      }, 300);
+    });
+
+    checkUpiBtn.addEventListener('click', () => {
+      if (isSubmitting) return;
+      isSubmitting = true;
+      checkUpiBtn.disabled = true;
+      checkUpiBtn.classList.remove('bg-light-primary', 'hover:bg-light-primary-hover', 'text-light-on-primary');
+      checkUpiBtn.classList.add('bg-light-surface-container-high', 'text-light-on-surface-variant');
+      checkUpiLabel.textContent = 'Checking status...';
+
+      setTimeout(() => {
+        isSubmitting = false;
+        checkUpiBtn.disabled = false;
+        checkUpiBtn.classList.remove('bg-light-surface-container-high', 'text-light-on-surface-variant');
+        checkUpiBtn.classList.add('bg-light-primary', 'hover:bg-light-primary-hover', 'text-light-on-primary');
+        checkUpiLabel.textContent = 'Check payment status';
+        setPaymentState('upi_verified');
+      }, 300);
+    });
+  </script>
+
+
+</body></html>

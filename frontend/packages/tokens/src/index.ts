@@ -1,60 +1,88 @@
 import tokensData from './tokens.json';
 
-export const tokens = tokensData;
-export const brandColors = tokensData.colors.brand;
-export const locationColors = (tokensData.colors as any).location;
-export const surfaceColors = tokensData.colors.surface;
-export const feedbackColors = tokensData.colors.feedback;
-export const neutralColors = tokensData.colors.zinc;
-export const borderRadius = tokensData.borderRadius;
-export const spacing = tokensData.spacing;
-export const layout = tokensData.layout;
-export const fontSizes = tokensData.fontSize;
-export const fontFamilies = tokensData.fontFamily;
+export type LahmFontWeight = '400' | '500' | '600' | '700';
 
-export const themeColors = {
-  light: {
-    text: tokensData.colors.zinc['900'],
-    textSecondary: tokensData.colors.zinc['500'],
-    textMuted: tokensData.colors.zinc['400'],
-    background: tokensData.colors.surface.light,
-    backgroundElement: tokensData.colors.surface.element,
-    backgroundSelected: tokensData.colors.surface.selected,
-    border: tokensData.colors.border.DEFAULT,
-    borderSubtle: tokensData.colors.border.subtle,
-    primary: tokensData.colors.brand.primary,
-    primaryText: tokensData.colors.brand.primaryText,
-    teal: tokensData.colors.brand.teal,
-    tealHover: tokensData.colors.brand.tealHover,
-    tealLight: tokensData.colors.brand.tealLight,
-    tealBorder: tokensData.colors.brand.tealBorder,
-    terracotta: tokensData.colors.brand.terracotta,
-    terracottaHover: tokensData.colors.brand.terracottaHover,
-    terracottaLight: tokensData.colors.brand.terracottaLight,
-    errorText: tokensData.colors.feedback.error,
-    errorBg: tokensData.colors.feedback.errorBg,
-    errorBorder: tokensData.colors.feedback.errorBorder,
-  },
-  dark: {
-    text: tokensData.colors.zinc['50'],
-    textSecondary: tokensData.colors.zinc['400'],
-    textMuted: tokensData.colors.zinc['500'],
-    background: tokensData.colors.surface.dark,
-    backgroundElement: tokensData.colors.surface.elementDark,
-    backgroundSelected: tokensData.colors.surface.selectedDark,
-    border: tokensData.colors.border.dark,
-    borderSubtle: tokensData.colors.surface.elementDark,
-    primary: tokensData.colors.surface.light,
-    primaryText: tokensData.colors.surface.dark,
-    errorText: '#F87171',
-    errorBg: '#450A0A',
-    errorBorder: '#7F1D1D',
-  },
+export type LahmTypographyToken = {
+  readonly fontFamily: string;
+  readonly fontSize: number;
+  readonly lineHeight: number;
+  readonly fontWeight: LahmFontWeight;
+  readonly letterSpacing: number;
+};
+
+export type LahmThemeColors = {
+  readonly surface: string;
+  readonly onSurface: string;
+  readonly surfaceContainerLow: string;
+  readonly surfaceContainer: string;
+  readonly surfaceContainerHigh: string;
+  readonly onSurfaceVariant: string;
+  readonly outlineVariant: string;
+  readonly primary: string;
+  readonly onPrimary: string;
+  readonly primaryHover: string;
+  readonly success: string;
+  readonly onSuccess: string;
+  readonly warning: string;
+  readonly onWarning: string;
+  readonly error: string;
+  readonly onError: string;
+  readonly info: string;
+  readonly onInfo: string;
+  readonly secondaryText: string;
+};
+
+export type LahmCoreColors = {
+  readonly primaryTeal: string;
+  readonly deepTeal: string;
+  readonly offWhite: string;
+  readonly primaryText: string;
+  readonly secondaryText: string;
+  readonly neutralBorder: string;
+};
+
+export type LahmThemePreference = 'system' | 'light' | 'dark';
+export type LahmResolvedScheme = 'light' | 'dark';
+
+export const tokens = tokensData;
+
+export const coreColors: LahmCoreColors = tokensData.colors.core;
+export const lightTheme: LahmThemeColors = tokensData.colors.light;
+export const darkTheme: LahmThemeColors = tokensData.colors.dark;
+
+export const colors = {
+  core: coreColors,
+  light: lightTheme,
+  dark: darkTheme,
 } as const;
 
-export type Tokens = typeof tokensData;
-export type BrandColors = typeof brandColors;
-export type ThemeColors = typeof themeColors.light;
-export type Layout = typeof layout;
-export type Spacing = typeof spacing;
-export type BorderRadius = typeof borderRadius;
+export const fontFamilies = tokensData.fontFamily;
+export const typography = {
+  brandWordmark: { ...tokensData.typography.brandWordmark, fontWeight: '400' },
+  displayLg: { ...tokensData.typography.displayLg, fontWeight: '700' },
+  displayLgMobile: { ...tokensData.typography.displayLgMobile, fontWeight: '700' },
+  headlineLg: { ...tokensData.typography.headlineLg, fontWeight: '700' },
+  headlineSm: { ...tokensData.typography.headlineSm, fontWeight: '600' },
+  titleMd: { ...tokensData.typography.titleMd, fontWeight: '600' },
+  bodyMd: { ...tokensData.typography.bodyMd, fontWeight: '400' },
+  bodySm: { ...tokensData.typography.bodySm, fontWeight: '400' },
+  labelLg: { ...tokensData.typography.labelLg, fontWeight: '600' },
+  labelSm: { ...tokensData.typography.labelSm, fontWeight: '600' },
+  monoMd: { ...tokensData.typography.monoMd, fontWeight: '500' },
+} satisfies Record<keyof typeof tokensData.typography, LahmTypographyToken>;
+export const spacing = tokensData.spacing;
+export const radii = tokensData.radii;
+export const layout = tokensData.layout;
+
+/** Shared React Native fontVariant style for INR prices, counts, OTPs, and timers. */
+export const tabularNumsStyle: { fontVariant: ('tabular-nums')[] } = {
+  fontVariant: ['tabular-nums'],
+};
+
+export type LahmSemanticColorKey = keyof LahmThemeColors;
+export type LahmTypographyVariant = keyof typeof typography;
+export type LahmSpacingKey = keyof typeof spacing;
+export type LahmRadiusKey = keyof typeof radii;
+export type LahmLayoutKey = keyof typeof layout;
+export type LahmFontFamilyKey = keyof typeof fontFamilies;
+export type LahmTokens = typeof tokensData;

@@ -1,0 +1,1199 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Admin — Orders (ADM-ORDER-001)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-light-on-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex bg-light-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar Navigation (Matches ADM-DASH-001) -->
+    <aside id="admin-sidebar" aria-label="Admin navigation" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-light-surface border-r border-light-outline-variant flex flex-col transform -translate-x-full transition-transform duration-surface-enter ease-surface-enter lg:static lg:translate-x-0 lg:shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-16 px-5 flex items-center justify-between border-b border-light-outline-variant shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span data-design-text-token="brand-wordmark" class="font-brand text-brand-wordmark text-light-primary">Lahm</span>
+          <span data-design-text-token="label-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Admin</span>
+        </div>
+        <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded hover:bg-light-surface-container-low text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body-md">Dashboard</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Onboarding</span>
+        </div>
+        <a href="../admin-merchant-applications/MerchantApplications.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">storefront</span>
+            <span data-design-text-token="body-md">Merchant Applications</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm tabular-nums">7</span>
+        </a>
+        <a href="../admin-partner-applications/PartnerApplications.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">badge</span>
+            <span data-design-text-token="body-md">Delivery Partner Applications</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm tabular-nums">12</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Directory</span>
+        </div>
+        <a href="#merchants" data-nav-dest="ADM-MER-DIR-001" data-nav-label="Merchants" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">store</span>
+          <span data-design-text-token="body-md">Merchants</span>
+        </a>
+        <a href="#delivery-partners" data-nav-dest="ADM-DLV-001" data-nav-label="Delivery Partners" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">two_wheeler</span>
+          <span data-design-text-token="body-md">Delivery Partners</span>
+        </a>
+        <a href="#customers" data-nav-dest="ADM-USER-001" data-nav-label="Customers" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">group</span>
+          <span data-design-text-token="body-md">Customers</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Operations</span>
+        </div>
+        <a href="#orders" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="label-sm">Orders</span>
+        </a>
+        <a href="#live-deliveries" data-nav-dest="ADM-DELIVERY-001" data-nav-label="Live Deliveries" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">local_shipping</span>
+          <span data-design-text-token="body-md">Live Deliveries</span>
+        </a>
+        <a href="#returns" data-nav-dest="ADM-RETURN-001" data-nav-label="Returns" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">assignment_return</span>
+          <span data-design-text-token="body-md">Returns</span>
+        </a>
+        <a href="#support" data-nav-dest="ADM-SUPPORT-001" data-nav-label="Support" class="nav-item flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="body-md">Support</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">18</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Finance</span>
+        </div>
+        <a href="#refunds" data-nav-dest="ADM-REFUND-001" data-nav-label="Refunds" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">currency_rupee</span>
+          <span data-design-text-token="body-md">Refunds</span>
+        </a>
+        <a href="#partner-deposits" data-nav-dest="ADM-DEPOSIT-001" data-nav-label="Partner Deposits" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">account_balance_wallet</span>
+          <span data-design-text-token="body-md">Partner Deposits</span>
+        </a>
+        <a href="#merchant-settlements" data-nav-dest="ADM-SETTLE-001" data-nav-label="Merchant Settlements" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">payments</span>
+          <span data-design-text-token="body-md">Merchant Settlements</span>
+        </a>
+        <a href="#partner-payouts" data-nav-dest="ADM-PAYOUT-001" data-nav-label="Partner Payouts" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">account_balance</span>
+          <span data-design-text-token="body-md">Partner Payouts</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Platform</span>
+        </div>
+        <a href="#service-areas" data-nav-dest="ADM-AREA-001" data-nav-label="Service Areas" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">location_on</span>
+          <span data-design-text-token="body-md">Service Areas</span>
+        </a>
+        <a href="#audit-log" data-nav-dest="ADM-AUDIT-001" data-nav-label="Audit Log" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">history</span>
+          <span data-design-text-token="body-md">Audit Log</span>
+        </a>
+        <a href="#settings" data-nav-dest="ADM-SETTINGS-001" data-nav-label="Settings" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">settings</span>
+          <span data-design-text-token="body-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-light-outline-variant px-4 md:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded hover:bg-light-surface-container-low text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-3 min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface whitespace-nowrap">Orders</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" class="hidden md:flex items-center gap-2 w-56 xl:w-72 h-10 px-3 rounded-md bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">search</span>
+            <input id="global-search-input" type="search" placeholder="Search orders, merchants, tickets..." aria-label="Global search" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          </div>
+
+          <button type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="absolute top-1.5 right-1.5 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </button>
+
+          <div class="relative">
+            <button id="account-menu-btn" type="button" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-2.5 h-11 pl-1.5 pr-3 rounded-full hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-deep-teal text-light-on-primary font-label text-label-sm">AR</span>
+              <span class="hidden sm:flex flex-col items-start text-left">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Amina Rahman</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-tight">Operations Admin</span>
+              </span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="account-menu-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-md bg-light-surface border border-light-outline-variant py-1.5 z-30 shadow-sm">
+              <div class="px-4 py-2 border-b border-light-outline-variant">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">amina.rahman@lahm.in</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Chennai Central Ops</p>
+              </div>
+              <a href="#settings" data-nav-dest="ADM-SETTINGS-001" data-nav-label="Settings" class="nav-item flex items-center gap-2.5 px-4 py-2 font-body text-body-md text-light-on-surface hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">settings</span>
+                <span data-design-text-token="body-md">Account Settings</span>
+              </a>
+              <button type="button" class="w-full flex items-center gap-2.5 px-4 py-2 font-body text-body-md text-light-error hover:bg-light-surface-container-low text-left">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                <span data-design-text-token="body-md">Sign out</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Operational Workspace -->
+      <main class="flex-1 p-4 md:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- Destination Preview Banner -->
+        <div id="route-notice" class="hidden px-4 py-3 rounded-md bg-light-surface border border-light-primary/30 flex items-center justify-between gap-4" role="status">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-deep-teal" aria-hidden="true">info</span>
+            <p id="route-notice-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface"></p>
+          </div>
+          <button id="dismiss-route-notice" type="button" aria-label="Dismiss notice" class="text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Page Header -->
+        <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <div class="flex flex-wrap items-center gap-3">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Orders</h2>
+              <span id="header-total-badge" data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm tabular-nums">10 Matching Orders</span>
+              <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-error text-light-on-error font-label text-label-sm tabular-nums">4 Attention Required</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Search and monitor platform orders (illustrative sample records for design demonstration).
+            </p>
+          </div>
+
+          <div role="group" aria-label="Queue state preview" class="inline-flex items-center p-1 rounded-md bg-light-surface border border-light-outline-variant self-start lg:self-auto shrink-0">
+            <button type="button" data-state-btn="default" class="state-btn px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Default</span>
+            </button>
+            <button type="button" data-state-btn="loading" class="state-btn px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Loading</span>
+            </button>
+            <button type="button" data-state-btn="empty" class="state-btn px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Empty</span>
+            </button>
+            <button type="button" data-state-btn="error" class="state-btn px-3 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Error</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- STATE 1: DEFAULT / FILTERABLE ORDER QUEUE -->
+        <div id="view-default" class="flex flex-col gap-5">
+
+          <!-- Compact Status Summary (6 Lahm order statuses) -->
+          <section aria-label="Order status summary" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 items-stretch">
+            <button type="button" data-status-card="Awaiting Acceptance" class="status-summary-card text-left rounded-md bg-light-surface border border-light-outline-variant hover:border-light-primary p-3.5 flex flex-col justify-between gap-2 transition-colors duration-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Awaiting Acceptance</span>
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">2</span>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm">Pending</span>
+              </div>
+            </button>
+
+            <button type="button" data-status-card="Preparing" class="status-summary-card text-left rounded-md bg-light-surface border border-light-outline-variant hover:border-light-primary p-3.5 flex flex-col justify-between gap-2 transition-colors duration-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Accepted / Preparing</span>
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">2</span>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-info text-light-on-info font-label text-label-sm">Active</span>
+              </div>
+            </button>
+
+            <button type="button" data-status-card="Ready for Pickup" class="status-summary-card text-left rounded-md bg-light-surface border border-light-outline-variant hover:border-light-primary p-3.5 flex flex-col justify-between gap-2 transition-colors duration-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Ready for Pickup</span>
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">2</span>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm">Dispatch</span>
+              </div>
+            </button>
+
+            <button type="button" data-status-card="Out for Delivery" class="status-summary-card text-left rounded-md bg-light-surface border border-light-outline-variant hover:border-light-primary p-3.5 flex flex-col justify-between gap-2 transition-colors duration-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Out for Delivery</span>
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">2</span>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-info text-light-on-info font-label text-label-sm">In Transit</span>
+              </div>
+            </button>
+
+            <button type="button" data-status-card="Delivered" class="status-summary-card text-left rounded-md bg-light-surface border border-light-outline-variant hover:border-light-primary p-3.5 flex flex-col justify-between gap-2 transition-colors duration-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Delivered</span>
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">1</span>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-success text-light-on-success font-label text-label-sm">Completed</span>
+              </div>
+            </button>
+
+            <button type="button" data-status-card="Cancelled" class="status-summary-card text-left rounded-md bg-light-surface border border-light-outline-variant hover:border-light-primary p-3.5 flex flex-col justify-between gap-2 transition-colors duration-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Cancelled</span>
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">1</span>
+                <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-error text-light-on-error font-label text-label-sm">Closed</span>
+              </div>
+            </button>
+          </section>
+
+          <!-- Search and Filters Bar -->
+          <section aria-label="Search and filter orders" class="rounded-md bg-light-surface border border-light-outline-variant p-4 flex flex-col gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <!-- Search by Order ID -->
+              <div class="flex flex-col gap-1">
+                <label for="filter-order-id" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Order ID</label>
+                <div class="flex items-center gap-2 h-10 px-3 rounded bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary">
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">tag</span>
+                  <input id="filter-order-id" type="search" placeholder="e.g. #LHM-5104" class="w-full bg-transparent border-0 p-0 font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+                </div>
+              </div>
+
+              <!-- Search by Customer name or phone -->
+              <div class="flex flex-col gap-1">
+                <label for="filter-customer" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Customer Name or Phone</label>
+                <div class="flex items-center gap-2 h-10 px-3 rounded bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary">
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">person_search</span>
+                  <input id="filter-customer" type="search" placeholder="Name or +91 phone..." class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+                </div>
+              </div>
+
+              <!-- Search by Merchant / Outlet name -->
+              <div class="flex flex-col gap-1">
+                <label for="filter-merchant" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Merchant / Outlet Name</label>
+                <div class="flex items-center gap-2 h-10 px-3 rounded bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary">
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">storefront</span>
+                  <input id="filter-merchant" type="search" placeholder="Merchant or outlet..." class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+                </div>
+              </div>
+
+              <!-- Filter by Order Status -->
+              <div class="flex flex-col gap-1">
+                <label for="filter-status" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Order Status</label>
+                <select id="filter-status" class="h-10 px-3 rounded bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="all">All statuses</option>
+                  <option value="Awaiting Acceptance">Awaiting Acceptance</option>
+                  <option value="Preparing">Preparing</option>
+                  <option value="Ready for Pickup">Ready for Pickup</option>
+                  <option value="Out for Delivery">Out for Delivery</option>
+                  <option value="Delivered">Delivered</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+              </div>
+
+              <!-- Filter by Order Date -->
+              <div class="flex flex-col gap-1">
+                <label for="filter-date" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Order Date</label>
+                <select id="filter-date" class="h-10 px-3 rounded bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="all">All dates</option>
+                  <option value="today">Today (10 Dec 2026)</option>
+                  <option value="last-7">Last 7 days</option>
+                  <option value="last-30">Last 30 days</option>
+                </select>
+              </div>
+
+              <!-- Filter by Service Area -->
+              <div class="flex flex-col gap-1">
+                <label for="filter-area" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Service Area</label>
+                <select id="filter-area" class="h-10 px-3 rounded bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="all">All service areas</option>
+                  <option value="Adyar">Adyar</option>
+                  <option value="Mylapore">Mylapore</option>
+                  <option value="Royapettah">Royapettah</option>
+                  <option value="Anna Nagar">Anna Nagar</option>
+                  <option value="Velachery">Velachery</option>
+                  <option value="T. Nagar">T. Nagar</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-light-outline-variant">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input id="filter-attention" type="checkbox" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Show exceptional / attention-required orders only</span>
+              </label>
+
+              <button id="clear-filters-btn" type="button" class="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_alt_off</span>
+                <span data-design-text-token="label-sm">Clear filters</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Results Count -->
+          <div class="flex items-center justify-between">
+            <p id="results-count" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+              Showing 10 of 10 sample orders
+            </p>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Exceptional orders flagged for quick triage
+            </span>
+          </div>
+
+          <!-- Orders Table (Exact 9 columns) -->
+          <div id="table-container" data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full rounded-md border border-light-outline-variant bg-light-surface overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Order ID</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Customer</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Merchant / Outlet</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Order Date &amp; Time</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Order Amount</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Payment Method</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Order Status</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Delivery Status</th>
+                    <th scope="col" class="px-4 py-3 font-label text-label-sm text-light-on-surface-variant text-right whitespace-nowrap">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-tbody" class="divide-y divide-light-outline-variant">
+                  <!-- Row 1: Exception - Merchant not accepted (5-min timeout) -->
+                  <tr class="order-row hover:bg-light-surface-container-low/60" data-id="#lhm-5104" data-customer="aisha siddiqui +919840199012" data-merchant="cedar &amp; hearth · adyar" data-status="Awaiting Acceptance" data-date-bucket="today" data-area="Adyar" data-attention="true">
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <div class="flex flex-col gap-0.5">
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">#LHM-5104</span>
+                        <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 font-label text-label-sm text-light-error">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+                          Merchant timeout
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Aisha Siddiqui</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 98401 99012</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Cedar &amp; Hearth · Adyar</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                      10 Dec 2026, 10:15 IST
+                    </td>
+                    <td class="px-4 py-3.5 font-title text-title-md text-light-on-surface tabular-nums whitespace-nowrap">
+                      ₹840
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface whitespace-nowrap">
+                      UPI
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-error text-light-on-error font-label text-label-sm">Awaiting Acceptance</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
+                      —
+                    </td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                      <button type="button" data-order-id="#LHM-5104" class="view-order-btn inline-flex items-center gap-1 min-h-[36px] px-3 py-1.5 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+                        <span data-design-text-token="label-sm">View Order</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 2: Exception - Assignment failed -->
+                  <tr class="order-row hover:bg-light-surface-container-low/60" data-id="#lhm-5101" data-customer="rohan mehta +919840711234" data-merchant="al-barakah · mylapore" data-status="Ready for Pickup" data-date-bucket="today" data-area="Mylapore" data-attention="true">
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <div class="flex flex-col gap-0.5">
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">#LHM-5101</span>
+                        <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 font-label text-label-sm text-light-error">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+                          Assignment failed
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Rohan Mehta</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 98407 11234</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Al-Barakah · Mylapore</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                      10 Dec 2026, 09:58 IST
+                    </td>
+                    <td class="px-4 py-3.5 font-title text-title-md text-light-on-surface tabular-nums whitespace-nowrap">
+                      ₹1,250
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface whitespace-nowrap">
+                      COD
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm">Ready for Pickup</span>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-error text-light-on-error font-label text-label-sm">Assignment Failed</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                      <button type="button" data-order-id="#LHM-5101" class="view-order-btn inline-flex items-center gap-1 min-h-[36px] px-3 py-1.5 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+                        <span data-design-text-token="label-sm">View Order</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 3: Exception - Delivery exception -->
+                  <tr class="order-row hover:bg-light-surface-container-low/60" data-id="#lhm-5099" data-customer="kavya nair +919790833445" data-merchant="noor bakery · royapettah" data-status="Out for Delivery" data-date-bucket="today" data-area="Royapettah" data-attention="true">
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <div class="flex flex-col gap-0.5">
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">#LHM-5099</span>
+                        <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 font-label text-label-sm text-light-warning">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                          Delivery exception
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Kavya Nair</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 97908 33445</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Noor Bakery · Royapettah</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                      10 Dec 2026, 09:40 IST
+                    </td>
+                    <td class="px-4 py-3.5 font-title text-title-md text-light-on-surface tabular-nums whitespace-nowrap">
+                      ₹590
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface whitespace-nowrap">
+                      COD
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-info text-light-on-info font-label text-label-sm">Out for Delivery</span>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm">Customer Unavailable</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                      <button type="button" data-order-id="#LHM-5099" class="view-order-btn inline-flex items-center gap-1 min-h-[36px] px-3 py-1.5 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+                        <span data-design-text-token="label-sm">View Order</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 4: Exception - Prep delayed -->
+                  <tr class="order-row hover:bg-light-surface-container-low/60" data-id="#lhm-5102" data-customer="farooq ahmed +919840511209" data-merchant="cedar &amp; hearth · adyar" data-status="Preparing" data-date-bucket="today" data-area="Adyar" data-attention="true">
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <div class="flex flex-col gap-0.5">
+                        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">#LHM-5102</span>
+                        <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 font-label text-label-sm text-light-warning">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                          Prep delayed
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Farooq Ahmed</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 98405 11209</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Cedar &amp; Hearth · Adyar</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                      10 Dec 2026, 09:22 IST
+                    </td>
+                    <td class="px-4 py-3.5 font-title text-title-md text-light-on-surface tabular-nums whitespace-nowrap">
+                      ₹1,480
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface whitespace-nowrap">
+                      UPI
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-info text-light-on-info font-label text-label-sm">Preparing</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
+                      Partner Assigned
+                    </td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                      <button type="button" data-order-id="#LHM-5102" class="view-order-btn inline-flex items-center gap-1 min-h-[36px] px-3 py-1.5 rounded bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant text-deep-teal font-label text-label-sm transition-colors duration-state-change">
+                        <span data-design-text-token="label-sm">View Order</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 5: Normal Awaiting Acceptance -->
+                  <tr class="order-row hover:bg-light-surface-container-low/60" data-id="#lhm-5105" data-customer="divya raman +919884122390" data-merchant="safa atelier · t. nagar" data-status="Awaiting Acceptance" data-date-bucket="today" data-area="T. Nagar" data-attention="false">
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">#LHM-5105</span>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Divya Raman</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 98841 22390</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Safa Atelier · T. Nagar</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                      10 Dec 2026, 10:39 IST
+                    </td>
+                    <td class="px-4 py-3.5 font-title text-title-md text-light-on-surface tabular-nums whitespace-nowrap">
+                      ₹2,190
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface whitespace-nowrap">
+                      UPI
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm">Awaiting Acceptance</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
+                      —
+                    </td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                      <button type="button" data-order-id="#LHM-5105" class="view-order-btn inline-flex items-center gap-1 min-h-[36px] px-3 py-1.5 rounded bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant text-deep-teal font-label text-label-sm transition-colors duration-state-change">
+                        <span data-design-text-token="label-sm">View Order</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 6: Normal Preparing -->
+                  <tr class="order-row hover:bg-light-surface-container-low/60" data-id="#lhm-5103" data-customer="sanaullah khan +919940344510" data-merchant="bayt al-mandi · anna nagar" data-status="Preparing" data-date-bucket="today" data-area="Anna Nagar" data-attention="false">
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">#LHM-5103</span>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Sanaullah Khan</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 99403 44510</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Bayt Al-Mandi · Anna Nagar</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                      10 Dec 2026, 10:12 IST
+                    </td>
+                    <td class="px-4 py-3.5 font-title text-title-md text-light-on-surface tabular-nums whitespace-nowrap">
+                      ₹960
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface whitespace-nowrap">
+                      COD
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-info text-light-on-info font-label text-label-sm">Preparing</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
+                      Partner Assigned
+                    </td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                      <button type="button" data-order-id="#LHM-5103" class="view-order-btn inline-flex items-center gap-1 min-h-[36px] px-3 py-1.5 rounded bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant text-deep-teal font-label text-label-sm transition-colors duration-state-change">
+                        <span data-design-text-token="label-sm">View Order</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 7: Normal Ready for Pickup -->
+                  <tr class="order-row hover:bg-light-surface-container-low/60" data-id="#lhm-5100" data-customer="meera sundaram +919841290876" data-merchant="al-barakah · mylapore" data-status="Ready for Pickup" data-date-bucket="last-7" data-area="Mylapore" data-attention="false">
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">#LHM-5100</span>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Meera Sundaram</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 98412 90876</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Al-Barakah · Mylapore</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                      09 Dec 2026, 20:15 IST
+                    </td>
+                    <td class="px-4 py-3.5 font-title text-title-md text-light-on-surface tabular-nums whitespace-nowrap">
+                      ₹1,120
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface whitespace-nowrap">
+                      UPI
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm">Ready for Pickup</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
+                      En Route to Outlet
+                    </td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                      <button type="button" data-order-id="#LHM-5100" class="view-order-btn inline-flex items-center gap-1 min-h-[36px] px-3 py-1.5 rounded bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant text-deep-teal font-label text-label-sm transition-colors duration-state-change">
+                        <span data-design-text-token="label-sm">View Order</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 8: Normal Out for Delivery -->
+                  <tr class="order-row hover:bg-light-surface-container-low/60" data-id="#lhm-5098" data-customer="arvind natarajan +919840965432" data-merchant="noor bakery · royapettah" data-status="Out for Delivery" data-date-bucket="last-7" data-area="Velachery" data-attention="false">
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">#LHM-5098</span>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Arvind Natarajan</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 98409 65432</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Noor Bakery · Royapettah</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                      09 Dec 2026, 19:30 IST
+                    </td>
+                    <td class="px-4 py-3.5 font-title text-title-md text-light-on-surface tabular-nums whitespace-nowrap">
+                      ₹450
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface whitespace-nowrap">
+                      COD
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-info text-light-on-info font-label text-label-sm">Out for Delivery</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
+                      In Transit
+                    </td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                      <button type="button" data-order-id="#LHM-5098" class="view-order-btn inline-flex items-center gap-1 min-h-[36px] px-3 py-1.5 rounded bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant text-deep-teal font-label text-label-sm transition-colors duration-state-change">
+                        <span data-design-text-token="label-sm">View Order</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 9: Delivered -->
+                  <tr class="order-row hover:bg-light-surface-container-low/60" data-id="#lhm-5096" data-customer="yasmin begum +919840277881" data-merchant="cedar &amp; hearth · adyar" data-status="Delivered" data-date-bucket="last-7" data-area="Adyar" data-attention="false">
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">#LHM-5096</span>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Yasmin Begum</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 98402 77881</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Cedar &amp; Hearth · Adyar</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                      08 Dec 2026, 21:05 IST
+                    </td>
+                    <td class="px-4 py-3.5 font-title text-title-md text-light-on-surface tabular-nums whitespace-nowrap">
+                      ₹1,050
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface whitespace-nowrap">
+                      UPI
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-success text-light-on-success font-label text-label-sm">Delivered</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
+                      Delivered
+                    </td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                      <button type="button" data-order-id="#LHM-5096" class="view-order-btn inline-flex items-center gap-1 min-h-[36px] px-3 py-1.5 rounded bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant text-deep-teal font-label text-label-sm transition-colors duration-state-change">
+                        <span data-design-text-token="label-sm">View Order</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 10: Cancelled -->
+                  <tr class="order-row hover:bg-light-surface-container-low/60" data-id="#lhm-5094" data-customer="pradeep kumar +919840812345" data-merchant="safa atelier · t. nagar" data-status="Cancelled" data-date-bucket="last-30" data-area="T. Nagar" data-attention="false">
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">#LHM-5094</span>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <div class="flex flex-col">
+                        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Pradeep Kumar</span>
+                        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+91 98408 12345</span>
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Safa Atelier · T. Nagar</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                      02 Dec 2026, 16:40 IST
+                    </td>
+                    <td class="px-4 py-3.5 font-title text-title-md text-light-on-surface tabular-nums whitespace-nowrap">
+                      ₹1,650
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface whitespace-nowrap">
+                      UPI
+                    </td>
+                    <td class="px-4 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-error text-light-on-error font-label text-label-sm">Cancelled</span>
+                    </td>
+                    <td class="px-4 py-3.5 font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
+                      —
+                    </td>
+                    <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                      <button type="button" data-order-id="#LHM-5094" class="view-order-btn inline-flex items-center gap-1 min-h-[36px] px-3 py-1.5 rounded bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant text-deep-teal font-label text-label-sm transition-colors duration-state-change">
+                        <span data-design-text-token="label-sm">View Order</span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Inline Filtered Empty State -->
+          <div id="filter-empty-state" class="hidden rounded-md bg-light-surface border border-light-outline-variant p-10 text-center flex flex-col items-center gap-3">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">search_off</span>
+            </span>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">No matching orders</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-md">
+              No orders match your current search query or filter selections.
+            </p>
+            <button id="empty-clear-filters-btn" type="button" class="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm">
+              <span data-design-text-token="label-sm">Clear filters</span>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- STATE 2: LOADING SKELETON -->
+        <div id="view-loading" class="hidden flex flex-col gap-5" aria-busy="true" aria-label="Loading orders">
+          <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
+            <div class="h-20 rounded-md bg-light-surface border border-light-outline-variant p-3.5 animate-pulse"></div>
+            <div class="h-20 rounded-md bg-light-surface border border-light-outline-variant p-3.5 animate-pulse"></div>
+            <div class="h-20 rounded-md bg-light-surface border border-light-outline-variant p-3.5 animate-pulse"></div>
+            <div class="h-20 rounded-md bg-light-surface border border-light-outline-variant p-3.5 animate-pulse"></div>
+            <div class="h-20 rounded-md bg-light-surface border border-light-outline-variant p-3.5 animate-pulse"></div>
+            <div class="h-20 rounded-md bg-light-surface border border-light-outline-variant p-3.5 animate-pulse"></div>
+          </div>
+          <div class="rounded-md bg-light-surface border border-light-outline-variant p-5 animate-pulse flex flex-col gap-4">
+            <div class="h-8 w-full rounded bg-light-surface-container"></div>
+            <div class="h-10 w-full rounded bg-light-surface-container"></div>
+            <div class="h-10 w-full rounded bg-light-surface-container"></div>
+            <div class="h-10 w-full rounded bg-light-surface-container"></div>
+          </div>
+        </div>
+
+        <!-- STATE 3: EMPTY STATE -->
+        <div id="view-empty" class="hidden">
+          <div class="rounded-md bg-light-surface border border-light-outline-variant p-10 text-center flex flex-col items-center gap-4 max-w-xl mx-auto">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">receipt_long</span>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">No orders found</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                There are currently no platform orders matching the active search or filter criteria.
+              </p>
+            </div>
+            <button type="button" data-reset-to-default="true" class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm">
+              <span data-design-text-token="label-sm">Reset Queue View</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STATE 4: ERROR STATE WITH RETRY -->
+        <div id="view-error" class="hidden">
+          <div role="alert" class="rounded-md bg-light-surface border border-light-error/40 p-8 text-center flex flex-col items-center gap-4 max-w-xl mx-auto">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-error/10 text-light-error">
+              <span class="material-symbols-outlined text-[28px]" aria-hidden="true">error_outline</span>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Unable to load orders</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                The order search service could not be reached. Please retry to load the latest order queue.
+              </p>
+            </div>
+            <button id="retry-queue-btn" type="button" class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-lg">Retry</span>
+            </button>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('admin-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      // Account menu toggle
+      const accountBtn = document.getElementById('account-menu-btn');
+      const accountDropdown = document.getElementById('account-menu-dropdown');
+      if (accountBtn && accountDropdown) {
+        accountBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = !accountDropdown.classList.contains('hidden');
+          accountDropdown.classList.toggle('hidden', isOpen);
+          accountBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+        document.addEventListener('click', function () {
+          accountDropdown.classList.add('hidden');
+          accountBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      // State Switcher
+      const stateViews = {
+        default: document.getElementById('view-default'),
+        loading: document.getElementById('view-loading'),
+        empty: document.getElementById('view-empty'),
+        error: document.getElementById('view-error')
+      };
+      const stateButtons = document.querySelectorAll('.state-btn');
+
+      function setQueueState(state) {
+        Object.keys(stateViews).forEach(function (key) {
+          if (stateViews[key]) {
+            stateViews[key].classList.toggle('hidden', key !== state);
+          }
+        });
+        stateButtons.forEach(function (btn) {
+          const isActive = btn.getAttribute('data-state-btn') === state;
+          btn.classList.toggle('bg-light-primary', isActive);
+          btn.classList.toggle('text-light-on-primary', isActive);
+          btn.classList.toggle('text-light-on-surface-variant', !isActive);
+        });
+      }
+
+      stateButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setQueueState(btn.getAttribute('data-state-btn'));
+        });
+      });
+
+      const retryBtn = document.getElementById('retry-queue-btn');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', function () {
+          setQueueState('default');
+        });
+      }
+      document.querySelectorAll('[data-reset-to-default]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setQueueState('default');
+        });
+      });
+
+      // Live Search & Filters
+      const orderIdInput = document.getElementById('filter-order-id');
+      const customerInput = document.getElementById('filter-customer');
+      const merchantInput = document.getElementById('filter-merchant');
+      const globalSearch = document.getElementById('global-search-input');
+      const statusSelect = document.getElementById('filter-status');
+      const dateSelect = document.getElementById('filter-date');
+      const areaSelect = document.getElementById('filter-area');
+      const attentionCheck = document.getElementById('filter-attention');
+      const clearBtn = document.getElementById('clear-filters-btn');
+      const emptyClearBtn = document.getElementById('empty-clear-filters-btn');
+      const rows = document.querySelectorAll('.order-row');
+      const tableContainer = document.getElementById('table-container');
+      const filterEmptyState = document.getElementById('filter-empty-state');
+      const resultsCount = document.getElementById('results-count');
+      const headerTotalBadge = document.getElementById('header-total-badge');
+      const statusCards = document.querySelectorAll('.status-summary-card');
+
+      function applyFilters() {
+        const idQ = (orderIdInput ? orderIdInput.value : '').trim().toLowerCase();
+        const custQ = (customerInput ? customerInput.value : '').replace(/\s+/g, '').toLowerCase();
+        const merchQ = (merchantInput ? merchantInput.value : '').trim().toLowerCase();
+        const status = statusSelect ? statusSelect.value : 'all';
+        const dateBucket = dateSelect ? dateSelect.value : 'all';
+        const area = areaSelect ? areaSelect.value : 'all';
+        const onlyAttention = attentionCheck ? attentionCheck.checked : false;
+        let visibleCount = 0;
+
+        rows.forEach(function (row) {
+          const rowId = row.getAttribute('data-id') || '';
+          const rowCust = (row.getAttribute('data-customer') || '').replace(/\s+/g, '').toLowerCase();
+          const rowMerch = row.getAttribute('data-merchant') || '';
+          const rowStatus = row.getAttribute('data-status') || '';
+          const rowDate = row.getAttribute('data-date-bucket') || '';
+          const rowArea = row.getAttribute('data-area') || '';
+          const rowAttention = row.getAttribute('data-attention') === 'true';
+
+          const matchesId = idQ === '' || rowId.includes(idQ);
+          const matchesCust = custQ === '' || rowCust.includes(custQ);
+          const matchesMerch = merchQ === '' || rowMerch.includes(merchQ);
+          const matchesStatus = status === 'all' || rowStatus === status;
+          const matchesArea = area === 'all' || rowArea === area;
+          const matchesAttention = !onlyAttention || rowAttention;
+          const matchesDate = dateBucket === 'all' ||
+            (dateBucket === 'today' && rowDate === 'today') ||
+            (dateBucket === 'last-7' && (rowDate === 'today' || rowDate === 'last-7')) ||
+            (dateBucket === 'last-30');
+
+          const show = matchesId && matchesCust && matchesMerch && matchesStatus && matchesArea && matchesAttention && matchesDate;
+          row.classList.toggle('hidden', !show);
+          if (show) visibleCount += 1;
+        });
+
+        if (resultsCount) {
+          resultsCount.textContent = 'Showing ' + visibleCount + ' of ' + rows.length + ' sample orders';
+        }
+        if (headerTotalBadge) {
+          headerTotalBadge.textContent = visibleCount + ' Matching Orders';
+        }
+        if (tableContainer && filterEmptyState) {
+          tableContainer.classList.toggle('hidden', visibleCount === 0);
+          filterEmptyState.classList.toggle('hidden', visibleCount > 0);
+        }
+
+        statusCards.forEach(function (card) {
+          const cardStatus = card.getAttribute('data-status-card');
+          const active = status === cardStatus;
+          card.classList.toggle('border-light-primary', active);
+          card.classList.toggle('ring-1', active);
+          card.classList.toggle('ring-light-primary', active);
+        });
+      }
+
+      function clearFilters() {
+        if (orderIdInput) orderIdInput.value = '';
+        if (customerInput) customerInput.value = '';
+        if (merchantInput) merchantInput.value = '';
+        if (globalSearch) globalSearch.value = '';
+        if (statusSelect) statusSelect.value = 'all';
+        if (dateSelect) dateSelect.value = 'all';
+        if (areaSelect) areaSelect.value = 'all';
+        if (attentionCheck) attentionCheck.checked = false;
+        applyFilters();
+      }
+
+      if (orderIdInput) orderIdInput.addEventListener('input', applyFilters);
+      if (customerInput) customerInput.addEventListener('input', applyFilters);
+      if (merchantInput) merchantInput.addEventListener('input', applyFilters);
+      if (globalSearch) {
+        globalSearch.addEventListener('input', function () {
+          if (orderIdInput) orderIdInput.value = globalSearch.value;
+          applyFilters();
+        });
+      }
+      if (statusSelect) statusSelect.addEventListener('change', applyFilters);
+      if (dateSelect) dateSelect.addEventListener('change', applyFilters);
+      if (areaSelect) areaSelect.addEventListener('change', applyFilters);
+      if (attentionCheck) attentionCheck.addEventListener('change', applyFilters);
+      if (clearBtn) clearBtn.addEventListener('click', clearFilters);
+      if (emptyClearBtn) emptyClearBtn.addEventListener('click', clearFilters);
+
+      statusCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          const cardStatus = card.getAttribute('data-status-card');
+          if (statusSelect) {
+            statusSelect.value = statusSelect.value === cardStatus ? 'all' : cardStatus;
+            applyFilters();
+          }
+        });
+      });
+
+      // Navigation destination indicator
+      const routeNotice = document.getElementById('route-notice');
+      const routeNoticeText = document.getElementById('route-notice-text');
+      const dismissNotice = document.getElementById('dismiss-route-notice');
+
+      document.querySelectorAll('.nav-item').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          const dest = el.getAttribute('data-nav-dest');
+          const label = el.getAttribute('data-nav-label');
+          if (dest) {
+            e.preventDefault();
+            if (routeNotice && routeNoticeText) {
+              routeNoticeText.textContent = 'Navigation target: ' + label + ' (' + dest + ') — only ADM-ORDER-001 is scoped in this task.';
+              routeNotice.classList.remove('hidden');
+            }
+            closeSidebar();
+          }
+        });
+      });
+
+      // View Order -> ADM-ORDER-002
+      document.querySelectorAll('.view-order-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const id = btn.getAttribute('data-order-id');
+          if (routeNotice && routeNoticeText) {
+            routeNoticeText.textContent = 'Navigates to Order Details (ADM-ORDER-002) for ' + id + '. ADM-ORDER-002 is not created in this task.';
+            routeNotice.classList.remove('hidden');
+          }
+        });
+      });
+
+      if (dismissNotice && routeNotice) {
+        dismissNotice.addEventListener('click', function () {
+          routeNotice.classList.add('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

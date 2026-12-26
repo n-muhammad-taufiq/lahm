@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm — Issue Details &amp; Resolution</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-2.5">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../support-tickets/SupportTickets.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Support" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface truncate">
+              Issue <span class="font-mono text-mono-md tabular-nums">#SUP-2041</span>
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">
+              Order #LHM-4821 • Order Issue
+            </p>
+          </div>
+        </div>
+
+        <span id="issue-status-badge" role="status" class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+          <span id="issue-status-text" data-design-text-token="label-sm">Resolved</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-5 px-page-margin py-4 pb-8">
+
+      <!-- Customer Resolution Confirmation Panel (Shown ONLY when Resolved) -->
+      <section id="confirm-resolution-card" aria-labelledby="resolution-heading" class="p-4 rounded-md bg-light-surface-container-low border border-light-primary flex flex-col gap-3">
+        <div class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[22px] text-light-primary-hover shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">task_alt</span>
+          <div class="flex flex-col gap-1 min-w-0">
+            <h2 id="resolution-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Confirm resolution
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Support marked this issue as resolved. This issue remains open until you confirm it has been resolved.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="confirm-close-btn" type="button" class="min-h-11 px-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors">
+            <span data-design-text-token="label-sm">Confirm resolved</span>
+          </button>
+          <button id="reopen-btn" type="button" class="min-h-11 px-3 rounded bg-light-surface border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-sm transition-colors">
+            <span data-design-text-token="label-sm">Reopen issue</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Status Summary Banner for Open / In Progress / Waiting / Closed / Error -->
+      <div id="status-info-banner" class="hidden p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-start gap-2.5">
+        <span id="status-info-icon" class="material-symbols-outlined text-[20px] text-light-primary-hover shrink-0 mt-0.5" aria-hidden="true">hourglass_top</span>
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <span id="status-info-title" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+            Awaiting review
+          </span>
+          <span id="status-info-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            Our support team is reviewing your submitted details and photo evidence.
+          </span>
+        </div>
+      </div>
+
+      <!-- Issue Summary & Submitted Evidence -->
+      <section aria-labelledby="details-heading" class="flex flex-col gap-2">
+        <h2 id="details-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+          Submitted details
+        </h2>
+
+        <div class="p-3.5 rounded-md bg-light-surface-container-low flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-light-outline-variant">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+                Cedar &amp; Hearth · Adyar
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Za&#39;atar &amp; Olive Flatbread • ₹160
+              </span>
+            </div>
+            <a href="../order-details/OrderDetails.html" class="font-label text-label-sm text-light-primary-hover hover:underline">
+              <span data-design-text-token="label-sm">View order</span>
+            </a>
+          </div>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+            One flatbread was missing from the sealed parcel delivered at 6:22 PM.
+          </p>
+
+          <div class="flex items-center gap-2.5">
+            <div class="w-16 h-16 rounded bg-light-surface border border-light-outline-variant overflow-hidden shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwnxtg5nDhUFGyoXgkPHIFAy8FWOU3wqP8SUViEZpY-8SYl4ss-2eurVujI6mlC4UdSQO6jA3RMDB5Xd-lZ37kAHyn860a7Zsbm-5gGCS0yaMwm2T6slwCZ_NsOfsAcNoiDtgnA1F1Ary7BuGal7TDDDMoNr8eEZgAArzsrxC5u9EvurJrNmrovgKskYki3pctsj2UhGXyxNwYQ-haQFVX6gQU5rnvE4y7joEXF8IBY7g" alt="Submitted order photo evidence" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Photo evidence attached</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Submitted today, 6:30 PM</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Support Updates & Ticket Messages -->
+      <section aria-labelledby="updates-heading" class="flex flex-col gap-2.5">
+        <h2 id="updates-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+          Updates &amp; responses
+        </h2>
+
+        <div class="flex flex-col gap-2.5">
+          <div class="p-3 rounded-md bg-light-surface-container-low flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">You</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">6:30 PM</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Submitted Order Issue with photo evidence for #LHM-4821.
+            </p>
+          </div>
+
+          <div id="support-reply-card" class="p-3 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-hover">Lahm Support</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">6:42 PM</span>
+            </div>
+            <p id="support-reply-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface text-pretty">
+              We verified the missing item with Cedar &amp; Hearth and recorded a refund request for ₹160 to your saved UPI ID (a***@okicici). Please confirm once resolved.
+            </p>
+          </div>
+        </div>
+
+        <!-- Reply Box (Hidden when Closed) -->
+        <div id="reply-box" class="flex items-center gap-2 pt-1">
+          <input type="text" placeholder="Add a follow-up note or message..." aria-label="Add a follow-up note" class="flex-1 min-h-11 px-3 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-sm placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <button type="button" class="shrink-0 min-h-11 px-3.5 rounded bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-primary-hover font-label text-label-sm transition-colors">
+            <span data-design-text-token="label-sm">Send</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Direct Support Contact Details (SRS CUS-F08 Decision 058) -->
+      <section aria-labelledby="contact-heading" class="p-3.5 rounded-md bg-light-surface-container-low flex flex-col gap-2">
+        <h2 id="contact-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+          Need clarification?
+        </h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+          Contact Lahm Support by phone or email with your reference <span class="font-mono text-mono-md text-light-on-surface">#SUP-2041</span>.
+        </p>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <a href="tel:+914440001234" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 rounded bg-light-surface border border-light-outline-variant hover:bg-light-surface-container text-light-primary-hover font-label text-label-sm transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+            <span data-design-text-token="label-sm">Call support</span>
+          </a>
+          <a href="mailto:support@lahm.in" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 rounded bg-light-surface border border-light-outline-variant hover:bg-light-surface-container text-light-primary-hover font-label text-label-sm transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+            <span data-design-text-token="label-sm">Email support</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Interactive Status Switcher for Design Review -->
+      <section aria-label="Preview issue status" class="pt-2 border-t border-light-outline-variant flex flex-col gap-2">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Preview ticket status
+        </span>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-ticket-state="resolved" class="ticket-chip shrink-0 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Resolved (Confirm)</button>
+          <button type="button" data-ticket-state="open" class="ticket-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Open</button>
+          <button type="button" data-ticket-state="in-progress" class="ticket-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">In Progress</button>
+          <button type="button" data-ticket-state="waiting" class="ticket-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Waiting for User</button>
+          <button type="button" data-ticket-state="closed" class="ticket-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Closed</button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var badge = document.getElementById('issue-status-badge');
+      var badgeText = document.getElementById('issue-status-text');
+      var confirmCard = document.getElementById('confirm-resolution-card');
+      var statusBanner = document.getElementById('status-info-banner');
+      var statusIcon = document.getElementById('status-info-icon');
+      var statusTitle = document.getElementById('status-info-title');
+      var statusDesc = document.getElementById('status-info-desc');
+      var replyCard = document.getElementById('support-reply-card');
+      var replyText = document.getElementById('support-reply-text');
+      var replyBox = document.getElementById('reply-box');
+
+      var TICKET_STATES = {
+        resolved: {
+          label: 'Resolved',
+          badgeClass: 'shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm',
+          showConfirm: true,
+          banner: null,
+          showSupportReply: true,
+          supportMsg: 'We verified the missing item with Cedar & Hearth and recorded a refund request for ₹160 to your saved UPI ID (a***@okicici). Please confirm once resolved.',
+          allowReply: true
+        },
+        open: {
+          label: 'Open',
+          badgeClass: 'shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-light-info text-light-on-info font-label text-label-sm',
+          showConfirm: false,
+          banner: {
+            icon: 'schedule',
+            title: 'Issue submitted — awaiting review',
+            desc: 'Your request has been logged. Our support team will review your details and respond here.'
+          },
+          showSupportReply: false,
+          allowReply: true
+        },
+        'in-progress': {
+          label: 'In Progress',
+          badgeClass: 'shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-light-info text-light-on-info font-label text-label-sm',
+          showConfirm: false,
+          banner: {
+            icon: 'hourglass_top',
+            title: 'Under review',
+            desc: 'Lahm Support is checking this order with the outlet and delivery partner.'
+          },
+          showSupportReply: true,
+          supportMsg: 'Thanks for sharing the photo. We are checking with Cedar & Hearth and will update this ticket shortly.',
+          allowReply: true
+        },
+        waiting: {
+          label: 'Waiting for User',
+          badgeClass: 'shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm',
+          showConfirm: false,
+          banner: {
+            icon: 'reply',
+            title: 'Your response needed',
+            desc: 'Please reply below so our support team can continue reviewing your request.'
+          },
+          showSupportReply: true,
+          supportMsg: 'Could you confirm whether the outer tamper seal on the parcel was intact when delivered?',
+          allowReply: true
+        },
+        closed: {
+          label: 'Closed',
+          badgeClass: 'shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm',
+          showConfirm: false,
+          banner: {
+            icon: 'verified',
+            title: 'Closed by customer confirmation',
+            desc: 'You confirmed this issue was resolved. Closed requests remain in your history for reference.'
+          },
+          showSupportReply: true,
+          supportMsg: 'We verified the missing item with Cedar & Hearth and recorded a refund request for ₹160 to your saved UPI ID (a***@okicici). Please confirm once resolved.',
+          allowReply: false
+        }
+      };
+
+      function applyTicketState(key) {
+        var cfg = TICKET_STATES[key];
+        if (!cfg) return;
+
+        badge.className = cfg.badgeClass;
+        badgeText.textContent = cfg.label;
+        confirmCard.classList.toggle('hidden', !cfg.showConfirm);
+
+        if (cfg.banner) {
+          statusBanner.classList.remove('hidden');
+          statusIcon.textContent = cfg.banner.icon;
+          statusTitle.textContent = cfg.banner.title;
+          statusDesc.textContent = cfg.banner.desc;
+        } else {
+          statusBanner.classList.add('hidden');
+        }
+
+        replyCard.classList.toggle('hidden', !cfg.showSupportReply);
+        if (cfg.supportMsg) replyText.textContent = cfg.supportMsg;
+        replyBox.classList.toggle('hidden', !cfg.allowReply);
+
+        document.querySelectorAll('.ticket-chip').forEach(function (chip) {
+          var active = chip.getAttribute('data-ticket-state') === key;
+          chip.className = active
+            ? 'ticket-chip shrink-0 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm'
+            : 'ticket-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant';
+        });
+      }
+
+      document.querySelectorAll('.ticket-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          applyTicketState(chip.getAttribute('data-ticket-state'));
+        });
+      });
+
+      document.getElementById('confirm-close-btn').addEventListener('click', function () {
+        applyTicketState('closed');
+      });
+
+      document.getElementById('reopen-btn').addEventListener('click', function () {
+        applyTicketState('open');
+      });
+
+      applyTicketState('resolved');
+    })();
+  </script>
+
+
+
+</body></html>

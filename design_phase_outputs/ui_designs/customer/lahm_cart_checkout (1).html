@@ -1,0 +1,599 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm — Cart &amp; Checkout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- A. Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-2.5">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../outlet-storefront/OutletStorefront.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Cedar and Hearth" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+            Cart
+          </h1>
+        </div>
+
+        <!-- Backend-authoritative sync status -->
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container-low">
+          <span id="sync-icon" class="material-symbols-outlined text-[14px] text-light-primary-hover" aria-hidden="true">cloud_done</span>
+          <span id="sync-text" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Synced</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-3 px-page-margin py-3 pb-24">
+
+      <!-- Populated Cart & Checkout View -->
+      <div id="populated-view" class="flex flex-col gap-3">
+
+        <!-- B. Outlet Information (One outlet per cart) -->
+        <section aria-label="Cart outlet" class="p-3.5 rounded-md bg-light-surface-container-low flex items-start justify-between gap-3">
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <div class="flex items-center gap-2">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">
+                Cedar &amp; Hearth · Adyar
+              </h2>
+              <span data-design-text-token="label-sm" class="shrink-0 font-label text-label-sm text-light-primary-hover">Open now</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Food • Single-outlet cart
+            </p>
+          </div>
+
+          <a href="../outlet-storefront/OutletStorefront.html" class="shrink-0 inline-flex items-center min-h-[36px] px-2.5 py-1 rounded text-light-primary-hover hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-sm">Add items</span>
+          </a>
+        </section>
+
+        <!-- Delivery Address Attention / Unserviceable Banner (hidden by default) -->
+        <div id="address-attention-banner" role="alert" class="hidden flex items-start gap-2.5 px-3.5 py-3 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <div class="flex-1 min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-error">
+              Delivery address requires attention
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Order placement is disabled while this address is unserviceable. Update your delivery address below.
+            </p>
+          </div>
+        </div>
+
+        <!-- Concise Quantity / Submission Feedback Toast (hidden by default) -->
+        <div id="feedback-toast" role="status" class="hidden flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-md bg-light-surface border border-light-outline-variant">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="toast-icon" class="material-symbols-outlined text-[18px] text-light-error shrink-0" aria-hidden="true">info</span>
+            <p id="toast-message" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface text-pretty">
+              Maximum permitted quantity reached for this item.
+            </p>
+          </div>
+          <button id="toast-retry-btn" type="button" class="hidden shrink-0 px-3 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm">
+            <span data-design-text-token="label-sm">Retry</span>
+          </button>
+        </div>
+
+        <!-- C. Cart Items -->
+        <section aria-label="Cart items" class="flex flex-col divide-y divide-light-outline-variant border-t border-b border-light-outline-variant">
+
+          <!-- Eligible Item 1 -->
+          <article data-available="true" data-price="160" data-qty="1" class="cc-item py-2.5 flex items-start gap-3">
+            <div class="w-16 h-16 rounded bg-light-surface-container-low overflow-hidden shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtePIXLC1F0OV9rcotxT_w-VOG7fwqbTKt24POvlVdJCcJHxIE-2OU6vxKMLqhM6xWQrY4wZW0eEVPIqab3G0WKy4zHbEE7_m05aLY4vXWEkyg_h5P8RiTrOhvPOosD7mP5YDBeR7CHBIv6tTopmEuJCqr7EQpPobWW3DnTGHPiMmvdgnD6nbNmSL3Zpnyv63ocfMe4dzcfeLgsU9zHfWc_ifURKO-HtUFXpyexu9ity8" alt="Za&#39;atar and Olive Flatbread" class="w-full h-full object-cover">
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <div class="flex items-start justify-between gap-2">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                  Za&#39;atar &amp; Olive Flatbread
+                </h3>
+                <button type="button" aria-label="Remove Za&#39;atar and Olive Flatbread" class="cc-remove-btn inline-flex items-center justify-center w-8 h-8 -mt-1 -mr-1 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-error">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_outline</span>
+                </button>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Regular • Stone-baked • ₹160
+              </p>
+
+              <div class="flex items-center justify-between gap-2 mt-1.5">
+                <span data-design-text-token="title-md" class="cc-line-total font-title text-title-md text-light-on-surface tabular-nums">₹160</span>
+                <div class="inline-flex items-center justify-between min-w-[88px] min-h-[36px] rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <button type="button" aria-label="Decrease quantity" class="cc-dec w-7 h-9 inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container rounded-l">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                  </button>
+                  <span data-design-text-token="label-sm" class="cc-qty-val font-label text-label-sm text-light-on-surface tabular-nums px-1.5">1</span>
+                  <button type="button" aria-label="Increase quantity" class="cc-inc w-7 h-9 inline-flex items-center justify-center text-light-primary-hover hover:bg-light-surface-container rounded-r">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Eligible Item 2 -->
+          <article data-available="true" data-price="220" data-qty="1" class="cc-item py-2.5 flex items-start gap-3">
+            <div class="w-16 h-16 rounded bg-light-surface-container-low overflow-hidden shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAObCXGMw2fRKogmgWnCp6wTFOAY6mywSeC5mBI5ZtaISLca3xNVGm8cKlY7838ja1SisV9PrJ3xTXogLXha40xtd7RuaNxFVRy304XMKMT93FbTRH_D7gYxphryWpxD7q0IseTCejXMCn7QMtDTnXiIKKz-qrOKYN9Fl6UD1TFhYR5ayDaiSNPoJBSOKWmDatm4P0ppBnRLo7VEojVy8v-k09cxw6t7FPIsdVEuF7o0Bu1EOf6Cdn9zUJGBajknw" alt="Pistachio Kunafa" class="w-full h-full object-cover">
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <div class="flex items-start justify-between gap-2">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                  Pistachio Kunafa
+                </h3>
+                <button type="button" aria-label="Remove Pistachio Kunafa" class="cc-remove-btn inline-flex items-center justify-center w-8 h-8 -mt-1 -mr-1 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-error">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_outline</span>
+                </button>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Single portion • ₹220
+              </p>
+
+              <div class="flex items-center justify-between gap-2 mt-1.5">
+                <span data-design-text-token="title-md" class="cc-line-total font-title text-title-md text-light-on-surface tabular-nums">₹220</span>
+                <div class="inline-flex items-center justify-between min-w-[88px] min-h-[36px] rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <button type="button" aria-label="Decrease quantity" class="cc-dec w-7 h-9 inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container rounded-l">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                  </button>
+                  <span data-design-text-token="label-sm" class="cc-qty-val font-label text-label-sm text-light-on-surface tabular-nums px-1.5">1</span>
+                  <button type="button" aria-label="Increase quantity" class="cc-inc w-7 h-9 inline-flex items-center justify-center text-light-primary-hover hover:bg-light-surface-container rounded-r">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Unavailable Item (Excluded from payable total) -->
+          <article data-available="false" data-price="240" data-qty="1" class="cc-item py-2.5 flex items-start gap-3">
+            <div class="w-16 h-16 rounded bg-light-surface-container-low overflow-hidden shrink-0 opacity-60">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqfoagEVEikLtGlCChTtUCVhV5eUjcMPjG4KnH-qEwKGVEc9A2ocyQAGzHzD7Cja3ClL0g89XVVKx5MCrPFa0SER6Lr556n8I6uIbjmr1khW-KTMZ27PVb2oWfpPmuFRyUmx3hMvRHz0Yi61wflYGxfBWp1_XwKA1J9fXBa3Yet4dCekoJcM5EkwjnYbC4jLl5E7aFMUEAH4upNwhcEv2LEVIwpEv-EhP1m0WXpuaI-6NvoOK3phLRfTbL26AZbw" alt="Smoked Eggplant Kibbeh (unavailable)" class="w-full h-full object-cover">
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <div class="flex items-start justify-between gap-2">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">
+                  Smoked Eggplant Kibbeh
+                </h3>
+                <button type="button" aria-label="Remove Smoked Eggplant Kibbeh" class="cc-remove-btn inline-flex items-center justify-center w-8 h-8 -mt-1 -mr-1 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-error">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_outline</span>
+                </button>
+              </div>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-error">
+                Currently unavailable • Excluded from total
+              </p>
+              <div class="flex items-center justify-between gap-2 mt-1">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant line-through tabular-nums">₹240</span>
+                <button type="button" class="cc-remove-btn inline-flex items-center min-h-[32px] px-2.5 rounded bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Remove</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- D. Delivery Address -->
+        <section aria-labelledby="cc-address-heading" class="flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <h2 id="cc-address-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Delivery address
+            </h2>
+            <a href="../delivery-location/DeliveryLocation.html" class="inline-flex items-center min-h-[36px] px-2 py-1 rounded text-light-primary-hover hover:bg-light-surface-container-low font-label text-label-sm">
+              <span data-design-text-token="label-sm">Change</span>
+            </a>
+          </div>
+
+          <div class="p-3.5 rounded-md bg-light-surface-container-low flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+                Home — Gandhi Nagar, Adyar
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                14 Gandhi Nagar, 2nd Main Road, Adyar, Chennai 600020
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- E. Order Summary -->
+        <section aria-labelledby="cc-summary-heading" class="flex flex-col gap-2">
+          <h2 id="cc-summary-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Order summary
+          </h2>
+
+          <div class="p-3.5 rounded-md bg-light-surface-container-low flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span id="cc-subtotal-label" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Available items subtotal (2)
+              </span>
+              <span id="cc-subtotal-val" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">
+                ₹380
+              </span>
+            </div>
+
+            <div id="cc-excluded-row" class="flex items-center justify-between gap-2">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Unavailable items excluded (1)
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                ₹0
+              </span>
+            </div>
+
+            <div class="border-t border-light-outline-variant pt-2 flex items-center justify-between gap-2">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                Payable amount
+              </span>
+              <span id="cc-payable-val" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">
+                ₹380
+              </span>
+            </div>
+
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Server-verified checkout quote for eligible items from Cedar &amp; Hearth · Adyar.
+            </p>
+          </div>
+        </section>
+
+        <!-- F. Payment Method (COD only for launch) -->
+        <section aria-labelledby="cc-payment-heading" class="flex flex-col gap-2">
+          <h2 id="cc-payment-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Payment method
+          </h2>
+
+          <div class="p-3.5 rounded-md bg-light-surface border border-light-primary flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-[22px] text-light-primary shrink-0" aria-hidden="true">payments</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">
+                  Cash on Delivery (COD)
+                </span>
+                <span id="cc-cod-subtext" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Pay ₹380 when your order is delivered
+                </span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[22px] text-light-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">radio_button_checked</span>
+          </div>
+        </section>
+
+        <!-- Guest Flow Handoff Note (No auth forms embedded in Cart) -->
+        <section aria-label="Guest checkout note" class="flex items-start gap-2.5 px-3.5 py-2.5 rounded-md bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px] text-light-primary-hover shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            Browsing as guest? Tapping Place Order takes you to phone OTP verification and your customer details before confirming.
+          </p>
+        </section>
+
+      </div>
+
+      <!-- Empty Cart State -->
+      <section id="cc-empty-view" aria-live="polite" class="hidden flex-1 py-14 px-4 flex flex-col items-center justify-center text-center gap-3">
+        <div class="w-14 h-14 rounded-full bg-light-surface-container-low flex items-center justify-center text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">shopping_bag</span>
+        </div>
+        <div class="flex flex-col gap-1 max-w-xs">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+            Your cart is empty
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Explore Food, Meat, or Clothing outlets in your area to add items to your cart.
+          </p>
+        </div>
+        <a href="../home/LahmHome.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-2 inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Continue Shopping</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- G. Sticky Bottom Place Order Area -->
+    <footer id="cc-footer" class="sticky bottom-0 z-20 bg-light-surface border-t border-light-outline-variant px-page-margin py-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex flex-col min-w-0">
+          <span id="cc-footer-total" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">
+            ₹380
+          </span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">
+            Cash on Delivery
+          </span>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button id="cc-place-order-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 max-w-[220px] inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-2.5 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+          <span id="cc-submit-spinner" class="hidden material-symbols-outlined text-[18px]" aria-hidden="true">progress_activity</span>
+          <span id="cc-submit-label" data-design-text-token="label-lg">Place Order</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const populatedView = document.getElementById('populated-view');
+      const emptyView = document.getElementById('cc-empty-view');
+      const footer = document.getElementById('cc-footer');
+      const subtotalLabel = document.getElementById('cc-subtotal-label');
+      const subtotalVal = document.getElementById('cc-subtotal-val');
+      const excludedRow = document.getElementById('cc-excluded-row');
+      const payableVal = document.getElementById('cc-payable-val');
+      const codSubtext = document.getElementById('cc-cod-subtext');
+      const footerTotal = document.getElementById('cc-footer-total');
+      const placeOrderBtn = document.getElementById('cc-place-order-btn');
+      const submitSpinner = document.getElementById('cc-submit-spinner');
+      const submitLabel = document.getElementById('cc-submit-label');
+      const toast = document.getElementById('feedback-toast');
+      const toastMsg = document.getElementById('toast-message');
+      const toastRetry = document.getElementById('toast-retry-btn');
+      const syncIcon = document.getElementById('sync-icon');
+      const syncText = document.getElementById('sync-text');
+
+      let isSubmitting = false;
+
+      function pulseSync() {
+        syncIcon.textContent = 'sync';
+        syncText.textContent = 'Syncing...';
+        setTimeout(function () {
+          syncIcon.textContent = 'cloud_done';
+          syncText.textContent = 'Synced';
+        }, 250);
+      }
+
+      function recalc() {
+        const items = document.querySelectorAll('.cc-item');
+        if (items.length === 0) {
+          populatedView.classList.add('hidden');
+          footer.classList.add('hidden');
+          emptyView.classList.remove('hidden');
+          return;
+        }
+
+        let eligibleQty = 0;
+        let eligibleSum = 0;
+        let unavailableCount = 0;
+
+        items.forEach(function (item) {
+          const available = item.getAttribute('data-available') === 'true';
+          const price = Number(item.getAttribute('data-price') || 0);
+          const qty = Number(item.getAttribute('data-qty') || 1);
+          if (available) {
+            eligibleQty += qty;
+            eligibleSum += price * qty;
+            const lineEl = item.querySelector('.cc-line-total');
+            if (lineEl) lineEl.textContent = '₹' + (price * qty).toLocaleString('en-IN');
+          } else {
+            unavailableCount += 1;
+          }
+        });
+
+        const formatted = '₹' + eligibleSum.toLocaleString('en-IN');
+        subtotalLabel.textContent = 'Available items subtotal (' + eligibleQty + ')';
+        subtotalVal.textContent = formatted;
+        payableVal.textContent = formatted;
+        footerTotal.textContent = formatted;
+        codSubtext.textContent = 'Pay ' + formatted + ' when your order is delivered';
+
+        if (unavailableCount > 0) {
+          excludedRow.classList.remove('hidden');
+          excludedRow.querySelector('span').textContent = 'Unavailable items excluded (' + unavailableCount + ')';
+        } else {
+          excludedRow.classList.add('hidden');
+        }
+
+        if (eligibleQty === 0) {
+          placeOrderBtn.disabled = true;
+          placeOrderBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        } else {
+          placeOrderBtn.disabled = false;
+          placeOrderBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+      }
+
+      document.querySelectorAll('.cc-item').forEach(function (item) {
+        const dec = item.querySelector('.cc-dec');
+        const inc = item.querySelector('.cc-inc');
+        const qtyVal = item.querySelector('.cc-qty-val');
+
+        if (dec && inc && qtyVal) {
+          dec.addEventListener('click', function () {
+            toast.classList.add('hidden');
+            let qty = Number(item.getAttribute('data-qty') || 1);
+            if (qty > 1) {
+              qty -= 1;
+              item.setAttribute('data-qty', String(qty));
+              qtyVal.textContent = String(qty);
+            } else {
+              item.remove();
+            }
+            pulseSync();
+            recalc();
+          });
+
+          inc.addEventListener('click', function () {
+            let qty = Number(item.getAttribute('data-qty') || 1);
+            if (qty >= 10) {
+              toastMsg.textContent = 'Maximum permitted quantity reached for this item.';
+              toastRetry.classList.add('hidden');
+              toast.classList.remove('hidden');
+              return;
+            }
+            toast.classList.add('hidden');
+            qty += 1;
+            item.setAttribute('data-qty', String(qty));
+            qtyVal.textContent = String(qty);
+            pulseSync();
+            recalc();
+          });
+        }
+
+        item.querySelectorAll('.cc-remove-btn').forEach(function (rm) {
+          rm.addEventListener('click', function () {
+            toast.classList.add('hidden');
+            item.remove();
+            pulseSync();
+            recalc();
+          });
+        });
+      });
+
+      function submitOrder() {
+        if (isSubmitting) return;
+        isSubmitting = true;
+        toast.classList.add('hidden');
+        placeOrderBtn.disabled = true;
+        placeOrderBtn.classList.add('opacity-75', 'cursor-not-allowed');
+        submitSpinner.classList.remove('hidden');
+        submitLabel.textContent = 'Placing order...';
+
+        setTimeout(function () {
+          isSubmitting = false;
+          placeOrderBtn.disabled = false;
+          placeOrderBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+          submitSpinner.classList.add('hidden');
+          submitLabel.textContent = 'Place Order';
+          toastMsg.textContent = 'Order submission failed. Check your connection and retry.';
+          toastRetry.classList.remove('hidden');
+          toast.classList.remove('hidden');
+        }, 650);
+      }
+
+      placeOrderBtn.addEventListener('click', submitOrder);
+      toastRetry.addEventListener('click', submitOrder);
+
+      recalc();
+    })();
+  </script>
+
+
+</body></html>

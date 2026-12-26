@@ -1,0 +1,1227 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Admin — Delivery Details &amp; Intervention (ADM-DELIVERY-002)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-light-on-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex bg-light-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar Navigation (Matches ADM-DASH-001) -->
+    <aside id="admin-sidebar" aria-label="Admin navigation" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-light-surface border-r border-light-outline-variant flex flex-col transform -translate-x-full transition-transform duration-surface-enter ease-surface-enter lg:static lg:translate-x-0 lg:shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-16 px-5 flex items-center justify-between border-b border-light-outline-variant shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span data-design-text-token="brand-wordmark" class="font-brand text-brand-wordmark text-light-primary">Lahm</span>
+          <span data-design-text-token="label-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Admin</span>
+        </div>
+        <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded hover:bg-light-surface-container-low text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body-md">Dashboard</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Onboarding</span>
+        </div>
+        <a href="../admin-merchant-applications/MerchantApplications.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">storefront</span>
+            <span data-design-text-token="body-md">Merchant Applications</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm tabular-nums">7</span>
+        </a>
+        <a href="../admin-partner-applications/PartnerApplications.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">badge</span>
+            <span data-design-text-token="body-md">Delivery Partner Applications</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm tabular-nums">12</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Directory</span>
+        </div>
+        <a href="#merchants" data-nav-dest="ADM-MER-DIR-001" data-nav-label="Merchants" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">store</span>
+          <span data-design-text-token="body-md">Merchants</span>
+        </a>
+        <a href="#delivery-partners" data-nav-dest="ADM-DLV-001" data-nav-label="Delivery Partners" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">two_wheeler</span>
+          <span data-design-text-token="body-md">Delivery Partners</span>
+        </a>
+        <a href="#customers" data-nav-dest="ADM-USER-001" data-nav-label="Customers" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">group</span>
+          <span data-design-text-token="body-md">Customers</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Operations</span>
+        </div>
+        <a href="../admin-orders/Orders.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="body-md">Orders</span>
+        </a>
+        <a href="../admin-live-deliveries/LiveDeliveries.html" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_shipping</span>
+          <span data-design-text-token="label-sm">Live Deliveries</span>
+        </a>
+        <a href="#returns" data-nav-dest="ADM-RETURN-001" data-nav-label="Returns" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">assignment_return</span>
+          <span data-design-text-token="body-md">Returns</span>
+        </a>
+        <a href="#support" data-nav-dest="ADM-SUPPORT-001" data-nav-label="Support" class="nav-item flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="body-md">Support</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">18</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Finance</span>
+        </div>
+        <a href="#refunds" data-nav-dest="ADM-REFUND-001" data-nav-label="Refunds" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">currency_rupee</span>
+          <span data-design-text-token="body-md">Refunds</span>
+        </a>
+        <a href="#partner-deposits" data-nav-dest="ADM-DEPOSIT-001" data-nav-label="Partner Deposits" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">account_balance_wallet</span>
+          <span data-design-text-token="body-md">Partner Deposits</span>
+        </a>
+        <a href="#merchant-settlements" data-nav-dest="ADM-SETTLE-001" data-nav-label="Merchant Settlements" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">payments</span>
+          <span data-design-text-token="body-md">Merchant Settlements</span>
+        </a>
+        <a href="#partner-payouts" data-nav-dest="ADM-PAYOUT-001" data-nav-label="Partner Payouts" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">account_balance</span>
+          <span data-design-text-token="body-md">Partner Payouts</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Platform</span>
+        </div>
+        <a href="#service-areas" data-nav-dest="ADM-AREA-001" data-nav-label="Service Areas" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">location_on</span>
+          <span data-design-text-token="body-md">Service Areas</span>
+        </a>
+        <a href="#audit-log" data-nav-dest="ADM-AUDIT-001" data-nav-label="Audit Log" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">history</span>
+          <span data-design-text-token="body-md">Audit Log</span>
+        </a>
+        <a href="#settings" data-nav-dest="ADM-SETTINGS-001" data-nav-label="Settings" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">settings</span>
+          <span data-design-text-token="body-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-light-outline-variant px-4 md:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded hover:bg-light-surface-container-low text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-3 min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface whitespace-nowrap">Delivery Details</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" class="hidden md:flex items-center gap-2 w-56 xl:w-72 h-10 px-3 rounded-md bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search orders, merchants, tickets..." aria-label="Global search" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          </div>
+
+          <button type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="absolute top-1.5 right-1.5 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </button>
+
+          <div class="relative">
+            <button id="account-menu-btn" type="button" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-2.5 h-11 pl-1.5 pr-3 rounded-full hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-deep-teal text-light-on-primary font-label text-label-sm">AR</span>
+              <span class="hidden sm:flex flex-col items-start text-left">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Amina Rahman</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-tight">Operations Admin</span>
+              </span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="account-menu-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-md bg-light-surface border border-light-outline-variant py-1.5 z-30 shadow-sm">
+              <div class="px-4 py-2 border-b border-light-outline-variant">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">amina.rahman@lahm.in</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Chennai Central Ops</p>
+              </div>
+              <a href="#settings" data-nav-dest="ADM-SETTINGS-001" data-nav-label="Settings" class="nav-item flex items-center gap-2.5 px-4 py-2 font-body text-body-md text-light-on-surface hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">settings</span>
+                <span data-design-text-token="body-md">Account Settings</span>
+              </a>
+              <button type="button" class="w-full flex items-center gap-2.5 px-4 py-2 font-body text-body-md text-light-error hover:bg-light-surface-container-low text-left">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                <span data-design-text-token="body-md">Sign out</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Operational Workspace -->
+      <main class="flex-1 p-4 md:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- Destination Preview Banner -->
+        <div id="route-notice" class="hidden px-4 py-3 rounded-md bg-light-surface border border-light-primary/30 flex items-center justify-between gap-4" role="status">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-deep-teal" aria-hidden="true">info</span>
+            <p id="route-notice-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface"></p>
+          </div>
+          <button id="dismiss-route-notice" type="button" aria-label="Dismiss notice" class="text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Audit Confirmation Banner -->
+        <div id="audit-banner" class="hidden px-4 py-3 rounded-md bg-light-surface border border-light-primary flex items-center justify-between gap-4" role="status">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-deep-teal" aria-hidden="true">verified_user</span>
+            <p id="audit-banner-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface"></p>
+          </div>
+          <button id="dismiss-audit-banner" type="button" aria-label="Dismiss audit confirmation" class="text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Breadcrumb + Back Action + State Previewer -->
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="../admin-live-deliveries/LiveDeliveries.html" class="inline-flex items-center gap-1.5 min-h-10 px-3 py-1.5 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+                <span data-design-text-token="label-sm">Back to Live Deliveries</span>
+              </a>
+              <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+                <a href="../admin-live-deliveries/LiveDeliveries.html" class="text-deep-teal hover:text-light-primary font-label text-label-sm">Live Deliveries</a>
+                <span aria-hidden="true">/</span>
+                <span data-design-text-token="body-sm">Delivery Details</span>
+              </nav>
+            </div>
+            <span id="last-updated-chip" data-design-text-token="body-sm" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-body text-body-sm tabular-nums">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+              <span>Last updated: 10 Dec 2026, 10:22 IST</span>
+            </span>
+          </div>
+
+          <!-- Representative Visual State Switcher -->
+          <div role="group" aria-label="Delivery state preview" class="inline-flex flex-wrap items-center gap-0.5 p-1 rounded-md bg-light-surface border border-light-outline-variant self-start">
+            <button type="button" data-state-btn="normal_active" class="state-btn px-2.5 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">Normal Active</button>
+            <button type="button" data-state-btn="awaiting" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Awaiting Assignment</button>
+            <button type="button" data-state-btn="assigned_pickup" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Assigned (Pre-Pickup)</button>
+            <button type="button" data-state-btn="out_for_delivery" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Out for Delivery</button>
+            <button type="button" data-state-btn="cust_unavailable" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Customer Unavailable</button>
+            <button type="button" data-state-btn="transfer" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Transfer in Progress</button>
+            <button type="button" data-state-btn="readonly" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Completed (Read-Only)</button>
+            <button type="button" data-state-btn="no_location" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">No Location</button>
+            <button type="button" data-state-btn="loading" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Loading</button>
+            <button type="button" data-state-btn="error" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">Error</button>
+          </div>
+        </div>
+
+        <!-- MAIN DELIVERY DETAIL VIEW -->
+        <div id="view-delivery" class="flex flex-col gap-6">
+
+          <!-- Delivery Header Card -->
+          <section aria-label="Delivery header" class="rounded-md bg-light-surface border border-light-outline-variant p-5 md:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center gap-3">
+                <h2 id="dlv-header-ref" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface font-mono tabular-nums">DLV-8845</h2>
+                <span id="dlv-header-status" data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-info text-light-on-info font-label text-label-sm whitespace-nowrap">Out for Delivery</span>
+                <span id="dlv-header-readonly-badge" data-design-text-token="label-sm" class="hidden inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm whitespace-nowrap">Read-Only</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-body text-body-sm text-light-on-surface-variant">
+                <span>Order ID: <strong id="dlv-header-order" class="font-mono text-light-on-surface tabular-nums">#LHM-5098</strong></span>
+                <span aria-hidden="true">·</span>
+                <span>Service Area: <strong id="dlv-header-area" class="font-label text-light-on-surface">T. Nagar, Chennai</strong></span>
+                <span aria-hidden="true">·</span>
+                <span>Illustrative sample record</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <a href="../admin-order-details/OrderDetails.html" class="inline-flex items-center gap-1.5 min-h-10 px-3.5 py-2 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-deep-teal font-label text-label-sm whitespace-nowrap">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">receipt_long</span>
+                <span data-design-text-token="label-sm">View Order Details</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- Two-Column Layout -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+            <!-- LEFT COLUMN (8 cols) -->
+            <div class="xl:col-span-8 flex flex-col gap-6">
+
+              <!-- 1. Delivery Overview -->
+              <section aria-label="Delivery overview" class="rounded-md bg-light-surface border border-light-outline-variant">
+                <div class="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between gap-2">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Delivery Overview</h3>
+                  <span id="ov-assignment-pill" data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded bg-light-surface-container text-light-on-surface font-label text-label-sm whitespace-nowrap">Partner Assigned</span>
+                </div>
+                <div class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Order ID</span>
+                    <span id="ov-order-id" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">#LHM-5098</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Current Delivery Status</span>
+                    <span id="ov-status" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Out for Delivery</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Assignment Status</span>
+                    <span id="ov-assignment" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Accepted at 10:02 IST</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Assigned Delivery Partner</span>
+                    <span id="ov-partner" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Yusuf Ali</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Merchant / Outlet</span>
+                    <span id="ov-merchant" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Noor Bakery · Royapettah</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Service Area</span>
+                    <span id="ov-area" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">T. Nagar, Chennai</span>
+                  </div>
+                  <div class="sm:col-span-2 lg:col-span-3 pt-2 border-t border-light-outline-variant flex flex-col gap-0.5">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Customer &amp; Drop-off Details</span>
+                    <span id="ov-customer" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Arvind Natarajan (+91 98409 65432) · 12, North Usman Road, T. Nagar, Chennai 600017</span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 2. Route & Location -->
+              <section aria-label="Route and location" class="rounded-md bg-light-surface border border-light-outline-variant overflow-hidden">
+                <div class="px-5 py-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Route and Location</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Illustrative schematic view — does not represent live GPS tracking coordinates.</p>
+                  </div>
+                  <span id="loc-updated-badge" data-design-text-token="body-sm" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-light-surface-container text-light-on-surface-variant font-body text-body-sm tabular-nums">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">my_location</span>
+                    <span id="loc-updated-text">Location updated: 10:21 IST</span>
+                  </span>
+                </div>
+
+                <!-- Schematic Map -->
+                <div id="route-map-box" class="relative w-full h-64 bg-light-surface-container-low border-b border-light-outline-variant overflow-hidden">
+                  <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 700 256" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <pattern id="dlv-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                        <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#D9DEDA" stroke-width="0.75"></path>
+                      </pattern>
+                    </defs>
+                    <rect width="700" height="256" fill="url(#dlv-grid)"></rect>
+                    <path d="M 120 75 Q 340 120 560 175" fill="none" stroke="#07866F" stroke-width="2" stroke-dasharray="5 5" opacity="0.6"></path>
+                  </svg>
+
+                  <!-- Pickup Marker -->
+                  <div class="absolute left-[17%] top-[29%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface border border-light-outline-variant text-light-on-surface">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+                    </span>
+                    <span id="map-pickup-label" class="px-2 py-0.5 rounded bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface whitespace-nowrap">Pickup: Noor Bakery</span>
+                  </div>
+
+                  <!-- Partner Marker (shown when partner location is available) -->
+                  <div id="map-partner-pin" class="absolute left-[48%] top-[47%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-primary text-light-on-primary ring-2 ring-light-surface">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">two_wheeler</span>
+                    </span>
+                    <span id="map-partner-label" class="px-2 py-0.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap">Partner: Yusuf Ali</span>
+                  </div>
+
+                  <!-- Drop-off Marker -->
+                  <div class="absolute left-[80%] top-[68%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-info text-light-on-info">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+                    </span>
+                    <span id="map-drop-label" class="px-2 py-0.5 rounded bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface whitespace-nowrap">Drop-off: T. Nagar</span>
+                  </div>
+                </div>
+
+                <!-- Unavailable / Stale Location Fallback -->
+                <div id="route-map-unavailable" class="hidden h-56 bg-light-surface-container-low border-b border-light-outline-variant p-6 flex flex-col items-center justify-center text-center gap-2">
+                  <span class="material-symbols-outlined text-[32px] text-light-on-surface-variant" aria-hidden="true">location_off</span>
+                  <h4 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Partner location data unavailable</h4>
+                  <p id="loc-unavailable-reason" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant max-w-md">
+                    No recent location report is available for this delivery. Pickup and drop-off addresses remain visible in Delivery Overview.
+                  </p>
+                </div>
+
+                <div class="px-5 py-3 bg-light-surface flex flex-wrap items-center justify-between gap-3">
+                  <span id="loc-summary-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Latest reported area: T. Nagar Main Road corridor (illustrative sample status).
+                  </span>
+                </div>
+              </section>
+
+              <!-- 3. Delivery Progress Timeline -->
+              <section aria-label="Delivery progress timeline" class="rounded-md bg-light-surface border border-light-outline-variant">
+                <div class="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between gap-2">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Delivery Progress Timeline</h3>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Only applicable stages shown</span>
+                </div>
+                <div id="delivery-timeline" class="p-5 flex flex-col gap-0">
+                  <!-- Rendered by JS -->
+                </div>
+              </section>
+
+            </div>
+
+            <!-- RIGHT COLUMN (4 cols) -->
+            <aside class="xl:col-span-4 flex flex-col gap-6">
+
+              <!-- 4. Delivery Partner Details -->
+              <section aria-label="Delivery partner details" class="rounded-md bg-light-surface border border-light-outline-variant">
+                <div class="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between gap-2">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Delivery Partner Details</h3>
+                  <span id="partner-status-badge" data-design-text-token="label-sm" class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-info text-light-on-info font-label text-label-sm whitespace-nowrap shrink-0">Active</span>
+                </div>
+                <div class="p-5 flex flex-col gap-3">
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Partner Name</span>
+                    <span id="p-name" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Yusuf Ali</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Contact Information</span>
+                    <span id="p-contact" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">+91 98406 55129</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Current Delivery Status</span>
+                    <span id="p-dlv-status" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Travelling to customer drop-off</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Active Delivery Context</span>
+                    <span id="p-context" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">1 active delivery assigned (platform max: 1)</span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 5. Delivery Exceptions -->
+              <section aria-label="Delivery exceptions" class="rounded-md bg-light-surface border border-light-outline-variant">
+                <div class="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between gap-2">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Delivery Exceptions</h3>
+                  <span id="exc-badge" data-design-text-token="label-sm" class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm whitespace-nowrap shrink-0">None</span>
+                </div>
+                <div id="exc-body" class="p-5 flex flex-col gap-2">
+                  <!-- Rendered by JS -->
+                </div>
+              </section>
+
+              <!-- 6. Administrative Intervention -->
+              <section aria-label="Administrative intervention" class="rounded-md bg-light-surface border border-light-outline-variant">
+                <div class="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-deep-teal" aria-hidden="true">admin_panel_settings</span>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Administrative Intervention</h3>
+                  </div>
+                </div>
+                <div class="p-5 flex flex-col gap-4">
+                  <p id="int-guidance" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Context-sensitive controls permitted for the current delivery state. Sensitive actions require confirmation and are recorded in the Admin audit log.
+                  </p>
+
+                  <div id="int-actions" class="flex flex-col gap-2.5">
+                    <!-- Rendered by JS -->
+                  </div>
+
+                  <div class="px-3 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant flex items-start gap-2">
+                    <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant mt-0.5 shrink-0" aria-hidden="true">gavel</span>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                      No automatic reassignment or arbitrary status edits. All interventions are audited under <strong class="font-label text-light-on-surface">Amina Rahman</strong>.
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+            </aside>
+          </div>
+        </div>
+
+        <!-- LOADING STATE -->
+        <div id="view-loading" class="hidden flex flex-col gap-6" aria-busy="true" aria-label="Loading delivery details">
+          <div class="h-24 rounded-md bg-light-surface border border-light-outline-variant p-6 animate-pulse"></div>
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+            <div class="xl:col-span-8 flex flex-col gap-6">
+              <div class="h-48 rounded-md bg-light-surface border border-light-outline-variant animate-pulse"></div>
+              <div class="h-64 rounded-md bg-light-surface border border-light-outline-variant animate-pulse"></div>
+            </div>
+            <div class="xl:col-span-4 flex flex-col gap-6">
+              <div class="h-48 rounded-md bg-light-surface border border-light-outline-variant animate-pulse"></div>
+              <div class="h-56 rounded-md bg-light-surface border border-light-outline-variant animate-pulse"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ERROR STATE -->
+        <div id="view-error" class="hidden rounded-md bg-light-surface border border-light-error p-8 flex flex-col items-center justify-center text-center gap-4">
+          <span class="material-symbols-outlined text-[36px] text-light-error" aria-hidden="true">error_outline</span>
+          <div class="flex flex-col gap-1 max-w-md">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Unable to load delivery details</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              The delivery record could not be retrieved right now. Retry loading or return to Live Deliveries.
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button id="retry-load-btn" type="button" class="inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-sm">Retry</span>
+            </button>
+            <a href="../admin-live-deliveries/LiveDeliveries.html" class="inline-flex items-center gap-2 min-h-10 px-4 py-2 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+              <span data-design-text-token="label-sm">Back to Live Deliveries</span>
+            </a>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- SENSITIVE INTERVENTION CONFIRMATION MODAL -->
+  <div id="intervention-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-light-on-surface/50" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-lg rounded-md bg-light-surface border border-light-outline-variant overflow-hidden">
+      <div class="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span id="modal-icon" class="material-symbols-outlined text-[20px] text-deep-teal" aria-hidden="true">admin_panel_settings</span>
+          <h3 id="modal-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Confirm Delivery Intervention</h3>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-9 h-9 rounded hover:bg-light-surface-container-low text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="intervention-form" class="p-5 flex flex-col gap-4">
+        <div class="px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-deep-teal mt-0.5 shrink-0" aria-hidden="true">verified_user</span>
+          <p id="modal-audit-copy" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">
+            This intervention will be permanently recorded in the Admin audit log with your operator ID, timestamp, and stated reason.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="modal-reason-notes" class="font-label text-label-sm text-light-on-surface">Operational Reason &amp; Notes (Required)</label>
+          <textarea id="modal-reason-notes" rows="3" required placeholder="Document verification steps, partner/customer contact, and operational reason..." class="w-full p-3 rounded bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+        </div>
+
+        <label class="flex items-start gap-2.5 cursor-pointer select-none">
+          <input id="modal-confirm-checkbox" type="checkbox" required class="mt-0.5 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">
+            I confirm this administrative intervention is verified and understand it will be recorded in the Admin audit log.
+          </span>
+        </label>
+
+        <p id="modal-error-msg" class="hidden font-body text-body-sm text-light-error" role="alert"></p>
+
+        <div class="pt-2 border-t border-light-outline-variant flex items-center justify-end gap-3">
+          <button id="modal-cancel-btn" type="button" class="min-h-10 px-4 py-2 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+            Cancel
+          </button>
+          <button id="modal-submit-btn" type="submit" class="min-h-10 px-4 py-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm">
+            Confirm &amp; Record
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DELIVERY_STATES = {
+        normal_active: {
+          ref: 'DLV-8845',
+          orderId: '#LHM-5098',
+          status: 'Out for Delivery',
+          statusTone: 'info',
+          readOnly: false,
+          area: 'T. Nagar, Chennai',
+          assignmentPill: 'Partner Assigned',
+          assignmentText: 'Accepted at 10:02 IST',
+          partner: 'Yusuf Ali',
+          partnerContact: '+91 98406 55129',
+          partnerBadge: 'In Transit',
+          partnerBadgeTone: 'info',
+          partnerDlvStatus: 'Travelling to customer drop-off',
+          partnerContext: '1 active delivery assigned (platform max: 1)',
+          merchant: 'Noor Bakery · Royapettah',
+          customer: 'Arvind Natarajan (+91 98409 65432) · 12, North Usman Road, T. Nagar, Chennai 600017',
+          locationAvailable: true,
+          locUpdated: 'Location updated: 10:21 IST',
+          locSummary: 'Latest reported area: T. Nagar Main Road corridor (illustrative schematic).',
+          pickupLabel: 'Pickup: Noor Bakery',
+          dropLabel: 'Drop-off: T. Nagar',
+          exceptionBadge: 'None',
+          exceptionTone: 'neutral',
+          exceptionTitle: 'No active delivery exceptions',
+          exceptionDetail: 'Delivery is progressing normally within expected parameters.',
+          timeline: [
+            { stage: 'Awaiting assignment', state: 'done', detail: '10:00 IST · System queued order after Ready for Pickup' },
+            { stage: 'Partner assigned', state: 'done', detail: '10:02 IST · Yusuf Ali accepted assignment' },
+            { stage: 'Partner travelling to pickup', state: 'done', detail: '10:03 IST · En route to Royapettah outlet' },
+            { stage: 'Arrived at pickup', state: 'done', detail: '10:08 IST · Delivery Partner arrived at outlet' },
+            { stage: 'Order picked up', state: 'done', detail: '10:11 IST · Handover confirmed by Yusuf Ali' },
+            { stage: 'Travelling to customer', state: 'current', detail: 'In progress since 10:11 IST' },
+            { stage: 'Delivery completed', state: 'pending', detail: 'Pending OTP verification & drop-off' }
+          ],
+          actions: [
+            { id: 'contact_partner', label: 'Contact Delivery Partner', desc: 'Log outreach to Yusuf Ali if coordination is needed.', style: 'secondary' },
+            { id: 'note', label: 'Record Operational Note', desc: 'Append an audit-logged note to this delivery.', style: 'secondary' }
+          ]
+        },
+
+        awaiting: {
+          ref: 'DLV-8848',
+          orderId: '#LHM-5101',
+          status: 'Awaiting Assignment',
+          statusTone: 'warning',
+          readOnly: false,
+          area: 'Mylapore, Chennai',
+          assignmentPill: 'Assignment Failed',
+          assignmentText: 'No partner accepted within 5 km priority radius',
+          partner: 'Not assigned yet',
+          partnerContact: 'Unavailable (no partner assigned)',
+          partnerBadge: 'Unassigned',
+          partnerBadgeTone: 'warning',
+          partnerDlvStatus: 'Awaiting eligible partner acceptance',
+          partnerContext: 'No active partner assigned to this delivery',
+          merchant: 'Al-Barakah · Mylapore',
+          customer: 'Rohan Mehta (+91 98407 11234) · 9, Luz Church Road, Mylapore, Chennai 600004',
+          locationAvailable: false,
+          locUpdated: 'Partner location unavailable',
+          locUnavailableReason: 'No delivery partner is assigned yet. Pickup and drop-off addresses are available in Delivery Overview.',
+          locSummary: 'Partner location cannot be displayed until a partner accepts the delivery.',
+          pickupLabel: 'Pickup: Al-Barakah',
+          dropLabel: 'Drop-off: Mylapore',
+          exceptionBadge: 'Assignment Failed',
+          exceptionTone: 'error',
+          exceptionTitle: 'Assignment failed at 10:18 IST',
+          exceptionDetail: 'Dispatch attempts in the 5 km Mylapore priority radius received no acceptance. Automatic reassignment is not enabled.',
+          timeline: [
+            { stage: 'Awaiting assignment', state: 'issue', detail: '10:10 IST · Ready for pickup; assignment attempts failed at 10:18 IST' }
+          ],
+          actions: [
+            { id: 'investigate', label: 'Record Assignment Investigation', desc: 'Document dispatch bottleneck and outlet cold-chain status.', style: 'primary' },
+            { id: 'contact_customer', label: 'Contact Customer (Permitted)', desc: 'Log customer notification regarding dispatch delay.', style: 'secondary' }
+          ]
+        },
+
+        assigned_pickup: {
+          ref: 'DLV-8844',
+          orderId: '#LHM-5100',
+          status: 'Assigned / Awaiting Pickup',
+          statusTone: 'info',
+          readOnly: false,
+          area: 'Mylapore, Chennai',
+          assignmentPill: 'Partner Assigned',
+          assignmentText: 'Accepted at 10:14 IST',
+          partner: 'Karthik Subramanian',
+          partnerContact: '+91 98404 22190',
+          partnerBadge: 'En Route to Pickup',
+          partnerBadgeTone: 'info',
+          partnerDlvStatus: 'Partner travelling to pickup',
+          partnerContext: '1 active delivery assigned (platform max: 1)',
+          merchant: 'Al-Barakah · Mylapore',
+          customer: 'Meera Sundaram (+91 98412 90876) · 44, Santhome High Road, Mylapore, Chennai 600004',
+          locationAvailable: true,
+          locUpdated: 'Location updated: 10:20 IST',
+          locSummary: 'Partner reported approaching Mylapore Market pickup point.',
+          pickupLabel: 'Pickup: Al-Barakah',
+          dropLabel: 'Drop-off: Mylapore',
+          exceptionBadge: 'None',
+          exceptionTone: 'neutral',
+          exceptionTitle: 'No active delivery exceptions',
+          exceptionDetail: 'Partner is on the way to the outlet for pickup.',
+          timeline: [
+            { stage: 'Awaiting assignment', state: 'done', detail: '10:12 IST · Queued after Ready for Pickup' },
+            { stage: 'Partner assigned', state: 'done', detail: '10:14 IST · Karthik Subramanian accepted' },
+            { stage: 'Partner travelling to pickup', state: 'current', detail: 'In progress since 10:14 IST' },
+            { stage: 'Arrived at pickup', state: 'pending', detail: 'Pending arrival at outlet' },
+            { stage: 'Order picked up', state: 'pending', detail: 'Pending' }
+          ],
+          actions: [
+            { id: 'contact_partner', label: 'Contact Delivery Partner', desc: 'Check pickup ETA with Karthik Subramanian.', style: 'secondary' },
+            { id: 'transfer', label: 'Initiate Admin Delivery Transfer', desc: 'Open Admin-controlled transfer workflow (ADM-DELIVERY-004) if partner cannot proceed.', style: 'secondary' }
+          ]
+        },
+
+        out_for_delivery: {
+          ref: 'DLV-8846',
+          orderId: '#LHM-5107',
+          status: 'Out for Delivery',
+          statusTone: 'info',
+          readOnly: false,
+          area: 'Anna Nagar, Chennai',
+          assignmentPill: 'Picked Up',
+          assignmentText: 'Accepted at 10:05 IST',
+          partner: 'Imran Qureshi',
+          partnerContact: '+91 98402 77319',
+          partnerBadge: 'Out for Delivery',
+          partnerBadgeTone: 'info',
+          partnerDlvStatus: 'Travelling to customer',
+          partnerContext: '1 active delivery assigned (platform max: 1)',
+          merchant: 'Bayt Al-Mandi · Anna Nagar',
+          customer: 'Sanaullah Khan (+91 99403 44510) · Flat 4B, Crescent Enclave, Anna Nagar West, Chennai 600040',
+          locationAvailable: true,
+          locUpdated: 'Location updated: 10:21 IST',
+          locSummary: 'Partner reported on 2nd Avenue, Anna Nagar West.',
+          pickupLabel: 'Pickup: Bayt Al-Mandi',
+          dropLabel: 'Drop-off: Anna Nagar',
+          exceptionBadge: 'None',
+          exceptionTone: 'neutral',
+          exceptionTitle: 'No active delivery exceptions',
+          exceptionDetail: 'Order picked up at 10:16 IST and en route to customer.',
+          timeline: [
+            { stage: 'Awaiting assignment', state: 'done', detail: '10:04 IST · Queued' },
+            { stage: 'Partner assigned', state: 'done', detail: '10:05 IST · Imran Qureshi' },
+            { stage: 'Partner travelling to pickup', state: 'done', detail: '10:06 IST' },
+            { stage: 'Arrived at pickup', state: 'done', detail: '10:12 IST' },
+            { stage: 'Order picked up', state: 'done', detail: '10:16 IST · Handover confirmed' },
+            { stage: 'Travelling to customer', state: 'current', detail: 'In progress since 10:16 IST' },
+            { stage: 'Delivery completed', state: 'pending', detail: 'Pending OTP verification' }
+          ],
+          actions: [
+            { id: 'contact_partner', label: 'Contact Delivery Partner', desc: 'Coordinate with Imran Qureshi.', style: 'secondary' },
+            { id: 'transfer', label: 'Initiate Admin Delivery Transfer', desc: 'Transfer only if partner reports inability to complete.', style: 'secondary' }
+          ]
+        },
+
+        cust_unavailable: {
+          ref: 'DLV-8842',
+          orderId: '#LHM-5099',
+          status: 'Delivery Exception',
+          statusTone: 'error',
+          readOnly: false,
+          area: 'Royapettah, Chennai',
+          assignmentPill: 'Exception Reported',
+          assignmentText: 'Accepted at 09:50 IST',
+          partner: 'Bilal Ahmed',
+          partnerContact: '+91 98409 61204',
+          partnerBadge: 'Waiting at Drop-off',
+          partnerBadgeTone: 'error',
+          partnerDlvStatus: 'Customer unavailable at drop-off',
+          partnerContext: '1 active delivery assigned (awaiting Admin decision)',
+          merchant: 'Noor Bakery · Royapettah',
+          customer: 'Kavya Nair (+91 97908 33445) · No. 14, Peters Road, Royapettah, Chennai 600014',
+          locationAvailable: true,
+          locUpdated: 'Location updated: 10:14 IST',
+          locSummary: 'Partner reported at Peters Road drop-off location.',
+          pickupLabel: 'Pickup: Noor Bakery',
+          dropLabel: 'Drop-off: Royapettah',
+          exceptionBadge: 'Customer Unavailable',
+          exceptionTone: 'error',
+          exceptionTitle: 'Customer unavailable · Reported at 10:14 IST',
+          exceptionDetail: 'Partner Bilal Ahmed reported customer did not answer gate or phone after 2 call attempts.',
+          timeline: [
+            { stage: 'Awaiting assignment', state: 'done', detail: '09:49 IST' },
+            { stage: 'Partner assigned', state: 'done', detail: '09:50 IST · Bilal Ahmed' },
+            { stage: 'Partner travelling to pickup', state: 'done', detail: '09:51 IST' },
+            { stage: 'Arrived at pickup', state: 'done', detail: '09:55 IST' },
+            { stage: 'Order picked up', state: 'done', detail: '09:58 IST' },
+            { stage: 'Travelling to customer', state: 'done', detail: '10:12 IST · Arrived at drop-off' },
+            { stage: 'Delivery completed', state: 'issue', detail: '10:14 IST · Customer unavailable; awaiting ADM-DELIVERY-003 decision' }
+          ],
+          actions: [
+            { id: 'unavailable_workflow', label: 'Open Customer-Unavailable Decision (ADM-DELIVERY-003)', desc: 'Record manual customer contact attempt, 5-minute response window, and resume/return decision.', style: 'primary' },
+            { id: 'contact_partner', label: 'Contact Delivery Partner', desc: 'Instruct Bilal Ahmed to hold briefly while Admin attempts contact.', style: 'secondary' }
+          ]
+        },
+
+        transfer: {
+          ref: 'DLV-8841',
+          orderId: '#LHM-5095',
+          status: 'Transfer in Progress',
+          statusTone: 'warning',
+          readOnly: false,
+          area: 'Adyar, Chennai',
+          assignmentPill: 'Admin Transfer Active',
+          assignmentText: 'Transfer initiated at 10:17 IST',
+          partner: 'Faizal Khan (Outgoing) → Incoming Pending',
+          partnerContact: '+91 98401 33490 (Outgoing)',
+          partnerBadge: 'Handover Pending',
+          partnerBadgeTone: 'warning',
+          partnerDlvStatus: 'Awaiting incoming partner acceptance & handover',
+          partnerContext: 'Admin-controlled delivery transfer in progress',
+          merchant: 'Cedar & Hearth · Adyar',
+          customer: 'Farooq Ahmed (+91 98405 11209) · 32, Gandhi Nagar 3rd Main Road, Adyar, Chennai 600020',
+          locationAvailable: true,
+          locUpdated: 'Location updated: 10:17 IST',
+          locSummary: 'Outgoing partner reported vehicle issue near Sardar Patel Road handover point.',
+          pickupLabel: 'Pickup: Cedar & Hearth',
+          dropLabel: 'Drop-off: Adyar',
+          exceptionBadge: 'Transfer in Progress',
+          exceptionTone: 'warning',
+          exceptionTitle: 'Partner unable to proceed · Transfer initiated 10:17 IST',
+          exceptionDetail: 'Outgoing partner Faizal Khan reported mechanical breakdown. Admin-controlled transfer (ADM-DELIVERY-004) awaiting incoming partner acceptance.',
+          timeline: [
+            { stage: 'Awaiting assignment', state: 'done', detail: '09:52 IST' },
+            { stage: 'Partner assigned', state: 'done', detail: '09:54 IST · Faizal Khan' },
+            { stage: 'Partner travelling to pickup', state: 'done', detail: '09:55 IST' },
+            { stage: 'Arrived at pickup', state: 'done', detail: '10:01 IST' },
+            { stage: 'Order picked up', state: 'done', detail: '10:06 IST' },
+            { stage: 'Travelling to customer', state: 'issue', detail: '10:17 IST · Admin-controlled delivery transfer in progress' }
+          ],
+          actions: [
+            { id: 'manage_transfer', label: 'Manage Delivery Transfer (ADM-DELIVERY-004)', desc: 'Monitor incoming partner acceptance and physical handover confirmation.', style: 'primary' },
+            { id: 'contact_partner', label: 'Contact Outgoing Partner', desc: 'Verify package safety at handover location.', style: 'secondary' }
+          ]
+        },
+
+        readonly: {
+          ref: 'DLV-8835',
+          orderId: '#LHM-5096',
+          status: 'Delivery Completed',
+          statusTone: 'success',
+          readOnly: true,
+          area: 'Adyar, Chennai',
+          assignmentPill: 'Completed',
+          assignmentText: 'Accepted on 08 Dec 2026, 21:07 IST',
+          partner: 'Imran Qureshi',
+          partnerContact: '+91 98402 77319',
+          partnerBadge: 'Completed',
+          partnerBadgeTone: 'success',
+          partnerDlvStatus: 'Delivered with OTP verification at 21:38 IST',
+          partnerContext: 'Historical record (read-only)',
+          merchant: 'Cedar & Hearth · Adyar',
+          customer: 'Yasmin Begum (+91 98402 77881) · 8, Kasturba Nagar 1st Cross, Adyar, Chennai 600020',
+          locationAvailable: false,
+          locUpdated: 'Completed · Live tracking closed',
+          locUnavailableReason: 'This delivery is completed. Live partner location tracking is closed in read-only mode.',
+          locSummary: 'Delivery completed on 08 Dec 2026 at 21:38 IST.',
+          pickupLabel: 'Pickup: Cedar & Hearth',
+          dropLabel: 'Drop-off: Adyar',
+          exceptionBadge: 'None',
+          exceptionTone: 'neutral',
+          exceptionTitle: 'No exceptions recorded',
+          exceptionDetail: 'Delivery completed normally and verified via customer OTP.',
+          timeline: [
+            { stage: 'Awaiting assignment', state: 'done', detail: '08 Dec, 21:06 IST' },
+            { stage: 'Partner assigned', state: 'done', detail: '08 Dec, 21:07 IST · Imran Qureshi' },
+            { stage: 'Partner travelling to pickup', state: 'done', detail: '08 Dec, 21:08 IST' },
+            { stage: 'Arrived at pickup', state: 'done', detail: '08 Dec, 21:14 IST' },
+            { stage: 'Order picked up', state: 'done', detail: '08 Dec, 21:19 IST' },
+            { stage: 'Travelling to customer', state: 'done', detail: '08 Dec, 21:20 IST' },
+            { stage: 'Delivery completed', state: 'done', detail: '08 Dec, 21:38 IST · OTP verified' }
+          ],
+          actions: [
+            { id: 'disabled_ro', label: 'Interventions Disabled (Read-Only)', desc: 'Completed or cancelled deliveries cannot be modified.', style: 'disabled' }
+          ]
+        }
+      };
+
+      let currentKey = 'normal_active';
+      let activeActionId = null;
+
+      function toneClasses(tone) {
+        if (tone === 'success') return 'bg-light-success text-light-on-success';
+        if (tone === 'warning') return 'bg-light-warning text-light-on-warning';
+        if (tone === 'error') return 'bg-light-error text-light-on-error';
+        if (tone === 'info') return 'bg-light-info text-light-on-info';
+        return 'bg-light-surface-container text-light-on-surface';
+      }
+
+      function renderDelivery(key, forceNoLocation) {
+        currentKey = key;
+        const d = DELIVERY_STATES[key];
+        if (!d) return;
+
+        document.getElementById('dlv-header-ref').textContent = d.ref;
+        const hStatus = document.getElementById('dlv-header-status');
+        hStatus.textContent = d.status;
+        hStatus.className = 'inline-flex items-center px-2.5 py-1 rounded-full font-label text-label-sm whitespace-nowrap ' + toneClasses(d.statusTone);
+
+        const roBadge = document.getElementById('dlv-header-readonly-badge');
+        if (d.readOnly) roBadge.classList.remove('hidden');
+        else roBadge.classList.add('hidden');
+
+        document.getElementById('dlv-header-order').textContent = d.orderId;
+        document.getElementById('dlv-header-area').textContent = d.area;
+
+        // Overview
+        document.getElementById('ov-assignment-pill').textContent = d.assignmentPill;
+        document.getElementById('ov-order-id').textContent = d.orderId;
+        document.getElementById('ov-status').textContent = d.status;
+        document.getElementById('ov-assignment').textContent = d.assignmentText;
+        document.getElementById('ov-partner').textContent = d.partner;
+        document.getElementById('ov-merchant').textContent = d.merchant;
+        document.getElementById('ov-area').textContent = d.area;
+        document.getElementById('ov-customer').textContent = d.customer;
+
+        // Route & Location
+        const showMap = d.locationAvailable && !forceNoLocation;
+        const mapBox = document.getElementById('route-map-box');
+        const mapUnavail = document.getElementById('route-map-unavailable');
+        document.getElementById('loc-updated-text').textContent = forceNoLocation ? 'Location unavailable / stale' : d.locUpdated;
+        document.getElementById('loc-summary-text').textContent = forceNoLocation
+          ? 'Location data is currently unavailable or stale; no live coordinates are fabricated.'
+          : d.locSummary;
+
+        if (showMap) {
+          mapBox.classList.remove('hidden');
+          mapUnavail.classList.add('hidden');
+          document.getElementById('map-pickup-label').textContent = d.pickupLabel;
+          document.getElementById('map-drop-label').textContent = d.dropLabel;
+          document.getElementById('map-partner-label').textContent = 'Partner: ' + d.partner;
+        } else {
+          mapBox.classList.add('hidden');
+          mapUnavail.classList.remove('hidden');
+          document.getElementById('loc-unavailable-reason').textContent = forceNoLocation
+            ? 'Partner location signal is stale or unavailable. Pickup and drop-off addresses remain visible in Delivery Overview.'
+            : (d.locUnavailableReason || 'Partner location data is unavailable.');
+        }
+
+        // Timeline
+        const tlEl = document.getElementById('delivery-timeline');
+        tlEl.innerHTML = d.timeline.map(function (t, idx) {
+          const isLast = idx === d.timeline.length - 1;
+          let dotClass = 'bg-light-surface-container text-light-on-surface-variant border-light-outline-variant';
+          let icon = 'radio_button_unchecked';
+          if (t.state === 'done') {
+            dotClass = 'bg-light-success text-light-on-success border-light-success';
+            icon = 'check';
+          } else if (t.state === 'current') {
+            dotClass = 'bg-light-info text-light-on-info border-light-info';
+            icon = 'pending';
+          } else if (t.state === 'issue') {
+            dotClass = 'bg-light-error text-light-on-error border-light-error';
+            icon = 'priority_high';
+          }
+          return '<div class="flex items-stretch gap-3.5">' +
+            '<div class="flex flex-col items-center">' +
+              '<span class="inline-flex items-center justify-center w-6 h-6 rounded-full border shrink-0 ' + dotClass + '">' +
+                '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">' + icon + '</span>' +
+              '</span>' +
+              (isLast ? '' : '<div class="w-px flex-1 bg-light-outline-variant my-1"></div>') +
+            '</div>' +
+            '<div class="' + (isLast ? 'pb-0' : 'pb-4') + ' flex flex-col gap-0.5">' +
+              '<span class="font-label text-label-sm text-light-on-surface">' + t.stage + '</span>' +
+              '<span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">' + t.detail + '</span>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        // Partner Details
+        const pBadge = document.getElementById('partner-status-badge');
+        pBadge.textContent = d.partnerBadge;
+        pBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full font-label text-label-sm whitespace-nowrap shrink-0 ' + toneClasses(d.partnerBadgeTone);
+        document.getElementById('p-name').textContent = d.partner;
+        document.getElementById('p-contact').textContent = d.partnerContact;
+        document.getElementById('p-dlv-status').textContent = d.partnerDlvStatus;
+        document.getElementById('p-context').textContent = d.partnerContext;
+
+        // Exceptions
+        const eBadge = document.getElementById('exc-badge');
+        eBadge.textContent = d.exceptionBadge;
+        eBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-full font-label text-label-sm whitespace-nowrap shrink-0 ' + toneClasses(d.exceptionTone);
+        document.getElementById('exc-body').innerHTML =
+          '<p class="font-label text-label-sm text-light-on-surface">' + d.exceptionTitle + '</p>' +
+          '<p class="font-body text-body-sm text-light-on-surface-variant">' + d.exceptionDetail + '</p>';
+
+        // Intervention Actions
+        const actEl = document.getElementById('int-actions');
+        actEl.innerHTML = d.actions.map(function (a) {
+          if (a.style === 'disabled') {
+            return '<div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant opacity-75">' +
+              '<button type="button" disabled class="w-full text-left font-label text-label-sm text-light-on-surface-variant cursor-not-allowed">' + a.label + '</button>' +
+              '<p class="mt-1 font-body text-body-sm text-light-on-surface-variant">' + a.desc + '</p>' +
+            '</div>';
+          }
+          const btnClass = a.style === 'primary'
+            ? 'bg-light-primary hover:bg-light-primary-hover text-light-on-primary'
+            : 'bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface';
+          return '<div class="flex flex-col gap-1">' +
+            '<button type="button" data-action-id="' + a.id + '" class="int-action-btn w-full min-h-10 px-3.5 py-2 rounded font-label text-label-sm text-left flex items-center justify-between gap-2 transition-colors duration-state-change ' + btnClass + '">' +
+              '<span>' + a.label + '</span>' +
+              '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>' +
+            '</button>' +
+            '<p class="font-body text-body-sm text-light-on-surface-variant px-0.5">' + a.desc + '</p>' +
+          '</div>';
+        }).join('');
+
+        actEl.querySelectorAll('.int-action-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const aid = btn.getAttribute('data-action-id');
+            if (aid === 'unavailable_workflow') {
+              document.getElementById('route-notice-text').textContent =
+                'Customer-Unavailable Decision Workflow links to ADM-DELIVERY-003 (manual customer contact attempt & 5-minute response window), which is outside the scope of this prompt.';
+              document.getElementById('route-notice').classList.remove('hidden');
+              return;
+            }
+            if (aid === 'manage_transfer' || aid === 'transfer') {
+              document.getElementById('route-notice-text').textContent =
+                'Admin-Controlled Delivery Transfer links to ADM-DELIVERY-004 (eligible incoming partner selection & handover monitoring), which is outside the scope of this prompt.';
+              document.getElementById('route-notice').classList.remove('hidden');
+              return;
+            }
+            openInterventionModal(aid);
+          });
+        });
+      }
+
+      // Modal logic
+      const modal = document.getElementById('intervention-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalNotes = document.getElementById('modal-reason-notes');
+      const modalConfirm = document.getElementById('modal-confirm-checkbox');
+      const modalError = document.getElementById('modal-error-msg');
+
+      function openInterventionModal(actionId) {
+        activeActionId = actionId;
+        modalError.classList.add('hidden');
+        modalNotes.value = '';
+        modalConfirm.checked = false;
+
+        if (actionId === 'contact_partner') modalTitle.textContent = 'Record Partner Outreach';
+        else if (actionId === 'contact_customer') modalTitle.textContent = 'Record Customer Contact';
+        else if (actionId === 'investigate') modalTitle.textContent = 'Record Assignment Investigation';
+        else modalTitle.textContent = 'Record Operational Note';
+
+        modal.classList.remove('hidden');
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+      }
+
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('modal-cancel-btn').addEventListener('click', closeModal);
+
+      document.getElementById('intervention-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!modalNotes.value.trim() || !modalConfirm.checked) {
+          modalError.textContent = 'Please enter an operational reason and confirm the audit-log acknowledgement.';
+          modalError.classList.remove('hidden');
+          return;
+        }
+        const d = DELIVERY_STATES[currentKey];
+        closeModal();
+        document.getElementById('audit-banner-text').textContent =
+          modalTitle.textContent + ' recorded for ' + d.ref + ' (' + d.orderId + ') in the Admin audit log.';
+        document.getElementById('audit-banner').classList.remove('hidden');
+      });
+
+      document.getElementById('dismiss-audit-banner').addEventListener('click', function () {
+        document.getElementById('audit-banner').classList.add('hidden');
+      });
+
+      // State Switcher
+      const viewDelivery = document.getElementById('view-delivery');
+      const viewLoading = document.getElementById('view-loading');
+      const viewError = document.getElementById('view-error');
+      const stateBtns = document.querySelectorAll('.state-btn');
+
+      function setState(state) {
+        stateBtns.forEach(function (btn) {
+          const active = btn.getAttribute('data-state-btn') === state;
+          btn.className = active
+            ? 'state-btn px-2.5 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change'
+            : 'state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change';
+        });
+
+        viewDelivery.classList.add('hidden');
+        viewLoading.classList.add('hidden');
+        viewError.classList.add('hidden');
+
+        if (state === 'loading') {
+          viewLoading.classList.remove('hidden');
+        } else if (state === 'error') {
+          viewError.classList.remove('hidden');
+        } else if (state === 'no_location') {
+          viewDelivery.classList.remove('hidden');
+          renderDelivery('normal_active', true);
+        } else {
+          viewDelivery.classList.remove('hidden');
+          renderDelivery(state, false);
+        }
+      }
+
+      stateBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setState(btn.getAttribute('data-state-btn'));
+        });
+      });
+
+      document.getElementById('retry-load-btn').addEventListener('click', function () {
+        setState('normal_active');
+      });
+
+      // Sidebar & Header interactions
+      const sidebar = document.getElementById('admin-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-sidebar-btn').addEventListener('click', function () {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      });
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      document.getElementById('close-sidebar-btn').addEventListener('click', closeSidebar);
+      backdrop.addEventListener('click', closeSidebar);
+
+      const accountBtn = document.getElementById('account-menu-btn');
+      const accountDropdown = document.getElementById('account-menu-dropdown');
+      accountBtn.addEventListener('click', function () {
+        const isHidden = accountDropdown.classList.contains('hidden');
+        accountDropdown.classList.toggle('hidden');
+        accountBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      });
+
+      const routeNotice = document.getElementById('route-notice');
+      const routeNoticeText = document.getElementById('route-notice-text');
+      document.querySelectorAll('.nav-item').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          routeNoticeText.textContent = el.getAttribute('data-nav-label') + ' (' + el.getAttribute('data-nav-dest') + ') is outside the scope of ADM-DELIVERY-002.';
+          routeNotice.classList.remove('hidden');
+        });
+      });
+      document.getElementById('dismiss-route-notice').addEventListener('click', function () {
+        routeNotice.classList.add('hidden');
+      });
+
+      setState('normal_active');
+    })();
+  </script>
+
+
+</body></html>

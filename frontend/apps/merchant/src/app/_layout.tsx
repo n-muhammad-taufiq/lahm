@@ -1,59 +1,45 @@
-/**
- * Merchant App Root Layout
- * 
- * Root navigation container for the merchant portal app. Handles splash screen,
- * custom font loading, and stack navigation.
- */
-
 import '../global.css';
-import { Stack } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useEffect, useState } from 'react';
+import { FiraCode_500Medium } from '@expo-google-fonts/fira-code';
+import {
+  Manrope_400Regular,
+  Manrope_500Medium,
+  Manrope_600SemiBold,
+  Manrope_700Bold,
+} from '@expo-google-fonts/manrope';
+import { Satisfy_400Regular } from '@expo-google-fonts/satisfy';
+import { LahmThemeProvider, useLahmTheme } from '@lahm/ui';
 import { useFonts } from 'expo-font';
-import { LogBox } from 'react-native';
-import { useAuthStore, queryClient, QueryClientProvider } from '@lahm/api';
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 
-LogBox.ignoreLogs([
-  '@firebase/auth',
-]);
+function RootNavigator() {
+  const { isDark } = useLahmTheme();
 
-SplashScreen.preventAutoHideAsync().catch(() => {});
+  return (
+    <>
+      <StatusBar style={isDark ? 'light' : 'dark'} />
+      <Stack screenOptions={{ headerShown: false }} />
+    </>
+  );
+}
 
 export default function RootLayout() {
-  const [fontsLoaded, fontError] = useFonts({
-    Parisienne: require('../../assets/fonts/Parisienne-Regular.ttf'),
+  const [fontsLoaded] = useFonts({
+    Manrope_400Regular,
+    Manrope_500Medium,
+    Manrope_600SemiBold,
+    Manrope_700Bold,
+    Satisfy_400Regular,
+    FiraCode_500Medium,
   });
-  const [isReady, setIsReady] = useState(false);
-  const initializeAuth = useAuthStore((state) => state.initializeAuth);
-  const isAuthLoading = useAuthStore((state) => state.isLoading);
 
-  useEffect(() => {
-    initializeAuth();
-  }, [initializeAuth]);
-
-  useEffect(() => {
-    if ((fontsLoaded || fontError) && !isAuthLoading) {
-      setIsReady(true);
-      SplashScreen.hideAsync().catch(() => {});
-    }
-  }, [fontsLoaded, fontError, isAuthLoading]);
-
-  // Fail-safe: prevent app from hanging indefinitely if network stalls
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsReady(true);
-      SplashScreen.hideAsync().catch(() => {});
-    }, 3000);
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (!isReady) {
+  if (!fontsLoaded) {
     return null;
   }
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <Stack screenOptions={{ headerShown: false }} />
-    </QueryClientProvider>
+    <LahmThemeProvider initialPreference="system">
+      <RootNavigator />
+    </LahmThemeProvider>
   );
 }

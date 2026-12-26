@@ -1,0 +1,525 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Merchant — Outlet Details</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-2.5">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../merchant-dashboard/MerchantDashboard.html" aria-label="Back to Merchant Dashboard" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface truncate">
+              Outlet Details
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">
+              Cedar &amp; Hearth · Adyar
+            </p>
+          </div>
+        </div>
+
+        <a href="../merchant-select-outlet/MerchantSelectOutlet.html" class="shrink-0 inline-flex items-center gap-1 min-h-10 px-2.5 rounded bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-primary-hover font-label text-label-sm transition-colors">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-sm">Switch</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-5 px-page-margin py-4 pb-8">
+
+      <!-- Feedback Banners (Success / Update Error) -->
+      <div id="save-success-banner" class="hidden p-3 rounded-md bg-light-surface-container-low border border-light-primary flex items-start gap-2.5" role="status">
+        <span class="material-symbols-outlined text-[20px] text-light-primary-hover shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        <div class="flex-1 flex flex-col gap-0.5 min-w-0">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+            Outlet details updated
+          </span>
+          <p id="save-success-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Changes saved for Cedar &amp; Hearth · Adyar.
+          </p>
+        </div>
+      </div>
+
+      <div id="save-error-banner" class="hidden p-3 rounded-md bg-light-surface-container-low border border-light-error flex items-start justify-between gap-2.5" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Could not save changes
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Please check your connection and retry.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="retrySave()" class="shrink-0 min-h-9 px-3 rounded bg-light-primary text-light-on-primary font-label text-label-sm">
+          Retry
+        </button>
+      </div>
+
+      <!-- Loading State -->
+      <section id="outlet-loading" class="hidden flex flex-col gap-4" aria-label="Loading outlet details">
+        <div class="p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+          <div class="h-5 w-40 rounded bg-light-surface-container animate-pulse"></div>
+          <div class="h-4 w-full rounded bg-light-surface-container animate-pulse"></div>
+        </div>
+        <div class="p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+          <div class="h-5 w-32 rounded bg-light-surface-container animate-pulse"></div>
+          <div class="h-4 w-56 rounded bg-light-surface-container animate-pulse"></div>
+          <div class="h-4 w-44 rounded bg-light-surface-container animate-pulse"></div>
+        </div>
+        <div class="p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+          <div class="h-5 w-44 rounded bg-light-surface-container animate-pulse"></div>
+          <div class="h-4 w-full rounded bg-light-surface-container animate-pulse"></div>
+          <div class="h-4 w-48 rounded bg-light-surface-container animate-pulse"></div>
+        </div>
+      </section>
+
+      <!-- Failed Loading State -->
+      <section id="outlet-load-error" class="hidden p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px] text-light-error" aria-hidden="true">cloud_off</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Could not load outlet details
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Check your internet connection and retry to load details for Cedar &amp; Hearth · Adyar.
+          </p>
+        </div>
+        <button type="button" onclick="showLoadedState()" class="min-h-11 px-5 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          <span>Retry</span>
+        </button>
+      </section>
+
+      <!-- Loaded Outlet Details -->
+      <div id="outlet-loaded" class="flex flex-col gap-5">
+
+        <!-- 1. Ordering Configuration (Merchant-Controlled) -->
+        <section class="p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex flex-col gap-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                  Ordering Status
+                </h2>
+                <span id="ordering-pill" class="px-2 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary-hover">
+                  Accepting orders
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Controls whether customers can place new orders at this outlet. Does not affect your account approval status.
+              </p>
+            </div>
+
+            <button id="ordering-toggle" type="button" role="switch" aria-checked="true" aria-label="Toggle ordering for Cedar &amp; Hearth · Adyar" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-light-primary transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary mt-0.5">
+              <span id="ordering-knob" class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-light-surface translate-x-5 transition duration-200"></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. Outlet Identity & Status -->
+        <section class="flex flex-col gap-2">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Outlet Identity
+          </h2>
+          <div class="rounded-md bg-light-surface border border-light-outline-variant divide-y divide-light-outline-variant">
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Outlet name</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-right">Cedar &amp; Hearth · Adyar</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Outlet code</span>
+              <span class="font-mono text-mono-md text-light-on-surface">CH-ADY-01</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-1.5">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Category</span>
+                <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" title="Admin-controlled" aria-hidden="true">lock</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Food</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <div class="flex flex-col">
+                <div class="flex items-center gap-1.5">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Operational status</span>
+                  <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" title="Managed by Lahm Admin" aria-hidden="true">lock</span>
+                </div>
+                <span class="font-body text-[11px] text-light-on-surface-variant">Managed by Lahm Admin</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary-hover">
+                Active
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Contact & Address (View Mode + Edit Mode) -->
+        <section class="flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Contact &amp; Address
+            </h2>
+            <button id="edit-details-btn" type="button" class="min-h-9 px-3 rounded bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-primary-hover font-label text-label-sm inline-flex items-center gap-1.5 transition-colors">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+              <span>Edit</span>
+            </button>
+          </div>
+
+          <!-- View Mode -->
+          <div id="details-view-mode" class="rounded-md bg-light-surface border border-light-outline-variant divide-y divide-light-outline-variant">
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Outlet phone</span>
+              <span id="view-phone" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-right">+91 44 2441 8820</span>
+            </div>
+            <div class="p-3.5 flex flex-col gap-1">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Address line 1</span>
+              <span id="view-addr1" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">14, 2nd Main Road, Gandhi Nagar</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Address line 2</span>
+              <span id="view-addr2" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant italic">Not provided</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Landmark</span>
+              <span id="view-landmark" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-right">Near Adyar Signal</span>
+            </div>
+            <div class="p-3.5 flex flex-col gap-1">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Locality, City &amp; Postal Code</span>
+              <span id="view-city-state" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Adyar, Chennai, Tamil Nadu 600020</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <div class="flex flex-col">
+                <div class="flex items-center gap-1.5">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Verified map pin</span>
+                  <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant" title="Admin-verified coordinates" aria-hidden="true">lock</span>
+                </div>
+                <span class="font-body text-[11px] text-light-on-surface-variant">Contact support to relocate pin</span>
+              </div>
+              <span class="font-mono text-mono-md text-light-on-surface-variant">13.0067, 80.2572</span>
+            </div>
+          </div>
+
+          <!-- Edit Mode Form -->
+          <form id="details-edit-mode" class="hidden p-4 rounded-md bg-light-surface border border-light-primary flex flex-col gap-3.5">
+            <div class="flex flex-col gap-1">
+              <label for="input-phone" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+                Outlet phone
+              </label>
+              <input id="input-phone" type="tel" value="+91 44 2441 8820" class="w-full min-h-11 px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-0">
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="input-addr1" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+                Address line 1
+              </label>
+              <input id="input-addr1" type="text" value="14, 2nd Main Road, Gandhi Nagar" class="w-full min-h-11 px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-0">
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="input-addr2" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+                Address line 2 <span class="text-light-on-surface-variant font-normal">(optional)</span>
+              </label>
+              <input id="input-addr2" type="text" placeholder="Floor, building, or suite" class="w-full min-h-11 px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-0">
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label for="input-landmark" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+                Landmark <span class="text-light-on-surface-variant font-normal">(optional)</span>
+              </label>
+              <input id="input-landmark" type="text" value="Near Adyar Signal" class="w-full min-h-11 px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-0">
+            </div>
+
+            <div class="flex items-center gap-2.5 pt-1">
+              <button id="cancel-edit-btn" type="button" class="flex-1 min-h-11 px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-lg transition-colors">
+                Cancel
+              </button>
+              <button id="save-edit-btn" type="submit" class="flex-1 min-h-11 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg transition-colors">
+                Save changes
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 4. Service Areas (Admin-Controlled) -->
+        <section class="flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Service Areas
+            </h2>
+            <span class="inline-flex items-center gap-1 font-body text-body-sm text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+              <span>Admin-configured</span>
+            </span>
+          </div>
+          <div class="p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-2.5">
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+                Adyar
+              </span>
+              <span class="px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+                Thiruvanmiyur
+              </span>
+              <span class="px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+                Besant Nagar
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Delivery zones for Cedar &amp; Hearth · Adyar are managed by Lahm Admin.
+            </p>
+          </div>
+        </section>
+
+        <!-- Outlet Scope Footer Note -->
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center px-2">
+          Updates on this screen apply only to Cedar &amp; Hearth · Adyar.
+        </p>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    const orderingToggle = document.getElementById('ordering-toggle');
+    const orderingKnob = document.getElementById('ordering-knob');
+    const orderingPill = document.getElementById('ordering-pill');
+    const editBtn = document.getElementById('edit-details-btn');
+    const cancelEditBtn = document.getElementById('cancel-edit-btn');
+    const saveEditBtn = document.getElementById('save-edit-btn');
+    const viewMode = document.getElementById('details-view-mode');
+    const editMode = document.getElementById('details-edit-mode');
+    const successBanner = document.getElementById('save-success-banner');
+    const successText = document.getElementById('save-success-text');
+    const errorBanner = document.getElementById('save-error-banner');
+    const loadedSection = document.getElementById('outlet-loaded');
+    const loadingSection = document.getElementById('outlet-loading');
+    const loadErrorSection = document.getElementById('outlet-load-error');
+
+    let orderingEnabled = true;
+
+    orderingToggle.addEventListener('click', () => {
+      orderingEnabled = !orderingEnabled;
+      orderingToggle.setAttribute('aria-checked', orderingEnabled ? 'true' : 'false');
+      if (orderingEnabled) {
+        orderingToggle.classList.remove('bg-light-outline-variant');
+        orderingToggle.classList.add('bg-light-primary');
+        orderingKnob.classList.remove('translate-x-0');
+        orderingKnob.classList.add('translate-x-5');
+        orderingPill.textContent = 'Accepting orders';
+        orderingPill.classList.remove('text-light-on-surface-variant');
+        orderingPill.classList.add('text-light-primary-hover');
+        successText.textContent = 'Ordering enabled for Cedar & Hearth · Adyar.';
+      } else {
+        orderingToggle.classList.remove('bg-light-primary');
+        orderingToggle.classList.add('bg-light-outline-variant');
+        orderingKnob.classList.remove('translate-x-5');
+        orderingKnob.classList.add('translate-x-0');
+        orderingPill.textContent = 'Ordering paused';
+        orderingPill.classList.remove('text-light-primary-hover');
+        orderingPill.classList.add('text-light-on-surface-variant');
+        successText.textContent = 'Ordering paused for Cedar & Hearth · Adyar.';
+      }
+      errorBanner.classList.add('hidden');
+      successBanner.classList.remove('hidden');
+    });
+
+    editBtn.addEventListener('click', () => {
+      viewMode.classList.add('hidden');
+      editMode.classList.remove('hidden');
+      editBtn.classList.add('hidden');
+      successBanner.classList.add('hidden');
+      errorBanner.classList.add('hidden');
+    });
+
+    cancelEditBtn.addEventListener('click', () => {
+      editMode.classList.add('hidden');
+      viewMode.classList.remove('hidden');
+      editBtn.classList.remove('hidden');
+    });
+
+    function commitEditForm() {
+      saveEditBtn.disabled = true;
+      saveEditBtn.textContent = 'Saving...';
+      setTimeout(() => {
+        const phone = document.getElementById('input-phone').value.trim();
+        const addr1 = document.getElementById('input-addr1').value.trim();
+        const addr2 = document.getElementById('input-addr2').value.trim();
+        const landmark = document.getElementById('input-landmark').value.trim();
+
+        document.getElementById('view-phone').textContent = phone || 'Not provided';
+        document.getElementById('view-addr1').textContent = addr1 || 'Not provided';
+        const viewAddr2 = document.getElementById('view-addr2');
+        if (addr2) {
+          viewAddr2.textContent = addr2;
+          viewAddr2.classList.remove('italic', 'text-light-on-surface-variant');
+          viewAddr2.classList.add('font-label', 'text-label-sm', 'text-light-on-surface');
+        } else {
+          viewAddr2.textContent = 'Not provided';
+          viewAddr2.classList.add('italic', 'text-light-on-surface-variant');
+          viewAddr2.classList.remove('font-label', 'text-label-sm', 'text-light-on-surface');
+        }
+        document.getElementById('view-landmark').textContent = landmark || 'Not provided';
+
+        saveEditBtn.disabled = false;
+        saveEditBtn.textContent = 'Save changes';
+        editMode.classList.add('hidden');
+        viewMode.classList.remove('hidden');
+        editBtn.classList.remove('hidden');
+        errorBanner.classList.add('hidden');
+        successText.textContent = 'Changes saved for Cedar & Hearth · Adyar.';
+        successBanner.classList.remove('hidden');
+      }, 250);
+    }
+
+    editMode.addEventListener('submit', (e) => {
+      e.preventDefault();
+      commitEditForm();
+    });
+
+    function retrySave() {
+      commitEditForm();
+    }
+
+    function showLoadedState() {
+      loadingSection.classList.add('hidden');
+      loadErrorSection.classList.add('hidden');
+      loadedSection.classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

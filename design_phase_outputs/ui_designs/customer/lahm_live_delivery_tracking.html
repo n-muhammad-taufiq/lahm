@@ -1,0 +1,675 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm — Live Delivery Tracking</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- A. Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-2.5">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../order-details/OrderDetails.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Order Details" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface truncate">
+              Track <span class="font-mono text-mono-md tabular-nums">#LHM-4821</span>
+            </h1>
+            <p id="header-substatus" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">
+              Cedar &amp; Hearth · Adyar
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="tracking-status-badge" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-info text-light-on-info font-label text-label-sm">
+            <span id="tracking-status-badge-text" data-design-text-token="label-sm">Out for delivery</span>
+          </span>
+          <button id="resync-btn" type="button" aria-label="Refresh tracking state" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Conditional Connection / Delay Notice Banner -->
+    <div id="alert-banner" class="hidden px-page-margin pt-3">
+      <div id="alert-banner-box" class="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span id="alert-banner-icon" class="material-symbols-outlined text-[20px] text-light-warning shrink-0 mt-0.5" aria-hidden="true">wifi_off</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span id="alert-banner-title" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Live updates paused
+            </span>
+            <span id="alert-banner-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Reconnecting to live updates. Map pin shows last known position.
+            </span>
+          </div>
+        </div>
+        <button id="alert-action-btn" type="button" class="shrink-0 px-2.5 py-1.5 rounded bg-light-surface border border-light-outline-variant text-light-primary-hover font-label text-label-sm hover:bg-light-surface-container transition-colors">
+          <span id="alert-action-text" data-design-text-token="label-sm">Refresh</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-4 px-page-margin py-3 pb-6">
+
+      <!-- B. Live Map Canvas (Main Visual Element) -->
+      <section aria-label="Live delivery map" class="relative w-full h-[300px] rounded-md bg-light-surface-container-low border border-light-outline-variant overflow-hidden">
+
+        <!-- Architectural Chennai (Adyar / Gandhi Nagar) Vector Map -->
+        <svg viewBox="0 0 358 300" class="w-full h-full block" aria-hidden="true">
+          <!-- Base land -->
+          <rect width="358" height="300" fill="#F7F7F5"></rect>
+
+          <!-- Subtle neighbourhood blocks -->
+          <rect x="18" y="24" width="76" height="58" rx="4" fill="#F1F1EF"></rect>
+          <rect x="108" y="24" width="94" height="58" rx="4" fill="#F1F1EF"></rect>
+          <rect x="216" y="24" width="124" height="58" rx="4" fill="#F1F1EF"></rect>
+
+          <rect x="18" y="96" width="76" height="72" rx="4" fill="#F1F1EF"></rect>
+          <rect x="108" y="96" width="94" height="72" rx="4" fill="#F1F1EF"></rect>
+          <rect x="216" y="96" width="124" height="72" rx="4" fill="#F1F1EF"></rect>
+
+          <rect x="18" y="182" width="76" height="76" rx="4" fill="#F1F1EF"></rect>
+          <rect x="108" y="182" width="94" height="76" rx="4" fill="#F1F1EF"></rect>
+          <rect x="216" y="182" width="124" height="76" rx="4" fill="#F1F1EF"></rect>
+
+          <!-- Arterial & local roads -->
+          <path d="M 0 89 L 358 89" stroke="#FFFFFF" stroke-width="8"></path>
+          <path d="M 0 89 L 358 89" stroke="#D9DEDA" stroke-width="1"></path>
+
+          <path d="M 0 175 L 358 175" stroke="#FFFFFF" stroke-width="10"></path>
+          <path d="M 0 175 L 358 175" stroke="#D9DEDA" stroke-width="1"></path>
+
+          <path d="M 101 0 L 101 300" stroke="#FFFFFF" stroke-width="8"></path>
+          <path d="M 101 0 L 101 300" stroke="#D9DEDA" stroke-width="1"></path>
+
+          <path d="M 209 0 L 209 300" stroke="#FFFFFF" stroke-width="9"></path>
+          <path d="M 209 0 L 209 300" stroke="#D9DEDA" stroke-width="1"></path>
+
+          <!-- Diagonal connector -->
+          <path d="M 209 175 Q 250 130 284 89" fill="none" stroke="#FFFFFF" stroke-width="6"></path>
+          <path d="M 209 175 Q 250 130 284 89" fill="none" stroke="#D9DEDA" stroke-width="1"></path>
+
+          <!-- Route path (shown ONLY when live route data is available) -->
+          <path id="map-route-line" d="M 101 175 L 209 175 L 209 89 L 278 89" fill="none" stroke="#07866F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"></path>
+
+          <!-- Approaching route path (shown in Approaching state) -->
+          <path id="map-route-approaching" d="M 209 124 L 209 89 L 278 89" fill="none" stroke="#07866F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="hidden"></path>
+
+          <!-- Road & Area Labels -->
+          <text x="24" y="168" fill="#858B87" font-family="Manrope, sans-serif" font-size="9" font-weight="600">Sardar Patel Rd</text>
+          <text x="218" y="83" fill="#858B87" font-family="Manrope, sans-serif" font-size="9" font-weight="600">2nd Main Rd, Gandhi Nagar</text>
+          <text x="116" y="218" fill="#858B87" font-family="Manrope, sans-serif" font-size="9" font-weight="500">Adyar</text>
+        </svg>
+
+        <!-- Outlet Origin Marker (subtle) -->
+        <div id="map-outlet-pin" style="left: 58px; top: 112px;" class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1 pointer-events-none">
+          <div class="w-7 h-7 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">
+            <span class="material-symbols-outlined text-[15px] text-light-on-surface-variant" aria-hidden="true">storefront</span>
+          </div>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">
+            Cedar &amp; Hearth
+          </span>
+        </div>
+
+        <!-- Delivery Destination Marker -->
+        <div id="map-destination-pin" style="left: 278px; top: 89px;" class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1 pointer-events-none">
+          <div class="w-8 h-8 rounded-full bg-light-on-surface text-light-surface flex items-center justify-center border-2 border-light-surface">
+            <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+          </div>
+          <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface whitespace-nowrap">
+            Home · Gandhi Nagar
+          </span>
+        </div>
+
+        <!-- Delivery Partner Live Marker -->
+        <div id="map-partner-pin" style="left: 101px; top: 175px;" class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1 pointer-events-none">
+          <div id="map-partner-circle" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center border-2 border-light-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delivery_dining</span>
+          </div>
+          <span id="map-partner-label" data-design-text-token="label-sm" class="px-2 py-0.5 rounded bg-light-primary-hover text-light-on-primary font-label text-label-sm whitespace-nowrap">
+            Imran K.
+          </span>
+        </div>
+
+        <!-- Top-left Location Updated / Status Pill -->
+        <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
+          <div id="map-timestamp-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface border border-light-outline-variant pointer-events-auto">
+            <span id="map-timestamp-icon" class="material-symbols-outlined text-[14px] text-light-primary-hover" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">sensors</span>
+            <span id="map-timestamp-text" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Updated 12s ago
+            </span>
+          </div>
+        </div>
+
+        <!-- Center Overlay for "Assigned / Location not yet available" -->
+        <div id="map-no-gps-overlay" class="hidden absolute inset-x-4 bottom-3 p-2.5 rounded-md bg-light-surface border border-light-outline-variant flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px] text-light-primary-hover shrink-0" aria-hidden="true">location_searching</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Partner assigned. Live map pin will appear once location sharing starts.
+          </span>
+        </div>
+
+        <!-- Bottom-right Destination Summary Chip -->
+        <div id="map-dest-chip" class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded bg-light-surface border border-light-outline-variant flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[14px] text-light-primary-hover" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface truncate max-w-[230px]">
+            14 Gandhi Nagar, 2nd Main Rd, Adyar
+          </span>
+        </div>
+      </section>
+
+      <!-- D. Delivery Progress & Estimate -->
+      <section aria-labelledby="delivery-progress-heading" class="p-3.5 rounded-md bg-light-surface-container-low flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <h2 id="delivery-progress-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Out for delivery
+            </h2>
+            <p id="progress-subtext" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Imran K. picked up your order from Cedar &amp; Hearth at 6:08 PM.
+            </p>
+          </div>
+        </div>
+
+        <!-- Backend-supplied Estimate (shown only when available & not delivered) -->
+        <div id="eta-block" class="px-3 py-2 rounded bg-light-surface border border-light-outline-variant flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="material-symbols-outlined text-[18px] text-light-primary-hover shrink-0" aria-hidden="true">schedule</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Estimated arrival
+            </span>
+          </div>
+          <div class="flex items-baseline gap-1.5 shrink-0">
+            <span id="eta-time-text" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">
+              6:20 – 6:30 PM
+            </span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              (estimate)
+            </span>
+          </div>
+        </div>
+
+        <!-- Documented Lifecycle Stepper -->
+        <ol class="grid grid-cols-4 gap-1.5 pt-1" aria-label="Delivery stages">
+          <li class="flex flex-col gap-1">
+            <div id="step-bar-1" class="h-1.5 rounded-full bg-light-primary"></div>
+            <span id="step-label-1" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Assigned</span>
+          </li>
+          <li class="flex flex-col gap-1">
+            <div id="step-bar-2" class="h-1.5 rounded-full bg-light-primary"></div>
+            <span id="step-label-2" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Picked up</span>
+          </li>
+          <li class="flex flex-col gap-1">
+            <div id="step-bar-3" class="h-1.5 rounded-full bg-light-primary"></div>
+            <span id="step-label-3" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-hover">On the way</span>
+          </li>
+          <li class="flex flex-col gap-1">
+            <div id="step-bar-4" class="h-1.5 rounded-full bg-light-surface-container-high"></div>
+            <span id="step-label-4" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Delivered</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- C. Delivery Partner Information -->
+      <section aria-labelledby="partner-heading" class="p-3.5 rounded-md bg-light-surface-container-low flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center shrink-0">
+            <span class="font-title text-title-md text-light-primary-hover" aria-hidden="true">IK</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <h2 id="partner-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">
+              Imran K.
+            </h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">
+              Verified delivery partner
+            </span>
+          </div>
+        </div>
+
+        <button id="contact-partner-btn" type="button" class="shrink-0 inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded bg-light-surface border border-light-outline-variant hover:bg-light-surface-container text-light-primary-hover font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+          <span data-design-text-token="label-sm">Call</span>
+        </button>
+      </section>
+
+      <!-- E. Order Summary Access -->
+      <section aria-labelledby="order-summary-heading" class="p-3.5 rounded-md bg-light-surface border border-light-outline-variant flex items-center justify-between gap-3">
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <h2 id="order-summary-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">
+            Cedar &amp; Hearth · Adyar
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+            2 items • ₹380 • Cash on Delivery
+          </p>
+        </div>
+        <a href="../order-details/OrderDetails.html" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-2 rounded text-light-primary-hover hover:bg-light-surface-container-low font-label text-label-sm transition-colors">
+          <span data-design-text-token="label-sm">Order details</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+      <!-- Interactive State Switcher (for Design Preview across all 7 required states) -->
+      <section aria-label="Tracking state preview" class="pt-2 border-t border-light-outline-variant flex flex-col gap-2">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Preview tracking state
+        </span>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-track-state="live" class="state-chip shrink-0 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Live</button>
+          <button type="button" data-track-state="assigned" class="state-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Assigned</button>
+          <button type="button" data-track-state="updating" class="state-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Updating</button>
+          <button type="button" data-track-state="stale" class="state-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Stale / Offline</button>
+          <button type="button" data-track-state="approaching" class="state-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Approaching</button>
+          <button type="button" data-track-state="delivered" class="state-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Delivered</button>
+          <button type="button" data-track-state="delayed" class="state-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Delayed</button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var badge = document.getElementById('tracking-status-badge');
+      var badgeText = document.getElementById('tracking-status-badge-text');
+      var alertBanner = document.getElementById('alert-banner');
+      var alertIcon = document.getElementById('alert-banner-icon');
+      var alertTitle = document.getElementById('alert-banner-title');
+      var alertDesc = document.getElementById('alert-banner-desc');
+      var alertActionText = document.getElementById('alert-action-text');
+
+      var routeMain = document.getElementById('map-route-line');
+      var routeApproaching = document.getElementById('map-route-approaching');
+      var partnerPin = document.getElementById('map-partner-pin');
+      var partnerCircle = document.getElementById('map-partner-circle');
+      var partnerLabel = document.getElementById('map-partner-label');
+      var noGpsOverlay = document.getElementById('map-no-gps-overlay');
+
+      var tsIcon = document.getElementById('map-timestamp-icon');
+      var tsText = document.getElementById('map-timestamp-text');
+
+      var progressHeading = document.getElementById('delivery-progress-heading');
+      var progressSubtext = document.getElementById('progress-subtext');
+      var etaBlock = document.getElementById('eta-block');
+      var etaTimeText = document.getElementById('eta-time-text');
+      var contactBtn = document.getElementById('contact-partner-btn');
+
+      var stepBars = [
+        document.getElementById('step-bar-1'),
+        document.getElementById('step-bar-2'),
+        document.getElementById('step-bar-3'),
+        document.getElementById('step-bar-4')
+      ];
+      var stepLabels = [
+        document.getElementById('step-label-1'),
+        document.getElementById('step-label-2'),
+        document.getElementById('step-label-3'),
+        document.getElementById('step-label-4')
+      ];
+
+      var STATES = {
+        live: {
+          badge: 'Out for delivery',
+          badgeClass: 'inline-flex items-center px-2.5 py-1 rounded-full bg-light-info text-light-on-info font-label text-label-sm',
+          alert: null,
+          showPartnerPin: true,
+          partnerPos: { left: '101px', top: '175px' },
+          partnerStale: false,
+          routeMode: 'main',
+          showNoGps: false,
+          tsIcon: 'sensors',
+          tsClass: 'text-light-primary-hover',
+          tsText: 'Updated 12s ago',
+          heading: 'Out for delivery',
+          subtext: 'Imran K. picked up your order from Cedar & Hearth at 6:08 PM.',
+          eta: '6:20 – 6:30 PM',
+          activeStep: 3,
+          allowContact: true
+        },
+        assigned: {
+          badge: 'Partner assigned',
+          badgeClass: 'inline-flex items-center px-2.5 py-1 rounded-full bg-light-info text-light-on-info font-label text-label-sm',
+          alert: null,
+          showPartnerPin: false,
+          routeMode: 'none',
+          showNoGps: true,
+          tsIcon: 'location_searching',
+          tsClass: 'text-light-on-surface-variant',
+          tsText: 'Waiting for location',
+          heading: 'Partner assigned',
+          subtext: 'Imran K. is heading to Cedar & Hearth to pick up your order.',
+          eta: null,
+          activeStep: 1,
+          allowContact: true
+        },
+        updating: {
+          badge: 'Out for delivery',
+          badgeClass: 'inline-flex items-center px-2.5 py-1 rounded-full bg-light-info text-light-on-info font-label text-label-sm',
+          alert: null,
+          showPartnerPin: true,
+          partnerPos: { left: '158px', top: '175px' },
+          partnerStale: false,
+          routeMode: 'main',
+          showNoGps: false,
+          tsIcon: 'sync',
+          tsClass: 'text-light-primary-hover',
+          tsText: 'Updating location...',
+          heading: 'Out for delivery',
+          subtext: 'Refreshing partner position from live delivery updates.',
+          eta: '6:20 – 6:30 PM',
+          activeStep: 3,
+          allowContact: true
+        },
+        stale: {
+          badge: 'Out for delivery',
+          badgeClass: 'inline-flex items-center px-2.5 py-1 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm',
+          alert: {
+            icon: 'wifi_off',
+            iconClass: 'text-light-warning',
+            title: 'Location temporarily unavailable',
+            desc: 'Live updates paused. Showing last known position from 6m ago; exact location may differ.',
+            action: 'Refresh'
+          },
+          showPartnerPin: true,
+          partnerPos: { left: '101px', top: '175px' },
+          partnerStale: true,
+          routeMode: 'none',
+          showNoGps: false,
+          tsIcon: 'schedule',
+          tsClass: 'text-light-warning',
+          tsText: 'Last seen 6m ago · Stale',
+          heading: 'Out for delivery',
+          subtext: 'Waiting for reconnection to refresh live location.',
+          eta: null,
+          activeStep: 3,
+          allowContact: true
+        },
+        approaching: {
+          badge: 'Arriving soon',
+          badgeClass: 'inline-flex items-center px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm',
+          alert: null,
+          showPartnerPin: true,
+          partnerPos: { left: '209px', top: '124px' },
+          partnerStale: false,
+          routeMode: 'approaching',
+          showNoGps: false,
+          tsIcon: 'sensors',
+          tsClass: 'text-light-primary-hover',
+          tsText: 'Updated 5s ago',
+          heading: 'Partner approaching',
+          subtext: 'Imran K. is near 2nd Main Rd, Gandhi Nagar. Please keep ₹380 ready for COD.',
+          eta: '6:18 – 6:22 PM',
+          activeStep: 3,
+          allowContact: true
+        },
+        delivered: {
+          badge: 'Delivered',
+          badgeClass: 'inline-flex items-center px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm',
+          alert: null,
+          showPartnerPin: false,
+          routeMode: 'none',
+          showNoGps: false,
+          tsIcon: 'check_circle',
+          tsClass: 'text-light-primary-hover',
+          tsText: 'Delivered at 6:22 PM',
+          heading: 'Order delivered',
+          subtext: 'Delivered to Home — Gandhi Nagar at 6:22 PM. ₹380 Cash on Delivery collected.',
+          eta: null,
+          activeStep: 4,
+          allowContact: false
+        },
+        delayed: {
+          badge: 'Delayed',
+          badgeClass: 'inline-flex items-center px-2.5 py-1 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm',
+          alert: {
+            icon: 'info',
+            iconClass: 'text-light-warning',
+            title: 'Delivery delayed',
+            desc: 'Heavy traffic reported on Sardar Patel Rd. Our support team is monitoring this delivery.',
+            action: 'Get help'
+          },
+          showPartnerPin: true,
+          partnerPos: { left: '132px', top: '175px' },
+          partnerStale: false,
+          routeMode: 'main',
+          showNoGps: false,
+          tsIcon: 'sensors',
+          tsClass: 'text-light-primary-hover',
+          tsText: 'Updated 20s ago',
+          heading: 'Delivery delayed',
+          subtext: 'Imran K. is en route to Gandhi Nagar. Thank you for your patience.',
+          eta: '6:35 – 6:45 PM',
+          activeStep: 3,
+          allowContact: true
+        }
+      };
+
+      function applyState(key) {
+        var cfg = STATES[key];
+        if (!cfg) return;
+
+        badge.className = cfg.badgeClass;
+        badgeText.textContent = cfg.badge;
+
+        if (cfg.alert) {
+          alertBanner.classList.remove('hidden');
+          alertIcon.textContent = cfg.alert.icon;
+          alertIcon.className = 'material-symbols-outlined text-[20px] shrink-0 mt-0.5 ' + cfg.alert.iconClass;
+          alertTitle.textContent = cfg.alert.title;
+          alertDesc.textContent = cfg.alert.desc;
+          alertActionText.textContent = cfg.alert.action;
+        } else {
+          alertBanner.classList.add('hidden');
+        }
+
+        if (cfg.showPartnerPin) {
+          partnerPin.classList.remove('hidden');
+          partnerPin.style.left = cfg.partnerPos.left;
+          partnerPin.style.top = cfg.partnerPos.top;
+          if (cfg.partnerStale) {
+            partnerCircle.className = 'w-9 h-9 rounded-full bg-light-surface-container-high text-light-on-surface flex items-center justify-center border-2 border-light-surface';
+            partnerLabel.className = 'px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm whitespace-nowrap border border-light-outline-variant';
+            partnerLabel.textContent = 'Last known';
+          } else {
+            partnerCircle.className = 'w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center border-2 border-light-surface';
+            partnerLabel.className = 'px-2 py-0.5 rounded bg-light-primary-hover text-light-on-primary font-label text-label-sm whitespace-nowrap';
+            partnerLabel.textContent = 'Imran K.';
+          }
+        } else {
+          partnerPin.classList.add('hidden');
+        }
+
+        routeMain.classList.toggle('hidden', cfg.routeMode !== 'main');
+        routeApproaching.classList.toggle('hidden', cfg.routeMode !== 'approaching');
+        noGpsOverlay.classList.toggle('hidden', !cfg.showNoGps);
+
+        tsIcon.textContent = cfg.tsIcon;
+        tsIcon.className = 'material-symbols-outlined text-[14px] ' + cfg.tsClass;
+        tsText.textContent = cfg.tsText;
+
+        progressHeading.textContent = cfg.heading;
+        progressSubtext.textContent = cfg.subtext;
+
+        if (cfg.eta) {
+          etaBlock.classList.remove('hidden');
+          etaTimeText.textContent = cfg.eta;
+        } else {
+          etaBlock.classList.add('hidden');
+        }
+
+        for (var i = 0; i < 4; i++) {
+          var stepNum = i + 1;
+          if (stepNum <= cfg.activeStep) {
+            stepBars[i].className = 'h-1.5 rounded-full bg-light-primary';
+            stepLabels[i].className = stepNum === cfg.activeStep
+              ? 'font-label text-label-sm text-light-primary-hover'
+              : 'font-label text-label-sm text-light-on-surface';
+          } else {
+            stepBars[i].className = 'h-1.5 rounded-full bg-light-surface-container-high';
+            stepLabels[i].className = 'font-label text-label-sm text-light-on-surface-variant';
+          }
+        }
+
+        contactBtn.classList.toggle('hidden', !cfg.allowContact);
+
+        document.querySelectorAll('.state-chip').forEach(function (chip) {
+          var active = chip.getAttribute('data-track-state') === key;
+          chip.className = active
+            ? 'state-chip shrink-0 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm'
+            : 'state-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant';
+        });
+      }
+
+      document.querySelectorAll('.state-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          applyState(chip.getAttribute('data-track-state'));
+        });
+      });
+
+      document.getElementById('resync-btn').addEventListener('click', function () {
+        applyState('live');
+      });
+
+      document.getElementById('alert-action-btn').addEventListener('click', function () {
+        if (alertActionText.textContent === 'Refresh') {
+          applyState('live');
+        }
+      });
+
+      applyState('live');
+    })();
+  </script>
+
+
+
+</body></html>

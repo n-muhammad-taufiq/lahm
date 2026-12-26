@@ -1,0 +1,497 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Partner — Payouts</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../delivery-earnings/DeliveryEarnings.html" aria-label="Back to Earnings" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+            Payouts
+          </h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            View your weekly payout statements.
+          </p>
+        </div>
+      </div>
+
+      <button id="refresh-payouts-btn" type="button" aria-label="Refresh payouts" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-primary-hover shrink-0 transition-colors">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">refresh</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-5 px-page-margin py-4 pb-6">
+
+      <!-- Network / API Failure Banner -->
+      <div id="payouts-error-banner" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex items-start justify-between gap-3" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">cloud_off</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Could not load payouts
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Check your connection and retry to fetch your payout statements.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="setPayoutsState(&#39;populated&#39;)" class="shrink-0 min-h-9 px-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors">
+          Retry
+        </button>
+      </div>
+
+      <!-- Initial Loading Skeleton -->
+      <section id="payouts-loading" class="hidden flex flex-col gap-4" aria-label="Loading payouts">
+        <div class="p-5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+          <div class="h-3 w-28 rounded bg-light-surface-container"></div>
+          <div class="h-8 w-36 rounded bg-light-surface-container"></div>
+          <div class="h-3 w-48 rounded bg-light-surface-container"></div>
+        </div>
+        <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+          <div class="h-14 w-full rounded bg-light-surface-container"></div>
+          <div class="h-14 w-full rounded bg-light-surface-container"></div>
+          <div class="h-14 w-full rounded bg-light-surface-container"></div>
+        </div>
+      </section>
+
+      <!-- Empty State -->
+      <section id="payouts-empty" class="hidden p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-2.5">
+        <div class="w-11 h-11 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" aria-hidden="true">account_balance_wallet</span>
+        </div>
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+          No payouts yet
+        </h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+          Weekly payout statements will appear here once issued by Lahm.
+        </p>
+      </section>
+
+      <!-- Active Payouts Content -->
+      <div id="payouts-content" class="flex flex-col gap-5">
+
+        <!-- 2. Payout Summary -->
+        <section class="p-5 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-4" aria-label="Payout summary">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex flex-col gap-1 min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+                Most recent payout
+              </span>
+              <p data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface tabular-nums">
+                ₹3,420.00
+              </p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                Issued 02 Dec 2026
+              </p>
+            </div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary-hover shrink-0">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+              Paid
+            </span>
+          </div>
+
+          <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-3">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Total paid (Nov – Dec 2026)
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Reflects settled payouts only, separate from recorded earnings.
+              </span>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums shrink-0">
+              ₹12,960.00
+            </span>
+          </div>
+        </section>
+
+        <!-- 3. Weekly Payout Statement List -->
+        <section class="flex flex-col gap-3" aria-label="Weekly payout statements">
+          <div class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Weekly statements
+            </h2>
+            <span id="payouts-count-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+              5 statements
+            </span>
+          </div>
+
+          <div id="payouts-list" class="rounded-md bg-light-surface border border-light-outline-variant divide-y divide-light-outline-variant overflow-hidden">
+
+            <!-- Statement 1: Processing -->
+            <a href="../delivery-payout-details/DeliveryPayoutDetails.html?ref=PAY-2026-W49&amp;status=processing" class="flex items-center justify-between gap-3 p-4 hover:bg-light-surface-container-low transition-colors">
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">
+                    PAY-2026-W49
+                  </span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-info">
+                    Processing
+                  </span>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                  02 Dec – 08 Dec 2026
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                  Initiated 09 Dec 2026
+                </span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">
+                  ₹2,890.00
+                </span>
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </div>
+            </a>
+
+            <!-- Statement 2: Paid -->
+            <a href="../delivery-payout-details/DeliveryPayoutDetails.html?ref=PAY-2026-W48&amp;status=paid" class="flex items-center justify-between gap-3 p-4 hover:bg-light-surface-container-low transition-colors">
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">
+                    PAY-2026-W48
+                  </span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary-hover">
+                    Paid
+                  </span>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                  25 Nov – 01 Dec 2026
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                  Paid 02 Dec 2026
+                </span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">
+                  ₹3,420.00
+                </span>
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </div>
+            </a>
+
+            <!-- Statement 3: Paid -->
+            <a href="../delivery-payout-details/DeliveryPayoutDetails.html?ref=PAY-2026-W47&amp;status=paid" class="flex items-center justify-between gap-3 p-4 hover:bg-light-surface-container-low transition-colors">
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">
+                    PAY-2026-W47
+                  </span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary-hover">
+                    Paid
+                  </span>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                  18 Nov – 24 Nov 2026
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                  Paid 25 Nov 2026
+                </span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">
+                  ₹3,180.00
+                </span>
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </div>
+            </a>
+
+            <!-- Statement 4: Failed -->
+            <a href="../delivery-payout-details/DeliveryPayoutDetails.html?ref=PAY-2026-W46&amp;status=failed" class="flex items-center justify-between gap-3 p-4 hover:bg-light-surface-container-low transition-colors">
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">
+                    PAY-2026-W46
+                  </span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container-low border border-light-error font-label text-label-sm text-light-error">
+                    Failed
+                  </span>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                  11 Nov – 17 Nov 2026
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-error tabular-nums">
+                  Attempted 18 Nov 2026 • Action needed
+                </span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">
+                  ₹2,940.00
+                </span>
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </div>
+            </a>
+
+            <!-- Statement 5: Pending -->
+            <a href="../delivery-payout-details/DeliveryPayoutDetails.html?ref=PAY-2026-W45&amp;status=pending" class="flex items-center justify-between gap-3 p-4 hover:bg-light-surface-container-low transition-colors">
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">
+                    PAY-2026-W45
+                  </span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-warning">
+                    Pending
+                  </span>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                  04 Nov – 10 Nov 2026
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                  Scheduled 11 Nov 2026
+                </span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">
+                  ₹3,420.00
+                </span>
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+              </div>
+            </a>
+
+          </div>
+
+          <!-- 4. Pagination / Load Older Payouts -->
+          <div id="payouts-pagination" class="pt-1 flex flex-col items-center gap-2">
+            <button id="load-older-btn" type="button" onclick="loadOlderPayouts()" class="w-full min-h-11 px-4 rounded-md bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface transition-colors flex items-center justify-center gap-2">
+              <span id="load-older-spinner" class="hidden material-symbols-outlined text-[18px] animate-spin text-light-primary-hover" aria-hidden="true">progress_activity</span>
+              <span id="load-older-label">Load older payouts</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- State Preview Controls (for testing empty, loading, error states) -->
+      <section class="mt-2 pt-4 border-t border-light-outline-variant flex flex-col gap-2" aria-label="View state preview">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Preview state
+        </span>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="setPayoutsState(&#39;populated&#39;)" data-state-btn="populated" class="state-btn min-h-9 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors">
+            Populated
+          </button>
+          <button type="button" onclick="setPayoutsState(&#39;empty&#39;)" data-state-btn="empty" class="state-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors">
+            Empty
+          </button>
+          <button type="button" onclick="setPayoutsState(&#39;loading&#39;)" data-state-btn="loading" class="state-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors">
+            Loading
+          </button>
+          <button type="button" onclick="setPayoutsState(&#39;error&#39;)" data-state-btn="error" class="state-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors">
+            Error
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const refreshBtn = document.getElementById('refresh-payouts-btn');
+    const errorBanner = document.getElementById('payouts-error-banner');
+    const loadingEl = document.getElementById('payouts-loading');
+    const emptyEl = document.getElementById('payouts-empty');
+    const contentEl = document.getElementById('payouts-content');
+    const payoutsList = document.getElementById('payouts-list');
+    const countLabel = document.getElementById('payouts-count-label');
+    const loadOlderBtn = document.getElementById('load-older-btn');
+    const loadOlderSpinner = document.getElementById('load-older-spinner');
+    const loadOlderLabel = document.getElementById('load-older-label');
+
+    let olderLoaded = false;
+
+    function setPayoutsState(state) {
+      errorBanner.classList.add('hidden');
+      loadingEl.classList.add('hidden');
+      emptyEl.classList.add('hidden');
+      contentEl.classList.add('hidden');
+
+      if (state === 'populated') {
+        contentEl.classList.remove('hidden');
+      } else if (state === 'empty') {
+        emptyEl.classList.remove('hidden');
+      } else if (state === 'loading') {
+        loadingEl.classList.remove('hidden');
+      } else if (state === 'error') {
+        errorBanner.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.state-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-state-btn') === state;
+        btn.className = active
+          ? 'state-btn min-h-9 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors'
+          : 'state-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors';
+      });
+    }
+
+    function loadOlderPayouts() {
+      if (olderLoaded) return;
+      loadOlderSpinner.classList.remove('hidden');
+      loadOlderLabel.textContent = 'Loading older payouts...';
+      loadOlderBtn.disabled = true;
+
+      setTimeout(() => {
+        olderLoaded = true;
+        const extraRow = document.createElement('a');
+        extraRow.href = '../delivery-payout-details/DeliveryPayoutDetails.html?ref=PAY-2026-W44&status=paid';
+        extraRow.className = 'flex items-center justify-between gap-3 p-4 hover:bg-light-surface-container-low transition-colors';
+        extraRow.innerHTML = `
+          <div class="flex flex-col gap-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-mono text-mono-md text-light-on-surface">PAY-2026-W44</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary-hover">Paid</span>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">28 Oct – 03 Nov 2026</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Paid 04 Nov 2026</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="font-title text-title-md text-light-on-surface tabular-nums">₹2,940.00</span>
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </div>
+        `;
+        payoutsList.appendChild(extraRow);
+        countLabel.textContent = '6 statements';
+        loadOlderSpinner.classList.add('hidden');
+        loadOlderLabel.textContent = 'All statements loaded';
+      }, 450);
+    }
+
+    refreshBtn.addEventListener('click', () => {
+      setPayoutsState('loading');
+      setTimeout(() => setPayoutsState('populated'), 400);
+    });
+  </script>
+
+
+</body></html>

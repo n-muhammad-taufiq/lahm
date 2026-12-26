@@ -1,0 +1,474 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Merchant — Order Details</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- A. Order Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-2.5">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../merchant-orders/MerchantOrders.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Orders" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface truncate">
+              Order <span class="font-mono text-mono-md tabular-nums">#LHM-4829</span>
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">
+              Today, 6:14 PM • Cedar &amp; Hearth · Adyar
+            </p>
+          </div>
+        </div>
+
+        <span id="order-status-badge" role="status" class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-light-info text-light-on-info font-label text-label-sm">
+          <span id="order-status-text" data-design-text-token="label-sm">Awaiting action</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-5 px-page-margin py-4 pb-8">
+
+      <!-- Response Window Countdown (Shown ONLY when Awaiting action) -->
+      <div id="deadline-banner" class="p-3 rounded-md bg-light-surface-container-low border border-light-warning flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="material-symbols-outlined text-[18px] text-light-warning shrink-0" aria-hidden="true">schedule</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">
+            Accept or reject within 5 minutes
+          </span>
+        </div>
+        <span class="shrink-0 font-label text-label-sm text-light-warning tabular-nums">
+          <span data-design-text-token="label-sm">3m 40s left</span>
+        </span>
+      </div>
+
+      <!-- Backend Result / Conflict Banners -->
+      <div id="feedback-success" class="hidden p-3.5 rounded-md bg-light-surface-container-low border border-light-primary flex items-start gap-2.5" role="status">
+        <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        <div class="flex flex-col gap-0.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-hover">Order updated</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Status change confirmed by the server.
+          </span>
+        </div>
+      </div>
+
+      <div id="feedback-error" class="hidden p-3.5 rounded-md bg-light-surface-container-low border border-light-error flex items-center justify-between gap-3" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-error">Action failed</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Could not update order state. No changes were saved.
+            </span>
+          </div>
+        </div>
+        <button id="retry-action-btn" type="button" class="shrink-0 min-h-9 px-3 rounded bg-light-surface border border-light-outline-variant text-light-primary-hover font-label text-label-sm">
+          <span data-design-text-token="label-sm">Retry</span>
+        </button>
+      </div>
+
+      <div id="feedback-conflict" class="hidden p-3.5 rounded-md bg-light-surface-container-low border border-light-warning flex items-center justify-between gap-3" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-warning shrink-0 mt-0.5" aria-hidden="true">sync_problem</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Order no longer actionable</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              This order&#39;s status changed elsewhere (e.g. cancelled or timed out). Refresh to view the latest state.
+            </span>
+          </div>
+        </div>
+        <button id="refresh-conflict-btn" type="button" class="shrink-0 min-h-9 px-3 rounded bg-light-surface border border-light-outline-variant text-light-primary-hover font-label text-label-sm">
+          <span data-design-text-token="label-sm">Refresh</span>
+        </button>
+      </div>
+
+      <!-- B. Customer & Fulfilment Information (Merchant-authorized scope only) -->
+      <section aria-labelledby="fulfilment-heading" class="flex flex-col gap-2">
+        <h2 id="fulfilment-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+          Fulfilment details
+        </h2>
+
+        <div class="p-3.5 rounded-md bg-light-surface-container-low flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Customer</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Amina S.</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Delivery area</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Gandhi Nagar, Adyar</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Collection</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Cash on Delivery (partner collects)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- C. Ordered Items -->
+      <section aria-labelledby="items-heading" class="flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="items-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Ordered items
+          </h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+            3 items total
+          </span>
+        </div>
+
+        <div class="divide-y divide-light-outline-variant border-t border-b border-light-outline-variant">
+          <div class="py-3 flex flex-col gap-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                  2× Za&#39;atar &amp; Olive Flatbread
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Regular • Stone-baked (₹160 each)
+                </span>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums shrink-0">
+                ₹320
+              </span>
+            </div>
+            <div class="px-2.5 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Note: Pack tahini dip separately
+              </span>
+            </div>
+          </div>
+
+          <div class="py-3 flex items-start justify-between gap-2">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                1× Pistachio Kunafa
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Single portion (₹100 each)
+              </span>
+            </div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums shrink-0">
+              ₹100
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. Order Amount Summary (Backend-supplied values only) -->
+      <section aria-labelledby="amount-heading" class="flex flex-col gap-2">
+        <h2 id="amount-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+          Order amount
+        </h2>
+
+        <div class="p-3.5 rounded-md bg-light-surface-container-low flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Items subtotal</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">₹420</span>
+          </div>
+          <div class="pt-2 border-t border-light-outline-variant flex items-center justify-between gap-2">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Order total</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">₹420</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- F. Rejection / Cancellation Confirmation Panel (Shown in Confirm state) -->
+      <section id="reject-confirm-panel" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex flex-col gap-3" aria-labelledby="reject-heading">
+        <div class="flex flex-col gap-1">
+          <h2 id="reject-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-error">
+            Confirm order rejection
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            Select a reason. Rejecting an order notifies the customer and cannot be undone.
+          </p>
+        </div>
+
+        <select aria-label="Rejection reason" class="w-full min-h-11 px-3 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <option>Item out of stock</option>
+          <option>Outlet closing soon</option>
+          <option>Unable to fulfil requested quantity</option>
+          <option>Other operational reason</option>
+        </select>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="cancel-reject-btn" type="button" class="min-h-11 px-3 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+            <span data-design-text-token="label-sm">Keep order</span>
+          </button>
+          <button id="confirm-reject-btn" type="button" class="min-h-11 px-3 rounded bg-light-error text-light-on-error font-label text-label-sm">
+            <span data-design-text-token="label-sm">Confirm reject</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Ready for Pickup Status Card (Shown ONLY when Ready for pickup) -->
+      <div id="ready-pickup-card" class="hidden p-3.5 rounded-md bg-light-surface-container-low border border-light-primary flex items-start gap-2.5">
+        <span class="material-symbols-outlined text-[20px] text-light-primary-hover shrink-0 mt-0.5" aria-hidden="true">inventory</span>
+        <div class="flex flex-col gap-0.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-hover">
+            Ready for delivery-partner pickup
+          </span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            Awaiting delivery partner allocation. Keep the sealed order ready at the pickup counter.
+          </span>
+        </div>
+      </div>
+
+      <!-- E. Lifecycle Actions -->
+      <section id="lifecycle-actions" aria-label="Order actions" class="flex flex-col gap-2">
+        <button id="primary-action-btn" type="button" class="w-full min-h-12 px-4 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg transition-colors">
+          <span id="primary-action-text" data-design-text-token="label-lg">Accept order</span>
+        </button>
+
+        <button id="secondary-action-btn" type="button" class="w-full min-h-11 px-4 rounded bg-light-surface border border-light-outline-variant hover:bg-light-surface-container-low text-light-error font-label text-label-sm transition-colors">
+          <span id="secondary-action-text" data-design-text-token="label-sm">Reject order</span>
+        </button>
+      </section>
+
+      <!-- Interactive State Switcher for Design Review -->
+      <section aria-label="Preview order detail state" class="pt-2 border-t border-light-outline-variant flex flex-col gap-2">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Preview order &amp; action state
+        </span>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-det-state="new" class="det-chip shrink-0 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Awaiting</button>
+          <button type="button" data-det-state="accepted" class="det-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Accepted</button>
+          <button type="button" data-det-state="preparing" class="det-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Preparing</button>
+          <button type="button" data-det-state="ready" class="det-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Ready pickup</button>
+          <button type="button" data-det-state="confirm" class="det-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Confirm reject</button>
+          <button type="button" data-det-state="processing" class="det-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Processing</button>
+          <button type="button" data-det-state="success" class="det-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Action success</button>
+          <button type="button" data-det-state="failed" class="det-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Action failed</button>
+          <button type="button" data-det-state="conflict" class="det-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant">Status conflict</button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var badge = document.getElementById('order-status-badge');
+      var badgeText = document.getElementById('order-status-text');
+      var deadlineBanner = document.getElementById('deadline-banner');
+      var fbSuccess = document.getElementById('feedback-success');
+      var fbError = document.getElementById('feedback-error');
+      var fbConflict = document.getElementById('feedback-conflict');
+      var rejectPanel = document.getElementById('reject-confirm-panel');
+      var readyCard = document.getElementById('ready-pickup-card');
+      var actionsBox = document.getElementById('lifecycle-actions');
+      var primaryBtn = document.getElementById('primary-action-btn');
+      var primaryText = document.getElementById('primary-action-text');
+      var secondaryBtn = document.getElementById('secondary-action-btn');
+      var secondaryText = document.getElementById('secondary-action-text');
+
+      function applyState(state) {
+        deadlineBanner.classList.toggle('hidden', state !== 'new' && state !== 'confirm' && state !== 'processing' && state !== 'failed');
+        fbSuccess.classList.toggle('hidden', state !== 'success');
+        fbError.classList.toggle('hidden', state !== 'failed');
+        fbConflict.classList.toggle('hidden', state !== 'conflict');
+        rejectPanel.classList.toggle('hidden', state !== 'confirm');
+        readyCard.classList.toggle('hidden', state !== 'ready');
+
+        actionsBox.classList.toggle('hidden', state === 'ready' || state === 'confirm' || state === 'conflict');
+
+        if (state === 'new' || state === 'confirm' || state === 'failed') {
+          badge.className = 'shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-light-info text-light-on-info font-label text-label-sm';
+          badgeText.textContent = 'Awaiting action';
+          primaryBtn.disabled = false;
+          primaryBtn.className = 'w-full min-h-12 px-4 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg transition-colors';
+          primaryText.textContent = 'Accept order';
+          secondaryBtn.classList.remove('hidden');
+          secondaryText.textContent = 'Reject order';
+        } else if (state === 'processing') {
+          badge.className = 'shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-light-info text-light-on-info font-label text-label-sm';
+          badgeText.textContent = 'Awaiting action';
+          primaryBtn.disabled = true;
+          primaryBtn.className = 'w-full min-h-12 px-4 rounded bg-light-primary opacity-60 text-light-on-primary font-label text-label-lg';
+          primaryText.textContent = 'Updating order...';
+          secondaryBtn.classList.add('hidden');
+        } else if (state === 'accepted' || state === 'success') {
+          badge.className = 'shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm';
+          badgeText.textContent = 'Accepted';
+          primaryBtn.disabled = false;
+          primaryBtn.className = 'w-full min-h-12 px-4 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg transition-colors';
+          primaryText.textContent = 'Start preparing';
+          secondaryBtn.classList.remove('hidden');
+          secondaryText.textContent = 'Cancel order';
+        } else if (state === 'preparing') {
+          badge.className = 'shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-light-info text-light-on-info font-label text-label-sm';
+          badgeText.textContent = 'Preparing';
+          primaryBtn.disabled = false;
+          primaryBtn.className = 'w-full min-h-12 px-4 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg transition-colors';
+          primaryText.textContent = 'Mark ready for pickup';
+          secondaryBtn.classList.add('hidden');
+        } else if (state === 'ready') {
+          badge.className = 'shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm';
+          badgeText.textContent = 'Ready pickup';
+        } else if (state === 'conflict') {
+          badge.className = 'shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm';
+          badgeText.textContent = 'Status changed';
+        }
+
+        document.querySelectorAll('.det-chip').forEach(function (chip) {
+          var active = chip.getAttribute('data-det-state') === state;
+          chip.className = active
+            ? 'det-chip shrink-0 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm'
+            : 'det-chip shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm border border-light-outline-variant';
+        });
+      }
+
+      document.querySelectorAll('.det-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          applyState(chip.getAttribute('data-det-state'));
+        });
+      });
+
+      secondaryBtn.addEventListener('click', function () {
+        applyState('confirm');
+      });
+
+      document.getElementById('cancel-reject-btn').addEventListener('click', function () {
+        applyState('new');
+      });
+
+      document.getElementById('retry-action-btn').addEventListener('click', function () {
+        applyState('success');
+      });
+
+      document.getElementById('refresh-conflict-btn').addEventListener('click', function () {
+        applyState('ready');
+      });
+    })();
+  </script>
+
+
+
+</body></html>

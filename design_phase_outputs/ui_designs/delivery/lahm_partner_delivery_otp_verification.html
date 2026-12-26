@@ -1,0 +1,494 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Partner — Delivery OTP Verification</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Header & Delivery Context -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-3">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../delivery-task/DeliveryTask.html" aria-label="Back to Active Delivery Details" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+              Verify Delivery
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Order #LM-1048 • Customer handover
+            </p>
+          </div>
+        </div>
+
+        <span id="otp-status-pill" data-design-text-token="label-sm" class="shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-primary font-label text-label-sm text-light-primary-hover">
+          Handover
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-5 px-page-margin py-4 pb-6">
+
+      <!-- 5. Verification Temporarily Unavailable Banner -->
+      <div id="otp-unavailable-banner" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex items-start justify-between gap-3" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">warning</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Verification temporarily unavailable
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Delivery OTP verification could not be completed right now. Try again shortly.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="setOtpState(&#39;ready&#39;)" class="shrink-0 min-h-9 px-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors">
+          Retry
+        </button>
+      </div>
+
+      <!-- 9. Network / API Failure Banner -->
+      <div id="otp-error-banner" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex items-start justify-between gap-3" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">cloud_off</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Connection error
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Could not reach the server to verify the OTP. Check your connection and retry.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="setOtpState(&#39;ready&#39;)" class="shrink-0 min-h-9 px-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors">
+          Retry
+        </button>
+      </div>
+
+      <!-- 6. Delivery Successfully Completed State -->
+      <section id="otp-completed-card" class="hidden p-6 rounded-md bg-light-surface-container-low border border-light-primary flex flex-col gap-4" role="status">
+        <div class="flex items-start gap-3">
+          <div class="w-11 h-11 rounded-full bg-light-surface border border-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px] text-light-primary-hover" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">task_alt</span>
+          </div>
+          <div class="flex flex-col gap-1 min-w-0">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Delivery completed
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              OTP verified by the server. This order has been removed from your active deliveries.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded bg-light-surface border border-light-outline-variant divide-y divide-light-outline-variant">
+          <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Order reference</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">#LM-1048</span>
+          </div>
+          <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Completed at</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">1:32 PM</span>
+          </div>
+        </div>
+
+        <a href="../delivery-dashboard/DeliveryDashboard.html" class="w-full min-h-12 px-5 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center transition-colors">
+          Back to Dashboard
+        </a>
+      </section>
+
+      <!-- 7. Already Completed / Task Status Changed State -->
+      <section id="otp-already-completed" class="hidden p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px] text-light-primary-hover" aria-hidden="true">info</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Delivery already completed
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            This delivery task was already marked completed or updated on the server. Return to the dashboard for your current status.
+          </p>
+        </div>
+        <a href="../delivery-dashboard/DeliveryDashboard.html" class="w-full min-h-11 px-5 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center transition-colors">
+          Back to Dashboard
+        </a>
+      </section>
+
+      <!-- 8. Cancelled / No Longer Eligible State -->
+      <section id="otp-cancelled" class="hidden p-6 rounded-md bg-light-surface-container-low border border-light-error flex flex-col items-center text-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-light-surface border border-light-error flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px] text-light-error" aria-hidden="true">cancel</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Delivery no longer eligible
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            This delivery was cancelled or reassigned and cannot be completed. Return to the dashboard.
+          </p>
+        </div>
+        <a href="../delivery-dashboard/DeliveryDashboard.html" class="w-full min-h-11 px-5 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center transition-colors">
+          Back to Dashboard
+        </a>
+      </section>
+
+      <!-- 10. No Active Delivery State -->
+      <section id="otp-empty" class="hidden p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px] text-light-on-surface-variant" aria-hidden="true">local_shipping</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            No active delivery
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            You do not have an active delivery awaiting OTP verification.
+          </p>
+        </div>
+        <a href="../delivery-dashboard/DeliveryDashboard.html" class="w-full min-h-11 px-5 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center transition-colors">
+          Back to Dashboard
+        </a>
+      </section>
+
+      <!-- Active OTP Verification Content -->
+      <div id="otp-active-content" class="flex flex-col gap-5">
+
+        <!-- 2. Concise Delivery Summary -->
+        <section class="rounded-md bg-light-surface border border-light-outline-variant divide-y divide-light-outline-variant" aria-label="Delivery summary">
+          <div class="p-3.5 flex items-center justify-between gap-3">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Customer</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Amina Rahman</span>
+          </div>
+          <div class="p-3.5 flex flex-col gap-1">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Destination</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              24, Besant Avenue, Adyar, Chennai 600020
+            </span>
+          </div>
+          <div class="p-3.5 flex items-center justify-between gap-3">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Order reference</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">#LM-1048</span>
+          </div>
+          <div class="p-3.5 flex items-center justify-between gap-3">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Payment status</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-hover">Collected (₹845.00 • COD)</span>
+          </div>
+        </section>
+
+        <!-- 3. OTP Entry Section -->
+        <section class="p-5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-4" aria-label="Delivery OTP entry">
+          <div class="flex flex-col gap-1">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Ask the customer for their delivery OTP
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Enter the 6-digit code shown on the customer&#39;s order screen to confirm handover.
+            </p>
+          </div>
+
+          <!-- 6-Digit Numeric OTP Input -->
+          <div id="otp-inputs-group" class="grid grid-cols-6 gap-2" role="group" aria-label="6-digit delivery OTP">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="OTP digit 1" class="otp-digit w-full h-12 text-center rounded-md bg-light-surface border border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary font-mono text-headline-sm text-light-on-surface tabular-nums">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="OTP digit 2" class="otp-digit w-full h-12 text-center rounded-md bg-light-surface border border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary font-mono text-headline-sm text-light-on-surface tabular-nums">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="OTP digit 3" class="otp-digit w-full h-12 text-center rounded-md bg-light-surface border border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary font-mono text-headline-sm text-light-on-surface tabular-nums">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="OTP digit 4" class="otp-digit w-full h-12 text-center rounded-md bg-light-surface border border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary font-mono text-headline-sm text-light-on-surface tabular-nums">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="OTP digit 5" class="otp-digit w-full h-12 text-center rounded-md bg-light-surface border border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary font-mono text-headline-sm text-light-on-surface tabular-nums">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="OTP digit 6" class="otp-digit w-full h-12 text-center rounded-md bg-light-surface border border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary font-mono text-headline-sm text-light-on-surface tabular-nums">
+          </div>
+
+          <!-- 4. Invalid OTP Feedback -->
+          <div id="otp-invalid-feedback" class="hidden flex items-start gap-2" role="alert">
+            <span class="material-symbols-outlined text-[18px] text-light-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-error text-pretty">
+              Invalid OTP. Ask the customer to check their order screen and enter the code again.
+            </p>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- Action Footer -->
+    <footer id="otp-footer" class="sticky bottom-0 z-20 bg-light-surface border-t border-light-outline-variant px-page-margin py-3">
+      <div class="flex flex-col gap-2">
+        <button id="verify-otp-btn" type="button" disabled class="w-full min-h-12 px-4 rounded-md bg-light-surface-container-high text-light-on-surface-variant font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+          <span id="verify-otp-label">Verify &amp; Complete Delivery</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const statusPill = document.getElementById('otp-status-pill');
+    const unavailableBanner = document.getElementById('otp-unavailable-banner');
+    const errorBanner = document.getElementById('otp-error-banner');
+    const completedCard = document.getElementById('otp-completed-card');
+    const alreadyCompletedCard = document.getElementById('otp-already-completed');
+    const cancelledCard = document.getElementById('otp-cancelled');
+    const emptyCard = document.getElementById('otp-empty');
+    const activeContent = document.getElementById('otp-active-content');
+    const otpFooter = document.getElementById('otp-footer');
+    const invalidFeedback = document.getElementById('otp-invalid-feedback');
+    const verifyBtn = document.getElementById('verify-otp-btn');
+    const verifyLabel = document.getElementById('verify-otp-label');
+    const digitInputs = Array.from(document.querySelectorAll('.otp-digit'));
+
+    let isSubmitting = false;
+
+    function getOtpValue() {
+      return digitInputs.map((input) => input.value.trim()).join('');
+    }
+
+    function updateSubmitButton() {
+      const code = getOtpValue();
+      const ready = code.length === 6 && !isSubmitting;
+      verifyBtn.disabled = !ready;
+      if (ready) {
+        verifyBtn.classList.remove('bg-light-surface-container-high', 'text-light-on-surface-variant');
+        verifyBtn.classList.add('bg-light-primary', 'hover:bg-light-primary-hover', 'text-light-on-primary');
+      } else {
+        verifyBtn.classList.remove('bg-light-primary', 'hover:bg-light-primary-hover', 'text-light-on-primary');
+        verifyBtn.classList.add('bg-light-surface-container-high', 'text-light-on-surface-variant');
+      }
+    }
+
+    function setInvalidBorder(isError) {
+      digitInputs.forEach((input) => {
+        if (isError) {
+          input.classList.remove('border-light-outline-variant');
+          input.classList.add('border-light-error');
+        } else {
+          input.classList.remove('border-light-error');
+          input.classList.add('border-light-outline-variant');
+        }
+      });
+    }
+
+    function setOtpState(state) {
+      [unavailableBanner, errorBanner, completedCard, alreadyCompletedCard, cancelledCard, emptyCard, invalidFeedback].forEach((el) => {
+        el.classList.add('hidden');
+      });
+      activeContent.classList.remove('hidden');
+      otpFooter.classList.remove('hidden');
+      setInvalidBorder(false);
+      statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-primary font-label text-label-sm text-light-primary-hover';
+
+      if (state === 'ready') {
+        statusPill.textContent = 'Handover';
+        updateSubmitButton();
+      } else if (state === 'invalid_otp') {
+        statusPill.textContent = 'Invalid OTP';
+        statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-error font-label text-label-sm text-light-error';
+        invalidFeedback.classList.remove('hidden');
+        setInvalidBorder(true);
+      } else if (state === 'unavailable') {
+        statusPill.textContent = 'Unavailable';
+        statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-error font-label text-label-sm text-light-error';
+        unavailableBanner.classList.remove('hidden');
+      } else if (state === 'network_error') {
+        statusPill.textContent = 'Sync error';
+        statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-error font-label text-label-sm text-light-error';
+        errorBanner.classList.remove('hidden');
+      } else if (state === 'completed') {
+        statusPill.textContent = 'Completed';
+        activeContent.classList.add('hidden');
+        otpFooter.classList.add('hidden');
+        completedCard.classList.remove('hidden');
+      } else if (state === 'already_completed') {
+        statusPill.textContent = 'Completed';
+        activeContent.classList.add('hidden');
+        otpFooter.classList.add('hidden');
+        alreadyCompletedCard.classList.remove('hidden');
+      } else if (state === 'cancelled') {
+        statusPill.textContent = 'Cancelled';
+        statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-error font-label text-label-sm text-light-error';
+        activeContent.classList.add('hidden');
+        otpFooter.classList.add('hidden');
+        cancelledCard.classList.remove('hidden');
+      } else if (state === 'no_active_delivery') {
+        statusPill.textContent = 'No task';
+        activeContent.classList.add('hidden');
+        otpFooter.classList.add('hidden');
+        emptyCard.classList.remove('hidden');
+      }
+    }
+
+    digitInputs.forEach((input, idx) => {
+      input.addEventListener('input', (e) => {
+        const cleaned = e.target.value.replace(/\D/g, '');
+        e.target.value = cleaned.slice(-1);
+        invalidFeedback.classList.add('hidden');
+        setInvalidBorder(false);
+        if (cleaned && idx < digitInputs.length - 1) {
+          digitInputs[idx + 1].focus();
+        }
+        updateSubmitButton();
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !e.target.value && idx > 0) {
+          digitInputs[idx - 1].focus();
+        }
+      });
+
+      input.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+        pasted.split('').forEach((char, i) => {
+          if (digitInputs[i]) digitInputs[i].value = char;
+        });
+        const nextIndex = Math.min(pasted.length, digitInputs.length - 1);
+        digitInputs[nextIndex].focus();
+        updateSubmitButton();
+      });
+    });
+
+    verifyBtn.addEventListener('click', () => {
+      if (isSubmitting || getOtpValue().length !== 6) return;
+      isSubmitting = true;
+      verifyBtn.disabled = true;
+      verifyBtn.classList.remove('bg-light-primary', 'hover:bg-light-primary-hover', 'text-light-on-primary');
+      verifyBtn.classList.add('bg-light-surface-container-high', 'text-light-on-surface-variant');
+      verifyLabel.textContent = 'Verifying...';
+
+      setTimeout(() => {
+        isSubmitting = false;
+        verifyLabel.textContent = 'Verify & Complete Delivery';
+        setOtpState('completed');
+      }, 300);
+    });
+  </script>
+
+
+</body></html>

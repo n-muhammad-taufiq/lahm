@@ -1,0 +1,505 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Partner — Payout Details</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../delivery-payouts/DeliveryPayouts.html" aria-label="Back to Payouts" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+            Payout Details
+          </h1>
+          <p id="payout-ref-subtitle" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">
+            PAY-2026-W48
+          </p>
+        </div>
+      </div>
+
+      <span id="header-status-pill" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary-hover shrink-0">
+        <span id="header-status-icon" class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+        <span id="header-status-text">Paid</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-5 px-page-margin py-4 pb-6">
+
+      <!-- Network / API Failure Banner -->
+      <div id="details-error-banner" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex items-start justify-between gap-3" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">cloud_off</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Could not load payout details
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Check your connection and retry to view this payout statement.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="applyPayoutStatus(&#39;paid&#39;)" class="shrink-0 min-h-9 px-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors">
+          Retry
+        </button>
+      </div>
+
+      <!-- Active Details Content -->
+      <div id="details-content" class="flex flex-col gap-5">
+
+        <!-- 2. Payout Amount & Period Summary -->
+        <section class="p-5 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3" aria-label="Payout overview">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+              Payout amount
+            </span>
+            <p id="payout-amount-value" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface tabular-nums">
+              ₹3,420.00
+            </p>
+            <p id="payout-period-value" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+              Reporting period: 25 Nov – 01 Dec 2026
+            </p>
+          </div>
+
+          <div class="pt-3 border-t border-light-outline-variant flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Initiated</span>
+              <span id="payout-initiated-value" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">02 Dec 2026, 09:15 AM</span>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <span id="payout-date-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Paid on</span>
+              <span id="payout-date-value" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">02 Dec 2026, 02:40 PM</span>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Destination</span>
+              <span id="payout-destination-value" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">HDFC Bank •••• 4821</span>
+            </div>
+            <div id="payment-ref-row" class="flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Payment reference</span>
+              <span id="payout-utr-value" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">UTR420918374651</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Status Explanation & Failed Payout Handling -->
+        <section id="status-explanation-box" class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2.5" aria-label="Status explanation">
+          <div class="flex items-start gap-2.5">
+            <span id="status-box-icon" class="material-symbols-outlined text-[20px] text-light-primary-hover shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <div class="flex flex-col gap-1 min-w-0">
+              <span id="status-box-title" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+                Payout settled
+              </span>
+              <p id="status-box-body" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                This payout has been transferred to your registered bank account.
+              </p>
+            </div>
+          </div>
+
+          <div id="failed-action-row" class="hidden pt-2 border-t border-light-outline-variant flex items-center justify-between gap-3">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">
+              Update bank details with Lahm Support
+            </span>
+            <button type="button" onclick="alert(&#39;Support request opened for payout &#39; + document.getElementById(&#39;payout-ref-subtitle&#39;).textContent)" class="shrink-0 min-h-9 px-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors">
+              Contact Support
+            </button>
+          </div>
+        </section>
+
+        <!-- 4. Financial Breakdown -->
+        <section class="flex flex-col gap-3" aria-label="Financial breakdown">
+          <div class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Financial breakdown
+            </h2>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              INR
+            </span>
+          </div>
+
+          <div class="p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-3">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Delivery earnings included
+              </span>
+              <span id="breakdown-earnings" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">
+                ₹3,360.00
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Additional compensation
+              </span>
+              <span id="breakdown-comp" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary-hover tabular-nums">
+                +₹200.00
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Deductions
+              </span>
+              <span id="breakdown-deductions" data-design-text-token="label-lg" class="font-label text-label-lg text-light-error tabular-nums">
+                -₹190.00
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Financial adjustments
+              </span>
+              <span id="breakdown-adjustments" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary-hover tabular-nums">
+                +₹50.00
+              </span>
+            </div>
+
+            <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-3">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                Final payout amount
+              </span>
+              <span id="breakdown-total" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">
+                ₹3,420.00
+              </span>
+            </div>
+          </div>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            This statement reflects the settled payout amount for the period above, separate from unverified earnings and customer COD/UPI collection balances.
+          </p>
+        </section>
+
+      </div>
+
+      <!-- Status Preview Controls -->
+      <section class="mt-2 pt-4 border-t border-light-outline-variant flex flex-col gap-2" aria-label="Payout status preview">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Preview status
+        </span>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="applyPayoutStatus(&#39;paid&#39;)" data-status-btn="paid" class="status-btn min-h-9 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors">
+            Paid
+          </button>
+          <button type="button" onclick="applyPayoutStatus(&#39;processing&#39;)" data-status-btn="processing" class="status-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors">
+            Processing
+          </button>
+          <button type="button" onclick="applyPayoutStatus(&#39;pending&#39;)" data-status-btn="pending" class="status-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors">
+            Pending
+          </button>
+          <button type="button" onclick="applyPayoutStatus(&#39;failed&#39;)" data-status-btn="failed" class="status-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors">
+            Failed
+          </button>
+          <button type="button" onclick="applyPayoutStatus(&#39;error&#39;)" data-status-btn="error" class="status-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors">
+            Error
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const PAYOUT_STATES = {
+      paid: {
+        ref: 'PAY-2026-W48',
+        amount: '₹3,420.00',
+        period: 'Reporting period: 25 Nov – 01 Dec 2026',
+        initiated: '02 Dec 2026, 09:15 AM',
+        dateLabel: 'Paid on',
+        dateValue: '02 Dec 2026, 02:40 PM',
+        destination: 'HDFC Bank •••• 4821',
+        utr: 'UTR420918374651',
+        showUtr: true,
+        pillText: 'Paid',
+        pillIcon: 'check_circle',
+        pillClass: 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary-hover shrink-0',
+        boxClass: 'p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2.5',
+        boxIcon: 'info',
+        boxIconClass: 'material-symbols-outlined text-[20px] text-light-primary-hover shrink-0 mt-0.5',
+        boxTitle: 'Payout settled',
+        boxBody: 'This payout has been transferred to your registered bank account.',
+        showFailedAction: false,
+        earnings: '₹3,360.00',
+        comp: '+₹200.00',
+        deductions: '-₹190.00',
+        adjustments: '+₹50.00',
+        total: '₹3,420.00'
+      },
+      processing: {
+        ref: 'PAY-2026-W49',
+        amount: '₹2,890.00',
+        period: 'Reporting period: 02 Dec – 08 Dec 2026',
+        initiated: '09 Dec 2026, 09:05 AM',
+        dateLabel: 'Payment status',
+        dateValue: 'In progress',
+        destination: 'HDFC Bank •••• 4821',
+        utr: 'Pending bank confirmation',
+        showUtr: true,
+        pillText: 'Processing',
+        pillIcon: 'sync',
+        pillClass: 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-info shrink-0',
+        boxClass: 'p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2.5',
+        boxIcon: 'schedule',
+        boxIconClass: 'material-symbols-outlined text-[20px] text-light-info shrink-0 mt-0.5',
+        boxTitle: 'Transfer in progress',
+        boxBody: 'Your payout has been submitted to the payment partner and is awaiting bank confirmation.',
+        showFailedAction: false,
+        earnings: '₹2,840.00',
+        comp: '+₹150.00',
+        deductions: '-₹100.00',
+        adjustments: '₹0.00',
+        total: '₹2,890.00'
+      },
+      pending: {
+        ref: 'PAY-2026-W45',
+        amount: '₹3,420.00',
+        period: 'Reporting period: 04 Nov – 10 Nov 2026',
+        initiated: '11 Nov 2026, 08:30 AM',
+        dateLabel: 'Payment date',
+        dateValue: 'Not yet paid',
+        destination: 'HDFC Bank •••• 4821',
+        utr: '',
+        showUtr: false,
+        pillText: 'Pending',
+        pillIcon: 'hourglass_top',
+        pillClass: 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-warning shrink-0',
+        boxClass: 'p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2.5',
+        boxIcon: 'hourglass_top',
+        boxIconClass: 'material-symbols-outlined text-[20px] text-light-warning shrink-0 mt-0.5',
+        boxTitle: 'Awaiting release',
+        boxBody: 'This payout statement is queued for release by Lahm.',
+        showFailedAction: false,
+        earnings: '₹3,420.00',
+        comp: '₹0.00',
+        deductions: '₹0.00',
+        adjustments: '₹0.00',
+        total: '₹3,420.00'
+      },
+      failed: {
+        ref: 'PAY-2026-W46',
+        amount: '₹2,940.00',
+        period: 'Reporting period: 11 Nov – 17 Nov 2026',
+        initiated: '18 Nov 2026, 09:10 AM',
+        dateLabel: 'Failed on',
+        dateValue: '18 Nov 2026, 11:22 AM',
+        destination: 'HDFC Bank •••• 4821',
+        utr: 'ERR-BNK-402',
+        showUtr: true,
+        pillText: 'Failed',
+        pillIcon: 'error',
+        pillClass: 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-error font-label text-label-sm text-light-error shrink-0',
+        boxClass: 'p-4 rounded-md bg-light-surface-container-low border border-light-error flex flex-col gap-2.5',
+        boxIcon: 'error',
+        boxIconClass: 'material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5',
+        boxTitle: 'Bank transfer failed',
+        boxBody: 'Reason: Beneficiary bank account verification failed at settlement. Contact Lahm Support to resolve your payout details.',
+        showFailedAction: true,
+        earnings: '₹2,990.00',
+        comp: '+₹100.00',
+        deductions: '-₹150.00',
+        adjustments: '₹0.00',
+        total: '₹2,940.00'
+      }
+    };
+
+    function applyPayoutStatus(status) {
+      const errorBanner = document.getElementById('details-error-banner');
+      const detailsContent = document.getElementById('details-content');
+
+      document.querySelectorAll('.status-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-status-btn') === status;
+        btn.className = active
+          ? 'status-btn min-h-9 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors'
+          : 'status-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors';
+      });
+
+      if (status === 'error') {
+        errorBanner.classList.remove('hidden');
+        detailsContent.classList.add('hidden');
+        return;
+      }
+
+      errorBanner.classList.add('hidden');
+      detailsContent.classList.remove('hidden');
+
+      const data = PAYOUT_STATES[status] || PAYOUT_STATES.paid;
+      document.getElementById('payout-ref-subtitle').textContent = data.ref;
+      document.getElementById('payout-amount-value').textContent = data.amount;
+      document.getElementById('payout-period-value').textContent = data.period;
+      document.getElementById('payout-initiated-value').textContent = data.initiated;
+      document.getElementById('payout-date-label').textContent = data.dateLabel;
+      document.getElementById('payout-date-value').textContent = data.dateValue;
+      document.getElementById('payout-destination-value').textContent = data.destination;
+
+      const refRow = document.getElementById('payment-ref-row');
+      if (data.showUtr) {
+        refRow.classList.remove('hidden');
+        document.getElementById('payout-utr-value').textContent = data.utr;
+      } else {
+        refRow.classList.add('hidden');
+      }
+
+      const pill = document.getElementById('header-status-pill');
+      pill.className = data.pillClass;
+      document.getElementById('header-status-icon').textContent = data.pillIcon;
+      document.getElementById('header-status-text').textContent = data.pillText;
+
+      const box = document.getElementById('status-explanation-box');
+      box.className = data.boxClass;
+      const boxIcon = document.getElementById('status-box-icon');
+      boxIcon.className = data.boxIconClass;
+      boxIcon.textContent = data.boxIcon;
+      document.getElementById('status-box-title').textContent = data.boxTitle;
+      document.getElementById('status-box-body').textContent = data.boxBody;
+
+      const failedActionRow = document.getElementById('failed-action-row');
+      if (data.showFailedAction) {
+        failedActionRow.classList.remove('hidden');
+      } else {
+        failedActionRow.classList.add('hidden');
+      }
+
+      document.getElementById('breakdown-earnings').textContent = data.earnings;
+      document.getElementById('breakdown-comp').textContent = data.comp;
+      document.getElementById('breakdown-deductions').textContent = data.deductions;
+      document.getElementById('breakdown-adjustments').textContent = data.adjustments;
+      document.getElementById('breakdown-total').textContent = data.total;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const initialStatus = params.get('status');
+    if (initialStatus && PAYOUT_STATES[initialStatus]) {
+      applyPayoutStatus(initialStatus);
+    }
+  </script>
+
+
+</body></html>

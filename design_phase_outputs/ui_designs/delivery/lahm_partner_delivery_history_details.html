@@ -1,0 +1,443 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Partner — Delivery History Details</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Header & Delivery Status -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-3">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../delivery-history/DeliveryHistory.html" aria-label="Back to Delivery History" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+              Delivery Details
+            </h1>
+            <p id="history-detail-ref" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+              Order #LM-1046 • 08 Dec
+            </p>
+          </div>
+        </div>
+
+        <span id="history-status-pill" data-design-text-token="label-sm" class="shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-primary font-label text-label-sm text-light-primary-hover inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <span>Completed</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-5 px-page-margin py-4 pb-6">
+
+      <!-- 7. Network / API Failure Banner -->
+      <div id="detail-error-banner" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex items-start justify-between gap-3" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">cloud_off</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Could not load delivery record
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Check your connection and retry to view this historical delivery.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="setDetailState(&#39;completed&#39;)" class="shrink-0 min-h-9 px-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors">
+          Retry
+        </button>
+      </div>
+
+      <!-- 6. Loading State -->
+      <section id="detail-loading" class="hidden flex flex-col gap-4" aria-label="Loading delivery details">
+        <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2.5">
+          <div class="h-4 w-36 rounded bg-light-surface-container"></div>
+          <div class="h-3 w-52 rounded bg-light-surface-container"></div>
+          <div class="h-3 w-40 rounded bg-light-surface-container"></div>
+        </div>
+        <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2.5">
+          <div class="h-4 w-28 rounded bg-light-surface-container"></div>
+          <div class="h-3 w-48 rounded bg-light-surface-container"></div>
+        </div>
+      </section>
+
+      <!-- 8. Record Unavailable / Access Denied -->
+      <section id="detail-unavailable" class="hidden p-6 rounded-md bg-light-surface-container-low border border-light-error flex flex-col items-center text-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-light-surface border border-light-error flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px] text-light-error" aria-hidden="true">lock</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Record unavailable
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            This historical delivery record is unavailable or you do not have permission to view it.
+          </p>
+        </div>
+        <a href="../delivery-history/DeliveryHistory.html" class="w-full min-h-11 px-5 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center transition-colors">
+          Back to Delivery History
+        </a>
+      </section>
+
+      <!-- Read-Only Record Content -->
+      <div id="detail-content" class="flex flex-col gap-5">
+
+        <!-- 5. Cancelled Delivery Banner (Shown in Cancelled variant) -->
+        <section id="detail-cancelled-banner" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex flex-col gap-2" role="status">
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">cancel</span>
+            <div class="flex flex-col gap-1 min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                Cancelled by Admin • 6:10 PM
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                Reason: Customer unavailable after Admin review. Return to outlet was authorized and confirmed.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Delivery Summary -->
+        <section class="flex flex-col gap-2" aria-label="Delivery summary">
+          <div class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Delivery Summary
+            </h2>
+            <span id="detail-final-timestamp" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+              Completed 12:42 PM
+            </span>
+          </div>
+
+          <div class="rounded-md bg-light-surface border border-light-outline-variant divide-y divide-light-outline-variant">
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Merchant outlet</span>
+              <span id="summary-outlet" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-right">
+                Cedar &amp; Hearth · Adyar
+              </span>
+            </div>
+            <div class="p-3.5 flex flex-col gap-1">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pickup location</span>
+              <span id="summary-pickup" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">
+                14, 2nd Main Road, Gandhi Nagar, Adyar, Chennai
+              </span>
+            </div>
+            <div class="p-3.5 flex flex-col gap-1">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Delivery destination</span>
+              <span id="summary-dropoff" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">
+                Besant Nagar, Chennai 600090
+              </span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Delivery date</span>
+              <span id="summary-date" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">08 Dec 2026</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Task reference</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">TASK-8842</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Chronological Delivery Timeline -->
+        <section class="flex flex-col gap-2" aria-label="Delivery timeline">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Delivery Timeline
+          </h2>
+
+          <div id="timeline-card" class="p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[16px] text-light-primary-hover shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Delivery assigned</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums shrink-0">12:08 PM</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[16px] text-light-primary-hover shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Partner accepted</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums shrink-0">12:09 PM</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 timeline-intermediate">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[16px] text-light-primary-hover shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Arrived at outlet</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums shrink-0">12:18 PM</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 timeline-intermediate">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[16px] text-light-primary-hover shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Pickup confirmed</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums shrink-0">12:22 PM</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 timeline-intermediate">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[16px] text-light-primary-hover shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Arrived at destination</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums shrink-0">12:39 PM</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span id="timeline-final-icon" class="material-symbols-outlined text-[16px] text-light-primary-hover shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">task_alt</span>
+                <span id="timeline-final-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">OTP verified &amp; delivery completed</span>
+              </div>
+              <span id="timeline-final-time" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums shrink-0">12:42 PM</span>
+            </div>
+
+            <p id="timeline-incomplete-note" class="hidden pt-2 border-t border-light-outline-variant font-body text-body-sm text-light-on-surface-variant">
+              Only events recorded by the server for this delivery are shown.
+            </p>
+          </div>
+        </section>
+
+        <!-- 4. Earnings and Adjustments -->
+        <section class="flex flex-col gap-2" aria-label="Earnings and adjustments">
+          <div class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Earnings &amp; Adjustments
+            </h2>
+            <a href="../delivery-earnings/DeliveryEarnings.html" class="font-label text-label-sm text-light-primary-hover hover:underline">
+              View all earnings
+            </a>
+          </div>
+
+          <!-- Financial Breakdown Available -->
+          <div id="financial-available-card" class="rounded-md bg-light-surface border border-light-outline-variant divide-y divide-light-outline-variant">
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Delivery earnings</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">₹55.00</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Additional compensation</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">₹10.00</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Deductions / adjustments</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">₹0.00</span>
+            </div>
+            <div class="p-3.5 bg-light-surface-container-low flex items-center justify-between gap-3">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Final credited amount</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary-hover tabular-nums">₹65.00</span>
+            </div>
+          </div>
+
+          <!-- Financial Breakdown Unavailable / Pending -->
+          <div id="financial-pending-card" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">schedule</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Financial breakdown is pending or unavailable for this delivery record.
+            </p>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    const statusPill = document.getElementById('history-status-pill');
+    const detailRef = document.getElementById('history-detail-ref');
+    const finalTimestamp = document.getElementById('detail-final-timestamp');
+    const errorBanner = document.getElementById('detail-error-banner');
+    const loadingSection = document.getElementById('detail-loading');
+    const unavailableSection = document.getElementById('detail-unavailable');
+    const detailContent = document.getElementById('detail-content');
+    const cancelledBanner = document.getElementById('detail-cancelled-banner');
+
+    const timelineFinalIcon = document.getElementById('timeline-final-icon');
+    const timelineFinalLabel = document.getElementById('timeline-final-label');
+    const timelineFinalTime = document.getElementById('timeline-final-time');
+    const timelineIncompleteNote = document.getElementById('timeline-incomplete-note');
+    const intermediateEvents = Array.from(document.querySelectorAll('.timeline-intermediate'));
+
+    const financialAvailable = document.getElementById('financial-available-card');
+    const financialPending = document.getElementById('financial-pending-card');
+
+    function setDetailState(state) {
+      [errorBanner, loadingSection, unavailableSection, cancelledBanner, timelineIncompleteNote, financialPending].forEach((el) => {
+        el.classList.add('hidden');
+      });
+      detailContent.classList.remove('hidden');
+      financialAvailable.classList.remove('hidden');
+      intermediateEvents.forEach((el) => el.classList.remove('hidden'));
+
+      statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-primary font-label text-label-sm text-light-primary-hover inline-flex items-center gap-1';
+      statusPill.innerHTML = '<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">check_circle</span><span>Completed</span>';
+
+      if (state === 'completed') {
+        detailRef.textContent = 'Order #LM-1046 • 08 Dec';
+        finalTimestamp.textContent = 'Completed 12:42 PM';
+        timelineFinalIcon.textContent = 'task_alt';
+        timelineFinalIcon.className = 'material-symbols-outlined text-[16px] text-light-primary-hover shrink-0';
+        timelineFinalLabel.textContent = 'OTP verified & delivery completed';
+        timelineFinalTime.textContent = '12:42 PM';
+      } else if (state === 'cancelled') {
+        detailRef.textContent = 'Order #LM-1037 • 07 Dec';
+        finalTimestamp.textContent = 'Cancelled 6:10 PM';
+        statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface border border-light-error font-label text-label-sm text-light-error inline-flex items-center gap-1';
+        statusPill.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">cancel</span><span>Cancelled</span>';
+        cancelledBanner.classList.remove('hidden');
+        timelineFinalIcon.textContent = 'cancel';
+        timelineFinalIcon.className = 'material-symbols-outlined text-[16px] text-light-error shrink-0';
+        timelineFinalLabel.textContent = 'Admin-authorized cancellation & return confirmed';
+        timelineFinalTime.textContent = '6:10 PM';
+        financialAvailable.classList.add('hidden');
+        financialPending.classList.remove('hidden');
+      } else if (state === 'financial_pending') {
+        financialAvailable.classList.add('hidden');
+        financialPending.classList.remove('hidden');
+      } else if (state === 'incomplete_timeline') {
+        intermediateEvents.forEach((el) => el.classList.add('hidden'));
+        timelineIncompleteNote.classList.remove('hidden');
+      } else if (state === 'loading') {
+        detailContent.classList.add('hidden');
+        loadingSection.classList.remove('hidden');
+      } else if (state === 'network_error') {
+        errorBanner.classList.remove('hidden');
+      } else if (state === 'unavailable') {
+        detailContent.classList.add('hidden');
+        unavailableSection.classList.remove('hidden');
+      }
+    }
+  </script>
+
+
+</body></html>

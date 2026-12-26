@@ -1,67 +1,85 @@
 /**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
+ * Delivery theme compatibility layer backed by @lahm/tokens.
+ * New code should use useLahmTheme() from @lahm/ui and tokens from @lahm/tokens.
  */
 
 import '@/global.css';
 
+import {
+  darkTheme,
+  fontFamilies,
+  lightTheme,
+  spacing as tokenSpacing,
+} from '@lahm/tokens';
 import { Platform } from 'react-native';
-import { themeColors } from '@lahm/tokens';
 
 export const Colors = {
   light: {
-    text: themeColors.light.text,
-    background: themeColors.light.background,
-    backgroundElement: themeColors.light.backgroundElement,
-    backgroundSelected: themeColors.light.backgroundSelected,
-    textSecondary: themeColors.light.textSecondary,
+    text: lightTheme.onSurface,
+    background: lightTheme.surface,
+    backgroundElement: lightTheme.surfaceContainerLow,
+    backgroundSelected: lightTheme.surfaceContainer,
+    textSecondary: lightTheme.onSurfaceVariant,
+    border: lightTheme.outlineVariant,
+    primary: lightTheme.primary,
+    primaryText: lightTheme.onPrimary,
   },
   dark: {
-    text: themeColors.dark.text,
-    background: themeColors.dark.background,
-    backgroundElement: themeColors.dark.backgroundElement,
-    backgroundSelected: themeColors.dark.backgroundSelected,
-    textSecondary: themeColors.dark.textSecondary,
+    text: darkTheme.onSurface,
+    background: darkTheme.surface,
+    backgroundElement: darkTheme.surfaceContainerLow,
+    backgroundSelected: darkTheme.surfaceContainer,
+    textSecondary: darkTheme.onSurfaceVariant,
+    border: darkTheme.outlineVariant,
+    primary: darkTheme.primary,
+    primaryText: darkTheme.onPrimary,
   },
 } as const;
 
-export * from '@lahm/tokens';
+export {
+  colors,
+  coreColors,
+  darkTheme,
+  fontFamilies,
+  layout,
+  lightTheme,
+  radii,
+  tabularNumsStyle,
+  tokens,
+  typography,
+} from '@lahm/tokens';
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
+    sans: fontFamilies.regular,
     serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
+    rounded: fontFamilies.regular,
+    mono: fontFamilies.mono,
   },
   default: {
-    sans: 'normal',
+    sans: fontFamilies.regular,
     serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
+    rounded: fontFamilies.regular,
+    mono: fontFamilies.mono,
   },
   web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
+    sans: 'var(--lahm-font-sans)',
+    serif: 'Georgia, serif',
+    rounded: 'var(--lahm-font-sans)',
+    mono: 'var(--lahm-font-mono)',
   },
 });
 
 export const Spacing = {
-  half: 2,
-  one: 4,
-  two: 8,
-  three: 16,
-  four: 24,
-  five: 32,
-  six: 64,
+  half: tokenSpacing.gutterXs / 2,
+  one: tokenSpacing.gutterXs,
+  two: tokenSpacing.gutterSm,
+  three: tokenSpacing.gutterMd,
+  four: tokenSpacing.gutterLg,
+  five: tokenSpacing.gutterXl,
+  six: tokenSpacing.gutterXl * 2,
 } as const;
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;

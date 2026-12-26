@@ -1,0 +1,669 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Admin — Service Areas (ADM-SERVICE-001)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-light-on-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex bg-light-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar Navigation (Matches Existing Admin Screens) -->
+    <aside id="admin-sidebar" aria-label="Admin navigation" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-light-surface border-r border-light-outline-variant flex flex-col transform -translate-x-full transition-transform duration-surface-enter ease-surface-enter lg:static lg:translate-x-0 lg:shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-16 px-5 flex items-center justify-between border-b border-light-outline-variant shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span data-design-text-token="brand-wordmark" class="font-brand text-brand-wordmark text-light-primary">Lahm</span>
+          <span data-design-text-token="label-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Admin</span>
+        </div>
+        <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded hover:bg-light-surface-container-low text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body-md">Dashboard</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Onboarding</span>
+        </div>
+        <a href="../admin-merchant-applications/MerchantApplications.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">storefront</span>
+            <span data-design-text-token="body-md">Merchant Applications</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm tabular-nums">7</span>
+        </a>
+        <a href="../admin-partner-applications/PartnerApplications.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">badge</span>
+            <span data-design-text-token="body-md">Delivery Partner Applications</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm tabular-nums">12</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Directory</span>
+        </div>
+        <a href="#merchants" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">store</span>
+          <span data-design-text-token="body-md">Merchants</span>
+        </a>
+        <a href="#delivery-partners" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">two_wheeler</span>
+          <span data-design-text-token="body-md">Delivery Partners</span>
+        </a>
+        <a href="#customers" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">group</span>
+          <span data-design-text-token="body-md">Customers</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Operations</span>
+        </div>
+        <a href="../admin-orders/Orders.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="body-md">Orders</span>
+        </a>
+        <a href="../admin-live-deliveries/LiveDeliveries.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">local_shipping</span>
+          <span data-design-text-token="body-md">Live Deliveries</span>
+        </a>
+        <a href="#returns" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">assignment_return</span>
+          <span data-design-text-token="body-md">Returns</span>
+        </a>
+        <a href="../admin-support-tickets/AdminSupportTickets.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="body-md">Support</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">5</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Finance</span>
+        </div>
+        <a href="#refunds" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">currency_rupee</span>
+          <span data-design-text-token="body-md">Refunds</span>
+        </a>
+        <a href="../admin-partner-deposits/PartnerDeposits.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">account_balance_wallet</span>
+          <span data-design-text-token="body-md">Partner Deposits</span>
+        </a>
+        <a href="#merchant-settlements" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">payments</span>
+          <span data-design-text-token="body-md">Merchant Settlements</span>
+        </a>
+        <a href="#partner-payouts" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">account_balance</span>
+          <span data-design-text-token="body-md">Partner Payouts</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Platform</span>
+        </div>
+        <a href="#service-areas" aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+          <span data-design-text-token="label-sm">Service Areas</span>
+        </a>
+        <a href="#audit-log" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">history</span>
+          <span data-design-text-token="body-md">Audit Log</span>
+        </a>
+        <a href="#settings" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">settings</span>
+          <span data-design-text-token="body-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-light-outline-variant px-4 md:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded hover:bg-light-surface-container-low text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-3 min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface min-w-0 truncate">Service Areas</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" class="hidden md:flex items-center gap-2 w-56 xl:w-72 h-10 px-3 rounded-md bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search orders, merchants, tickets..." aria-label="Global search" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          </div>
+
+          <button type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="absolute top-1.5 right-1.5 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </button>
+
+          <button type="button" class="inline-flex items-center gap-2.5 h-11 pl-1.5 pr-3 rounded-full hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-deep-teal text-light-on-primary font-label text-label-sm">AR</span>
+            <span class="hidden sm:flex flex-col items-start text-left">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Amina Rahman</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-tight">Operations Admin</span>
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Main -->
+      <main class="flex-1 p-4 md:p-6 flex flex-col gap-5">
+
+        <!-- Page Header with Prominent Create Service Area Action -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Service Areas</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-2xl">
+              View and navigate active and inactive operating service areas across the platform. Select a row or map region to inspect its coverage.
+            </p>
+          </div>
+          <a href="#adm-service-002-create" data-dest="ADM-SERVICE-002" class="inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2.5 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm whitespace-nowrap transition-colors duration-state-change self-start sm:self-auto">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_location_alt</span>
+            <span>Create Service Area</span>
+          </a>
+        </div>
+
+        <!-- 1. Service Area Table + Search & Status Filter -->
+        <section aria-label="Service area list" class="rounded-md bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col">
+
+          <!-- Search & Filter Bar -->
+          <div class="p-4 border-b border-light-outline-variant flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 flex-1">
+              <div class="relative flex-1 max-w-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+                <input id="search-area" type="search" placeholder="Search service area or locality..." aria-label="Search service area or locality" class="w-full h-10 pl-9 pr-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <div class="flex items-center gap-2">
+                <label for="filter-status" class="font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Status:</label>
+                <select id="filter-status" class="h-10 px-3 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value>All statuses</option>
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex items-center justify-between md:justify-end gap-3">
+              <span id="area-count-text" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Showing 6 of 6 service areas</span>
+              <button id="clear-filters-btn" type="button" class="inline-flex items-center gap-1.5 h-9 px-3 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_alt_off</span>
+                <span>Clear</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <th scope="col" class="pl-4 pr-3 py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Service Area</th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">City / Locality</th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Status</th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Created Date</th>
+                  <th scope="col" class="px-3 py-3 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">Last Updated</th>
+                  <th scope="col" class="pl-3 pr-4 py-3 font-label text-label-sm text-light-on-surface-variant text-right whitespace-nowrap">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="areas-tbody" class="divide-y divide-light-outline-variant">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty Filter State -->
+          <div id="empty-areas-panel" class="hidden p-8 flex flex-col items-center justify-center text-center gap-2">
+            <span class="material-symbols-outlined text-[28px] text-light-on-surface-variant" aria-hidden="true">location_off</span>
+            <p class="font-title text-title-md text-light-on-surface">No service areas match your filter</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Clear your search or status filter to view all service areas.</p>
+          </div>
+        </section>
+
+        <!-- 2. Geographic Map Showing Listed Service Areas -->
+        <section aria-label="Service area coverage map" class="rounded-md bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col">
+
+          <!-- Map Toolbar -->
+          <div class="p-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-2">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Coverage Map</h3>
+                <span class="inline-flex items-center px-2 py-0.5 rounded bg-light-surface-container font-label text-label-sm text-light-on-surface-variant">Illustrative schematic</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                Displays representative boundaries where boundary data is available. Not live GIS boundary data.
+              </p>
+            </div>
+
+            <!-- Selected Area Callout + Map Controls -->
+            <div class="flex flex-wrap items-center gap-3">
+              <div id="selected-map-pill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface">
+                <span class="material-symbols-outlined text-[16px] text-deep-teal" aria-hidden="true">my_location</span>
+                <span id="selected-map-label">Selected: Royapettah (Active)</span>
+              </div>
+
+              <div role="group" aria-label="Map zoom controls" class="inline-flex items-center rounded border border-light-outline-variant bg-light-surface overflow-hidden">
+                <button id="zoom-out-btn" type="button" aria-label="Zoom out" class="w-9 h-9 inline-flex items-center justify-center hover:bg-light-surface-container-low text-light-on-surface border-r border-light-outline-variant">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                </button>
+                <button id="zoom-reset-btn" type="button" aria-label="Reset map view" class="px-2.5 h-9 inline-flex items-center justify-center hover:bg-light-surface-container-low text-light-on-surface font-label text-label-sm border-r border-light-outline-variant">
+                  Reset
+                </button>
+                <button id="zoom-in-btn" type="button" aria-label="Zoom in" class="w-9 h-9 inline-flex items-center justify-center hover:bg-light-surface-container-low text-light-on-surface">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Map Canvas -->
+          <div class="relative bg-light-surface-container-low h-[400px] overflow-hidden select-none">
+            <svg id="service-map-svg" viewBox="0 0 960 400" class="w-full h-full transition-transform duration-state-change" role="img" aria-label="Illustrative map of Chennai service area boundaries">
+              <!-- Subtle Neutral Street & Coastline Grid -->
+              <rect x="0" y="0" width="960" height="400" fill="#F7F7F5"></rect>
+              <!-- Bay of Bengal coastline schematic on the right -->
+              <path d="M 790 0 C 785 110, 775 230, 760 400 L 960 400 L 960 0 Z" fill="#E9EEEC"></path>
+              <path d="M 790 0 C 785 110, 775 230, 760 400" fill="none" stroke="#D9DEDA" stroke-width="2"></path>
+              <text x="845" y="205" fill="#5D5F5D" font-family="Manrope, sans-serif" font-size="12" font-weight="600">Bay of Bengal</text>
+
+              <!-- Subtle arterial road lines -->
+              <g stroke="#E2E3E1" stroke-width="1.5" fill="none">
+                <line x1="80" y1="80" x2="770" y2="80"></line>
+                <line x1="60" y1="180" x2="765" y2="180"></line>
+                <line x1="90" y1="290" x2="755" y2="290"></line>
+                <line x1="210" y1="20" x2="210" y2="380"></line>
+                <line x1="430" y1="20" x2="430" y2="380"></line>
+                <line x1="620" y1="20" x2="620" y2="380"></line>
+              </g>
+
+              <!-- Service Area Boundary Polygons (Rendered & Managed via JS) -->
+              <g id="map-polygons-layer"></g>
+            </svg>
+
+            <!-- Map Legend (Bottom Left) -->
+            <div class="absolute bottom-3 left-3 rounded bg-light-surface border border-light-outline-variant px-3.5 py-2.5 flex flex-wrap items-center gap-4">
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-sm border-2 border-deep-teal bg-light-primary/20 inline-block"></span>
+                <span class="font-label text-label-sm text-light-on-surface">Active Area</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-sm border border-dashed border-light-on-surface-variant bg-light-surface-container-high inline-block"></span>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Inactive Area</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-sm border-2 border-deep-teal bg-light-primary/40 inline-block"></span>
+                <span class="font-label text-label-sm text-deep-teal">Selected</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const AREAS = [
+        {
+          id: 'area-royapettah',
+          name: 'Royapettah',
+          locality: 'Chennai — Central',
+          status: 'Active',
+          created: '14 Oct 2026',
+          updated: '08 Dec 2026',
+          hasBoundary: true,
+          points: '510,95 660,90 675,185 520,195',
+          labelX: 592,
+          labelY: 145
+        },
+        {
+          id: 'area-tnagar',
+          name: 'T. Nagar',
+          locality: 'Chennai — Central West',
+          status: 'Active',
+          created: '14 Oct 2026',
+          updated: '06 Dec 2026',
+          hasBoundary: true,
+          points: '340,120 495,115 505,220 335,215',
+          labelX: 418,
+          labelY: 168
+        },
+        {
+          id: 'area-adyar',
+          name: 'Adyar',
+          locality: 'Chennai — South',
+          status: 'Active',
+          created: '22 Oct 2026',
+          updated: '09 Dec 2026',
+          hasBoundary: true,
+          points: '500,245 680,235 670,350 485,345',
+          labelX: 585,
+          labelY: 295
+        },
+        {
+          id: 'area-annanagar',
+          name: 'Anna Nagar',
+          locality: 'Chennai — North West',
+          status: 'Active',
+          created: '02 Nov 2026',
+          updated: '04 Dec 2026',
+          hasBoundary: true,
+          points: '150,45 330,40 325,145 145,140',
+          labelX: 238,
+          labelY: 94
+        },
+        {
+          id: 'area-velachery',
+          name: 'Velachery',
+          locality: 'Chennai — South West',
+          status: 'Inactive',
+          created: '18 Nov 2026',
+          updated: '01 Dec 2026',
+          hasBoundary: true,
+          points: '275,245 455,240 465,355 265,350',
+          labelX: 365,
+          labelY: 300
+        },
+        {
+          id: 'area-mylapore',
+          name: 'Mylapore',
+          locality: 'Chennai — Coastal East',
+          status: 'Inactive',
+          created: '05 Dec 2026',
+          updated: '05 Dec 2026',
+          hasBoundary: false
+        }
+      ];
+
+      let selectedId = 'area-royapettah';
+      let zoomScale = 1;
+
+      const searchInput = document.getElementById('search-area');
+      const statusSelect = document.getElementById('filter-status');
+
+      function getFiltered() {
+        const q = searchInput.value.trim().toLowerCase();
+        const st = statusSelect.value;
+        return AREAS.filter(function (a) {
+          if (q && a.name.toLowerCase().indexOf(q) === -1 && a.locality.toLowerCase().indexOf(q) === -1) return false;
+          if (st && a.status !== st) return false;
+          return true;
+        });
+      }
+
+      function renderTable() {
+        const list = getFiltered();
+        document.getElementById('area-count-text').textContent = 'Showing ' + list.length + ' of ' + AREAS.length + ' service areas';
+
+        const tbody = document.getElementById('areas-tbody');
+        const emptyPanel = document.getElementById('empty-areas-panel');
+
+        if (list.length === 0) {
+          tbody.innerHTML = '';
+          emptyPanel.classList.remove('hidden');
+          return;
+        }
+        emptyPanel.classList.add('hidden');
+
+        tbody.innerHTML = list.map(function (a) {
+          const isSelected = a.id === selectedId;
+          const isActive = a.status === 'Active';
+          return '<tr data-area-id="' + a.id + '" class="area-row cursor-pointer transition-colors duration-state-change ' + (isSelected ? 'bg-light-surface-container-low' : 'hover:bg-light-surface-container-low') + '">' +
+            '<td class="pl-4 pr-3 py-3">' +
+              '<div class="flex items-center gap-2">' +
+                '<span class="font-label text-label-sm ' + (isSelected ? 'text-deep-teal' : 'text-light-on-surface') + '">' + a.name + '</span>' +
+                (!a.hasBoundary ? '<span class="px-1.5 py-0.5 rounded bg-light-surface-container font-body text-body-sm text-light-on-surface-variant">No boundary</span>' : '') +
+              '</div>' +
+            '</td>' +
+            '<td class="px-3 py-3 font-body text-body-sm text-light-on-surface-variant">' + a.locality + '</td>' +
+            '<td class="px-3 py-3">' +
+              '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label text-label-sm ' + (isActive ? 'bg-light-success text-light-on-success' : 'bg-light-surface-container text-light-on-surface-variant') + '">' + a.status + '</span>' +
+            '</td>' +
+            '<td class="px-3 py-3 font-body text-body-sm text-light-on-surface tabular-nums whitespace-nowrap">' + a.created + '</td>' +
+            '<td class="px-3 py-3 font-body text-body-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">' + a.updated + '</td>' +
+            '<td class="pl-3 pr-4 py-3 text-right whitespace-nowrap">' +
+              '<div class="inline-flex items-center gap-2">' +
+                '<a href="#adm-service-002-view-' + a.id + '" data-dest="ADM-SERVICE-002" class="action-link inline-flex items-center px-2.5 py-1 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm">View</a>' +
+                '<a href="#adm-service-002-edit-' + a.id + '" data-dest="ADM-SERVICE-002" class="action-link inline-flex items-center px-2.5 py-1 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-deep-teal font-label text-label-sm">Edit</a>' +
+              '</div>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+
+        document.querySelectorAll('.area-row').forEach(function (row) {
+          row.addEventListener('click', function (e) {
+            if (e.target.closest('.action-link')) return;
+            selectArea(row.getAttribute('data-area-id'));
+          });
+        });
+      }
+
+      function renderMap() {
+        const layer = document.getElementById('map-polygons-layer');
+        const visibleIds = new Set(getFiltered().map(function (a) { return a.id; }));
+
+        layer.innerHTML = AREAS.filter(function (a) { return a.hasBoundary; }).map(function (a) {
+          const isSelected = a.id === selectedId;
+          const isActive = a.status === 'Active';
+          const isDimmed = !visibleIds.has(a.id);
+
+          let fill = isActive ? 'rgba(7, 134, 111, 0.16)' : 'rgba(133, 139, 135, 0.16)';
+          let stroke = isActive ? '#075C4B' : '#5D5F5D';
+          let strokeWidth = isSelected ? '3' : '1.5';
+          let dash = isActive ? '' : 'stroke-dasharray="6 4"';
+          if (isSelected) {
+            fill = isActive ? 'rgba(7, 134, 111, 0.34)' : 'rgba(93, 95, 93, 0.28)';
+          }
+          const opacity = isDimmed ? '0.35' : '1';
+
+          return '<g class="map-area-group cursor-pointer" data-area-id="' + a.id + '" opacity="' + opacity + '">' +
+            '<polygon points="' + a.points + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + strokeWidth + '" ' + dash + ' />' +
+            '<text x="' + a.labelX + '" y="' + a.labelY + '" text-anchor="middle" fill="' + (isSelected ? '#075C4B' : '#252B28') + '" font-family="Manrope, sans-serif" font-size="13" font-weight="' + (isSelected ? '700' : '600') + '">' + a.name + '</text>' +
+          '</g>';
+        }).join('');
+
+        document.querySelectorAll('.map-area-group').forEach(function (g) {
+          g.addEventListener('click', function () {
+            selectArea(g.getAttribute('data-area-id'));
+          });
+        });
+
+        const sel = AREAS.find(function (a) { return a.id === selectedId; });
+        const labelEl = document.getElementById('selected-map-label');
+        if (sel) {
+          labelEl.textContent = sel.hasBoundary
+            ? 'Selected: ' + sel.name + ' (' + sel.status + ')'
+            : 'Selected: ' + sel.name + ' (' + sel.status + ' · No boundary data)';
+        }
+      }
+
+      function selectArea(id) {
+        selectedId = id;
+        renderTable();
+        renderMap();
+      }
+
+      // Map Zoom Controls
+      const svgEl = document.getElementById('service-map-svg');
+      function applyZoom() {
+        svgEl.style.transform = 'scale(' + zoomScale + ')';
+        svgEl.style.transformOrigin = 'center center';
+      }
+      document.getElementById('zoom-in-btn').addEventListener('click', function () {
+        zoomScale = Math.min(1.6, +(zoomScale + 0.15).toFixed(2));
+        applyZoom();
+      });
+      document.getElementById('zoom-out-btn').addEventListener('click', function () {
+        zoomScale = Math.max(0.85, +(zoomScale - 0.15).toFixed(2));
+        applyZoom();
+      });
+      document.getElementById('zoom-reset-btn').addEventListener('click', function () {
+        zoomScale = 1;
+        applyZoom();
+      });
+
+      searchInput.addEventListener('input', function () { renderTable(); renderMap(); });
+      statusSelect.addEventListener('change', function () { renderTable(); renderMap(); });
+      document.getElementById('clear-filters-btn').addEventListener('click', function () {
+        searchInput.value = '';
+        statusSelect.value = '';
+        renderTable();
+        renderMap();
+      });
+
+      // Mobile Sidebar Drawer
+      const sidebar = document.getElementById('admin-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-sidebar-btn').addEventListener('click', function () {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      });
+      function closeDrawer() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      document.getElementById('close-sidebar-btn').addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+
+      renderTable();
+      renderMap();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,942 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Admin — Merchant Application Review (ADM-MER-002)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-light-on-surface/40 hidden lg:hidden" aria-hidden="true"></div>
+
+  <div class="min-h-[1024px] flex bg-light-surface-container-low" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar Navigation (Matches ADM-DASH-001 & ADM-MER-001) -->
+    <aside id="admin-sidebar" aria-label="Admin navigation" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-light-surface border-r border-light-outline-variant flex flex-col transform -translate-x-full transition-transform duration-surface-enter ease-surface-enter lg:static lg:translate-x-0 lg:shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-16 px-5 flex items-center justify-between border-b border-light-outline-variant shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span data-design-text-token="brand-wordmark" class="font-brand text-brand-wordmark text-light-primary">Lahm</span>
+          <span data-design-text-token="label-sm" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Admin</span>
+        </div>
+        <button id="close-sidebar-btn" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded hover:bg-light-surface-container-low text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="body-md">Dashboard</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Onboarding</span>
+        </div>
+        <a href="../admin-merchant-applications/MerchantApplications.html" aria-current="page" class="flex items-center justify-between gap-2 px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-sm">Merchant Applications</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-surface text-deep-teal font-label text-label-sm tabular-nums">7</span>
+        </a>
+        <a href="#partner-applications" data-nav-dest="ADM-DLV-APP-001" data-nav-label="Delivery Partner Applications" class="nav-item flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">badge</span>
+            <span data-design-text-token="body-md">Delivery Partner Applications</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm tabular-nums">12</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Directory</span>
+        </div>
+        <a href="#merchants" data-nav-dest="ADM-MER-DIR-001" data-nav-label="Merchants" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">store</span>
+          <span data-design-text-token="body-md">Merchants</span>
+        </a>
+        <a href="#delivery-partners" data-nav-dest="ADM-DLV-001" data-nav-label="Delivery Partners" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">two_wheeler</span>
+          <span data-design-text-token="body-md">Delivery Partners</span>
+        </a>
+        <a href="#customers" data-nav-dest="ADM-USER-001" data-nav-label="Customers" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">group</span>
+          <span data-design-text-token="body-md">Customers</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Operations</span>
+        </div>
+        <a href="#orders" data-nav-dest="ADM-ORDER-001" data-nav-label="Orders" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="body-md">Orders</span>
+        </a>
+        <a href="#live-deliveries" data-nav-dest="ADM-DELIVERY-001" data-nav-label="Live Deliveries" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">local_shipping</span>
+          <span data-design-text-token="body-md">Live Deliveries</span>
+        </a>
+        <a href="#returns" data-nav-dest="ADM-RETURN-001" data-nav-label="Returns" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">assignment_return</span>
+          <span data-design-text-token="body-md">Returns</span>
+        </a>
+        <a href="#support" data-nav-dest="ADM-SUPPORT-001" data-nav-label="Support" class="nav-item flex items-center justify-between gap-2 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="body-md">Support</span>
+          </span>
+          <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">18</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Finance</span>
+        </div>
+        <a href="#refunds" data-nav-dest="ADM-REFUND-001" data-nav-label="Refunds" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">currency_rupee</span>
+          <span data-design-text-token="body-md">Refunds</span>
+        </a>
+        <a href="#partner-deposits" data-nav-dest="ADM-DEPOSIT-001" data-nav-label="Partner Deposits" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">account_balance_wallet</span>
+          <span data-design-text-token="body-md">Partner Deposits</span>
+        </a>
+        <a href="#merchant-settlements" data-nav-dest="ADM-SETTLE-001" data-nav-label="Merchant Settlements" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">payments</span>
+          <span data-design-text-token="body-md">Merchant Settlements</span>
+        </a>
+        <a href="#partner-payouts" data-nav-dest="ADM-PAYOUT-001" data-nav-label="Partner Payouts" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">account_balance</span>
+          <span data-design-text-token="body-md">Partner Payouts</span>
+        </a>
+
+        <div class="pt-3 pb-1 px-3">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Platform</span>
+        </div>
+        <a href="#service-areas" data-nav-dest="ADM-AREA-001" data-nav-label="Service Areas" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">location_on</span>
+          <span data-design-text-token="body-md">Service Areas</span>
+        </a>
+        <a href="#audit-log" data-nav-dest="ADM-AUDIT-001" data-nav-label="Audit Log" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">history</span>
+          <span data-design-text-token="body-md">Audit Log</span>
+        </a>
+        <a href="#settings" data-nav-dest="ADM-SETTINGS-001" data-nav-label="Settings" class="nav-item flex items-center gap-3 px-3 py-2 rounded text-light-on-surface hover:bg-light-surface-container-low font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">settings</span>
+          <span data-design-text-token="body-md">Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-light-outline-variant px-4 md:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded hover:bg-light-surface-container-low text-light-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-3 min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface whitespace-nowrap">Application Review</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" class="hidden md:flex items-center gap-2 w-56 xl:w-72 h-10 px-3 rounded-md bg-light-surface-container-low border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search orders, merchants, tickets..." aria-label="Global search" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          </div>
+
+          <button type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="absolute top-1.5 right-1.5 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </button>
+
+          <div class="relative">
+            <button id="account-menu-btn" type="button" aria-expanded="false" aria-haspopup="true" class="inline-flex items-center gap-2.5 h-11 pl-1.5 pr-3 rounded-full hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-deep-teal text-light-on-primary font-label text-label-sm">AR</span>
+              <span class="hidden sm:flex flex-col items-start text-left">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface leading-tight">Amina Rahman</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant leading-tight">Operations Admin</span>
+              </span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="account-menu-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-md bg-light-surface border border-light-outline-variant py-1.5 z-30 shadow-sm">
+              <div class="px-4 py-2 border-b border-light-outline-variant">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">amina.rahman@lahm.in</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Chennai Central Ops</p>
+              </div>
+              <a href="#settings" data-nav-dest="ADM-SETTINGS-001" data-nav-label="Settings" class="nav-item flex items-center gap-2.5 px-4 py-2 font-body text-body-md text-light-on-surface hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">settings</span>
+                <span data-design-text-token="body-md">Account Settings</span>
+              </a>
+              <button type="button" class="w-full flex items-center gap-2.5 px-4 py-2 font-body text-body-md text-light-error hover:bg-light-surface-container-low text-left">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                <span data-design-text-token="body-md">Sign out</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Operational Workspace -->
+      <main class="flex-1 p-4 md:p-6 lg:p-8 max-w-6xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- Destination Preview Banner -->
+        <div id="route-notice" class="hidden px-4 py-3 rounded-md bg-light-surface border border-light-primary/30 flex items-center justify-between gap-4" role="status">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-deep-teal" aria-hidden="true">info</span>
+            <p id="route-notice-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface"></p>
+          </div>
+          <button id="dismiss-route-notice" type="button" aria-label="Dismiss notice" class="text-light-on-surface-variant hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Breadcrumb + Back Action + State Previewer -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="../admin-merchant-applications/MerchantApplications.html" class="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded bg-light-surface hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-sm">Back to Applications</span>
+            </a>
+            <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+              <a href="../admin-merchant-applications/MerchantApplications.html" class="text-deep-teal hover:text-light-primary font-label text-label-sm">Merchant Applications</a>
+              <span aria-hidden="true">/</span>
+              <span data-design-text-token="body-sm">Application Review</span>
+            </nav>
+          </div>
+
+          <!-- State Switcher for Design Review -->
+          <div role="group" aria-label="Review state preview" class="inline-flex flex-wrap items-center p-1 rounded-md bg-light-surface border border-light-outline-variant self-start lg:self-auto">
+            <button type="button" data-state-btn="review" class="state-btn px-2.5 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Under Review</span>
+            </button>
+            <button type="button" data-state-btn="approved" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Approved</span>
+            </button>
+            <button type="button" data-state-btn="rejected" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Rejected</span>
+            </button>
+            <button type="button" data-state-btn="loading" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Loading</span>
+            </button>
+            <button type="button" data-state-btn="error" class="state-btn px-2.5 py-1.5 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Error</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- MAIN APPLICATION REVIEW CONTENT -->
+        <div id="view-application" class="flex flex-col gap-6">
+
+          <!-- Application Page Header Card -->
+          <section aria-label="Application summary" class="rounded-md bg-light-surface border border-light-outline-variant p-5 md:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center gap-3">
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Noor Heritage Kitchen</h2>
+                <span id="header-status-badge" data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-info text-light-on-info font-label text-label-sm">Under Review</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-body text-body-sm text-light-on-surface-variant">
+                <span>Reference: <strong data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">APP-M-2041</strong> (Illustrative sample)</span>
+                <span aria-hidden="true">·</span>
+                <span class="tabular-nums">Submitted: 09 Dec 2026, 10:42 IST</span>
+              </div>
+            </div>
+            <div id="header-audit-note" class="flex items-center gap-2 px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Manual review required · Decisions are audited</span>
+            </div>
+          </section>
+
+          <!-- Read-Only Decision Banner (shown when Approved or Rejected) -->
+          <section id="readonly-decision-banner" class="hidden rounded-md bg-light-surface border p-5 flex items-start gap-3.5" role="status">
+            <span id="readonly-banner-icon" class="material-symbols-outlined text-[24px] shrink-0" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col gap-1">
+              <h3 id="readonly-banner-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface"></h3>
+              <p id="readonly-banner-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant"></p>
+              <p id="readonly-banner-reason" data-design-text-token="body-md" class="hidden font-body text-body-md text-light-on-surface pt-1"></p>
+            </div>
+          </section>
+
+          <!-- 1. Applicant, 2. Business, 3. Outlet Information -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
+            <!-- 1. Applicant Information -->
+            <section aria-labelledby="applicant-info-title" class="h-full rounded-md bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-4">
+              <div class="flex items-center gap-2 border-b border-light-outline-variant pb-3">
+                <span class="material-symbols-outlined text-[20px] text-deep-teal" aria-hidden="true">person</span>
+                <h3 id="applicant-info-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Applicant Information</h3>
+              </div>
+              <dl class="flex flex-col gap-3">
+                <div class="flex flex-col gap-0.5">
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Full Name</dt>
+                  <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Fathima Begum</dd>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Phone Number</dt>
+                  <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">+91 98401 22410</dd>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Email Address</dt>
+                  <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">fathima@noorheritage.in</dd>
+                </div>
+              </dl>
+            </section>
+
+            <!-- 2. Business Information -->
+            <section aria-labelledby="business-info-title" class="h-full rounded-md bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-4">
+              <div class="flex items-center gap-2 border-b border-light-outline-variant pb-3">
+                <span class="material-symbols-outlined text-[20px] text-deep-teal" aria-hidden="true">business</span>
+                <h3 id="business-info-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Business Information</h3>
+              </div>
+              <dl class="flex flex-col gap-3">
+                <div class="flex flex-col gap-0.5">
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Business Name</dt>
+                  <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Noor Heritage Kitchen Pvt. Ltd.</dd>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Business Type</dt>
+                  <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Food</dd>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Business Address</dt>
+                  <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">42, Peters Road, Royapettah, Chennai, Tamil Nadu 600014</dd>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Registration Details</dt>
+                  <dd data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">FSSAI: 12426002001849 · GSTIN: 33AABCN4821K1Z5</dd>
+                </div>
+              </dl>
+            </section>
+
+            <!-- 3. Outlet Information -->
+            <section aria-labelledby="outlet-info-title" class="h-full rounded-md bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-4">
+              <div class="flex items-center gap-2 border-b border-light-outline-variant pb-3">
+                <span class="material-symbols-outlined text-[20px] text-deep-teal" aria-hidden="true">storefront</span>
+                <h3 id="outlet-info-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Outlet Information</h3>
+              </div>
+              <dl class="flex flex-col gap-3">
+                <div class="flex flex-col gap-0.5">
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Outlet Name</dt>
+                  <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Noor Heritage Kitchen · Royapettah</dd>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Outlet Address</dt>
+                  <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">42, Peters Road, Royapettah, Chennai 600014</dd>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Outlet Contact</dt>
+                  <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">+91 98401 22410 · kitchen@noorheritage.in</dd>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <dt data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Operating Hours</dt>
+                  <dd data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">Daily · 11:00 – 23:00 IST</dd>
+                </div>
+              </dl>
+            </section>
+          </div>
+
+          <!-- 4. Submitted Documents -->
+          <section aria-labelledby="documents-title" class="rounded-md bg-light-surface border border-light-outline-variant overflow-hidden">
+            <div class="px-5 py-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-col gap-0.5">
+                <h3 id="documents-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Submitted Documents</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Uploaded files require explicit administrator inspection; upload alone does not mark a document as verified.
+                </p>
+              </div>
+              <span id="docs-summary-badge" data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm">4 Awaiting Verification</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-light-surface-container-low border-b border-light-outline-variant">
+                    <th scope="col" class="px-5 py-3 font-label text-label-sm text-light-on-surface-variant">Document Name / Type</th>
+                    <th scope="col" class="px-5 py-3 font-label text-label-sm text-light-on-surface-variant">Submission Status</th>
+                    <th scope="col" class="px-5 py-3 font-label text-label-sm text-light-on-surface-variant">Verification Status</th>
+                    <th scope="col" class="px-5 py-3 font-label text-label-sm text-light-on-surface-variant text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low/60">
+                    <td class="px-5 py-3.5">
+                      <div class="flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">description</span>
+                        <div class="flex flex-col">
+                          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">FSSAI Registration Certificate</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">fssai_noor_heritage_2026.pdf · Uploaded 09 Dec 2026</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-5 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">Submitted</span>
+                    </td>
+                    <td class="px-5 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="doc-verif-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm">Awaiting Verification</span>
+                    </td>
+                    <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                      <button type="button" data-doc-title="FSSAI Registration Certificate" data-doc-meta="fssai_noor_heritage_2026.pdf · Reg #12426002001849" class="preview-doc-btn inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant text-deep-teal font-label text-label-sm transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+                        <span data-design-text-token="label-sm">Preview Document</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-light-surface-container-low/60">
+                    <td class="px-5 py-3.5">
+                      <div class="flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">description</span>
+                        <div class="flex flex-col">
+                          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Halal Compliance Declaration</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">halal_declaration_signed.pdf · Uploaded 09 Dec 2026</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-5 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">Submitted</span>
+                    </td>
+                    <td class="px-5 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="doc-verif-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm">Awaiting Verification</span>
+                    </td>
+                    <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                      <button type="button" data-doc-title="Halal Compliance Declaration" data-doc-meta="halal_declaration_signed.pdf · Signed by Fathima Begum" class="preview-doc-btn inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant text-deep-teal font-label text-label-sm transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+                        <span data-design-text-token="label-sm">Preview Document</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-light-surface-container-low/60">
+                    <td class="px-5 py-3.5">
+                      <div class="flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">description</span>
+                        <div class="flex flex-col">
+                          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">GST Registration Certificate</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">gst_certificate_33AABCN4821K1Z5.pdf · Uploaded 09 Dec 2026</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-5 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">Submitted</span>
+                    </td>
+                    <td class="px-5 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="doc-verif-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm">Awaiting Verification</span>
+                    </td>
+                    <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                      <button type="button" data-doc-title="GST Registration Certificate" data-doc-meta="gst_certificate_33AABCN4821K1Z5.pdf · Tamil Nadu" class="preview-doc-btn inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant text-deep-teal font-label text-label-sm transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+                        <span data-design-text-token="label-sm">Preview Document</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr class="hover:bg-light-surface-container-low/60">
+                    <td class="px-5 py-3.5">
+                      <div class="flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">description</span>
+                        <div class="flex flex-col">
+                          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Bank Account Settlement Proof</span>
+                          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">cancelled_cheque_hdfc.jpg · Uploaded 09 Dec 2026</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-5 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">Submitted</span>
+                    </td>
+                    <td class="px-5 py-3.5 whitespace-nowrap">
+                      <span data-design-text-token="label-sm" class="doc-verif-badge inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-warning text-light-on-warning font-label text-label-sm">Awaiting Verification</span>
+                    </td>
+                    <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                      <button type="button" data-doc-title="Bank Account Settlement Proof" data-doc-meta="cancelled_cheque_hdfc.jpg · Noor Heritage Kitchen Pvt. Ltd." class="preview-doc-btn inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant text-deep-teal font-label text-label-sm transition-colors duration-state-change">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+                        <span data-design-text-token="label-sm">Preview Document</span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Review Decision Area (Active only in Under Review state) -->
+          <section id="decision-area" aria-labelledby="decision-title" class="rounded-md bg-light-surface border border-light-outline-variant p-5 md:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h3 id="decision-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Review Decision</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Both approval and rejection require explicit confirmation and are permanently recorded in the Admin Audit Log.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <button id="open-reject-modal-btn" type="button" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded bg-light-surface-container-low hover:bg-light-error/10 border border-light-error/40 text-light-error font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cancel</span>
+                <span data-design-text-token="label-lg">Reject Application</span>
+              </button>
+              <button id="open-approve-modal-btn" type="button" class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-lg">Approve Application</span>
+              </button>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- LOADING STATE -->
+        <div id="view-loading" class="hidden flex flex-col gap-6" aria-busy="true" aria-label="Loading application details">
+          <div class="rounded-md bg-light-surface border border-light-outline-variant p-6 animate-pulse flex flex-col gap-3">
+            <div class="h-7 w-64 rounded bg-light-surface-container"></div>
+            <div class="h-4 w-80 rounded bg-light-surface-container"></div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="h-48 rounded-md bg-light-surface border border-light-outline-variant p-5 animate-pulse"></div>
+            <div class="h-48 rounded-md bg-light-surface border border-light-outline-variant p-5 animate-pulse"></div>
+            <div class="h-48 rounded-md bg-light-surface border border-light-outline-variant p-5 animate-pulse"></div>
+          </div>
+          <div class="h-56 rounded-md bg-light-surface border border-light-outline-variant p-5 animate-pulse"></div>
+        </div>
+
+        <!-- ERROR STATE -->
+        <div id="view-error" class="hidden">
+          <div role="alert" class="rounded-md bg-light-surface border border-light-error/40 p-8 text-center flex flex-col items-center gap-4 max-w-xl mx-auto">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-error/10 text-light-error">
+              <span class="material-symbols-outlined text-[28px]" aria-hidden="true">error_outline</span>
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Unable to load merchant application</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Application APP-M-2041 could not be retrieved right now. Please retry to load the latest submission details.
+              </p>
+            </div>
+            <button id="retry-app-btn" type="button" class="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-lg">Retry</span>
+            </button>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL 1: APPROVE APPLICATION CONFIRMATION -->
+  <div id="approve-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="approve-modal-title">
+    <div data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="w-full max-w-lg rounded-lg bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
+      <header class="flex items-start justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h3 id="approve-modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Confirm Application Approval</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">This decision is recorded in the Admin Audit Log.</p>
+        </div>
+        <button type="button" data-close-modal="approve-modal" aria-label="Close approval dialog" class="w-9 h-9 inline-flex items-center justify-center rounded-full hover:bg-light-surface-container-low text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Business Name</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Noor Heritage Kitchen</span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Application Reference</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">APP-M-2041</span>
+        </div>
+      </div>
+
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+        Confirm that you have reviewed the applicant, business, outlet, and submitted documents and want to approve this merchant application.
+      </p>
+
+      <footer class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" data-close-modal="approve-modal" class="min-h-[44px] px-4 rounded bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button id="confirm-approve-btn" type="button" class="min-h-[44px] px-5 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Confirm Approval</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- MODAL 2: REJECT APPLICATION (REASON REQUIRED + CONFIRMATION) -->
+  <div id="reject-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-4" role="alertdialog" aria-modal="true" aria-labelledby="reject-modal-title">
+    <div data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" class="w-full max-w-lg rounded-lg bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
+      <header class="flex items-start justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h3 id="reject-modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Confirm Application Rejection</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">This decision is recorded in the Admin Audit Log.</p>
+        </div>
+        <button type="button" data-close-modal="reject-modal" aria-label="Close rejection dialog" class="w-9 h-9 inline-flex items-center justify-center rounded-full hover:bg-light-surface-container-low text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Business Name</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Noor Heritage Kitchen</span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Application Reference</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">APP-M-2041</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="rejection-reason-input" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Rejection Reason (Required)</label>
+        <textarea id="rejection-reason-input" rows="3" placeholder="Enter the specific reason for rejecting this merchant application..." class="w-full p-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+        <p id="rejection-reason-error" data-design-text-token="body-sm" class="hidden font-body text-body-sm text-light-error">
+          Please enter a rejection reason before confirming.
+        </p>
+      </div>
+
+      <footer class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" data-close-modal="reject-modal" class="min-h-[44px] px-4 rounded bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button id="confirm-reject-btn" type="button" class="min-h-[44px] px-5 rounded bg-light-error text-light-on-error font-label text-label-lg">
+          <span data-design-text-token="label-lg">Confirm Rejection</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- MODAL 3: DOCUMENT PREVIEW -->
+  <div id="doc-preview-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="doc-preview-title">
+    <div class="w-full max-w-xl rounded-lg bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
+      <header class="flex items-start justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h3 id="doc-preview-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Document Preview</h3>
+          <p id="doc-preview-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant"></p>
+        </div>
+        <button type="button" data-close-modal="doc-preview-modal" aria-label="Close document preview" class="w-9 h-9 inline-flex items-center justify-center rounded-full hover:bg-light-surface-container-low text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-8 text-center flex flex-col items-center gap-2">
+        <span class="material-symbols-outlined text-[36px] text-light-on-surface-variant" aria-hidden="true">description</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Illustrative document preview placeholder for submitted merchant file.
+        </p>
+      </div>
+      <footer class="flex items-center justify-end gap-3">
+        <button type="button" data-close-modal="doc-preview-modal" class="min-h-[40px] px-4 rounded bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+          <span data-design-text-token="label-sm">Close Preview</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('admin-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar-btn');
+      const closeBtn = document.getElementById('close-sidebar-btn');
+
+      function openSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      if (openBtn) openBtn.addEventListener('click', openSidebar);
+      if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeSidebar);
+
+      // Account menu toggle
+      const accountBtn = document.getElementById('account-menu-btn');
+      const accountDropdown = document.getElementById('account-menu-dropdown');
+      if (accountBtn && accountDropdown) {
+        accountBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isOpen = !accountDropdown.classList.contains('hidden');
+          accountDropdown.classList.toggle('hidden', isOpen);
+          accountBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+        document.addEventListener('click', function () {
+          accountDropdown.classList.add('hidden');
+          accountBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      // State Switcher
+      const viewApp = document.getElementById('view-application');
+      const viewLoading = document.getElementById('view-loading');
+      const viewError = document.getElementById('view-error');
+      const statusBadge = document.getElementById('header-status-badge');
+      const readonlyBanner = document.getElementById('readonly-decision-banner');
+      const readonlyIcon = document.getElementById('readonly-banner-icon');
+      const readonlyTitle = document.getElementById('readonly-banner-title');
+      const readonlyMeta = document.getElementById('readonly-banner-meta');
+      const readonlyReason = document.getElementById('readonly-banner-reason');
+      const decisionArea = document.getElementById('decision-area');
+      const stateButtons = document.querySelectorAll('.state-btn');
+
+      function applyState(state, customReason) {
+        viewApp.classList.toggle('hidden', state === 'loading' || state === 'error');
+        viewLoading.classList.toggle('hidden', state !== 'loading');
+        viewError.classList.toggle('hidden', state !== 'error');
+
+        stateButtons.forEach(function (btn) {
+          const isActive = btn.getAttribute('data-state-btn') === state;
+          btn.classList.toggle('bg-light-primary', isActive);
+          btn.classList.toggle('text-light-on-primary', isActive);
+          btn.classList.toggle('text-light-on-surface-variant', !isActive);
+        });
+
+        if (state === 'review') {
+          statusBadge.textContent = 'Under Review';
+          statusBadge.className = 'inline-flex items-center px-2.5 py-1 rounded-full bg-light-info text-light-on-info font-label text-label-sm';
+          readonlyBanner.classList.add('hidden');
+          decisionArea.classList.remove('hidden');
+        } else if (state === 'approved') {
+          statusBadge.textContent = 'Approved';
+          statusBadge.className = 'inline-flex items-center px-2.5 py-1 rounded-full bg-light-success text-light-on-success font-label text-label-sm';
+          readonlyBanner.className = 'rounded-md bg-light-surface border border-light-success/40 p-5 flex items-start gap-3.5';
+          readonlyIcon.textContent = 'check_circle';
+          readonlyIcon.className = 'material-symbols-outlined text-[24px] text-light-success shrink-0';
+          readonlyTitle.textContent = 'Application Approved (Read-Only)';
+          readonlyMeta.textContent = 'Recorded by Amina Rahman · 09 Dec 2026, 11:05 IST · Logged in Admin Audit Log.';
+          readonlyReason.classList.add('hidden');
+          decisionArea.classList.add('hidden');
+        } else if (state === 'rejected') {
+          statusBadge.textContent = 'Rejected';
+          statusBadge.className = 'inline-flex items-center px-2.5 py-1 rounded-full bg-light-error text-light-on-error font-label text-label-sm';
+          readonlyBanner.className = 'rounded-md bg-light-surface border border-light-error/40 p-5 flex items-start gap-3.5';
+          readonlyIcon.textContent = 'cancel';
+          readonlyIcon.className = 'material-symbols-outlined text-[24px] text-light-error shrink-0';
+          readonlyTitle.textContent = 'Application Rejected (Read-Only)';
+          readonlyMeta.textContent = 'Recorded by Amina Rahman · 09 Dec 2026, 11:05 IST · Logged in Admin Audit Log.';
+          readonlyReason.textContent = 'Rejection reason: ' + (customReason || 'Submitted FSSAI registration certificate number does not match business registration details.');
+          readonlyReason.classList.remove('hidden');
+          decisionArea.classList.add('hidden');
+        }
+      }
+
+      stateButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyState(btn.getAttribute('data-state-btn'));
+        });
+      });
+
+      const retryBtn = document.getElementById('retry-app-btn');
+      if (retryBtn) {
+        retryBtn.addEventListener('click', function () {
+          applyState('review');
+        });
+      }
+
+      // Modals
+      function openModal(id) {
+        const m = document.getElementById(id);
+        if (m) m.classList.remove('hidden');
+      }
+      function closeModal(id) {
+        const m = document.getElementById(id);
+        if (m) m.classList.add('hidden');
+      }
+
+      document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          closeModal(btn.getAttribute('data-close-modal'));
+        });
+      });
+
+      const openApproveBtn = document.getElementById('open-approve-modal-btn');
+      const confirmApproveBtn = document.getElementById('confirm-approve-btn');
+      if (openApproveBtn) openApproveBtn.addEventListener('click', function () { openModal('approve-modal'); });
+      if (confirmApproveBtn) {
+        confirmApproveBtn.addEventListener('click', function () {
+          closeModal('approve-modal');
+          applyState('approved');
+        });
+      }
+
+      const openRejectBtn = document.getElementById('open-reject-modal-btn');
+      const confirmRejectBtn = document.getElementById('confirm-reject-btn');
+      const reasonInput = document.getElementById('rejection-reason-input');
+      const reasonError = document.getElementById('rejection-reason-error');
+
+      if (openRejectBtn) {
+        openRejectBtn.addEventListener('click', function () {
+          if (reasonError) reasonError.classList.add('hidden');
+          openModal('reject-modal');
+        });
+      }
+      if (confirmRejectBtn) {
+        confirmRejectBtn.addEventListener('click', function () {
+          const reason = reasonInput ? reasonInput.value.trim() : '';
+          if (!reason) {
+            if (reasonError) reasonError.classList.remove('hidden');
+            if (reasonInput) reasonInput.focus();
+            return;
+          }
+          if (reasonError) reasonError.classList.add('hidden');
+          closeModal('reject-modal');
+          applyState('rejected', reason);
+        });
+      }
+
+      // Document Preview Modal
+      const docTitleEl = document.getElementById('doc-preview-title');
+      const docMetaEl = document.getElementById('doc-preview-meta');
+      document.querySelectorAll('.preview-doc-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (docTitleEl) docTitleEl.textContent = btn.getAttribute('data-doc-title') || 'Document Preview';
+          if (docMetaEl) docMetaEl.textContent = btn.getAttribute('data-doc-meta') || '';
+          openModal('doc-preview-modal');
+        });
+      });
+
+      // Destination preview notice for unbuilt sidebar items
+      const routeNotice = document.getElementById('route-notice');
+      const routeNoticeText = document.getElementById('route-notice-text');
+      const dismissNotice = document.getElementById('dismiss-route-notice');
+
+      document.querySelectorAll('.nav-item').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          const dest = el.getAttribute('data-nav-dest');
+          const label = el.getAttribute('data-nav-label');
+          if (dest) {
+            e.preventDefault();
+            if (routeNotice && routeNoticeText) {
+              routeNoticeText.textContent = 'Navigation target: ' + label + ' (' + dest + ') — only ADM-MER-002 is scoped in this task.';
+              routeNotice.classList.remove('hidden');
+            }
+            closeSidebar();
+          }
+        });
+      });
+
+      if (dismissNotice && routeNotice) {
+        dismissNotice.addEventListener('click', function () {
+          routeNotice.classList.add('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

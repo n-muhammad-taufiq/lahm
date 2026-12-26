@@ -1,0 +1,571 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm — Category Results</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin pt-2.5 pb-2">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../home/LahmHome.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Home" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+
+          <div class="flex flex-col min-w-0">
+            <h1 id="category-page-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface truncate">
+              Food
+            </h1>
+            <a href="../delivery-location/DeliveryLocation.html" aria-label="Change delivery location: 14 Gandhi Nagar, Adyar" class="inline-flex items-center gap-1 min-w-0 text-left rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[14px] text-light-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">14 Gandhi Nagar, Adyar</span>
+              <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant shrink-0" aria-hidden="true">expand_more</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Cart Access Point (Consistent with Home) -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open cart, 2 items" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_bag</span>
+          <span data-design-text-token="label-sm" class="absolute -top-0.5 -right-0.5 min-w-5 h-5 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Category Tabs: Food, Meat, Clothing -->
+    <nav aria-label="Marketplace categories" class="bg-light-surface border-b border-light-outline-variant px-page-margin">
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" role="tablist" aria-label="Categories" class="flex gap-6">
+        <button type="button" role="tab" data-category="Food" aria-selected="true" class="category-tab min-h-[44px] py-2.5 border-b-2 border-light-primary text-light-primary-hover font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span data-design-text-token="label-lg">Food</span>
+        </button>
+        <button type="button" role="tab" data-category="Meat" aria-selected="false" class="category-tab min-h-[44px] py-2.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span data-design-text-token="label-lg">Meat</span>
+        </button>
+        <button type="button" role="tab" data-category="Clothing" aria-selected="false" class="category-tab min-h-[44px] py-2.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span data-design-text-token="label-lg">Clothing</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-md px-page-margin py-4 pb-8">
+
+      <!-- Search & Supported Filters -->
+      <section aria-label="Search and filter outlets" class="flex flex-col gap-3">
+        <!-- COMPONENT: searchbar-standard -->
+        <form id="category-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full h-12 rounded-md bg-light-surface-container-low px-3.5 focus-within:ring-2 focus-within:ring-light-primary transition-shadow duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant mr-2.5 shrink-0" aria-hidden="true">search</span>
+          <input id="category-search-input" type="search" autocomplete="off" aria-label="Search outlets or items in category" placeholder="Search outlets or items in Food" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          <button id="clear-category-search" type="button" aria-label="Clear search" class="hidden items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container ml-1 shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </form>
+
+        <!-- Minimal Supported Filter Row -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2" role="group" aria-label="Filter outlets">
+            <button type="button" data-filter="all" aria-pressed="true" class="filter-chip inline-flex items-center min-h-[36px] px-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-sm">All outlets</span>
+            </button>
+            <button type="button" data-filter="open" aria-pressed="false" class="filter-chip inline-flex items-center min-h-[36px] px-3.5 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span data-design-text-token="label-sm">Open now</span>
+            </button>
+          </div>
+
+          <span id="outlet-count-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+            4 outlets
+          </span>
+        </div>
+      </section>
+
+      <!-- Calm Loading State (hidden by default; shown briefly on category switch) -->
+      <section id="outlets-loading-state" aria-live="polite" class="hidden py-10 flex flex-col items-center justify-center gap-2 text-center">
+        <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">progress_activity</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Checking outlets for 14 Gandhi Nagar, Adyar...
+        </p>
+      </section>
+
+      <!-- Empty State (hidden by default; shown when no outlets match) -->
+      <section id="outlets-empty-state" aria-live="polite" class="hidden py-10 px-4 rounded-md bg-light-surface-container-low flex flex-col items-center text-center gap-3">
+        <span class="material-symbols-outlined text-[28px] text-light-on-surface-variant" aria-hidden="true">storefront</span>
+        <div class="flex flex-col gap-1 max-w-xs">
+          <h2 data-design-text-token="title-md" class="font-label text-title-md text-light-on-surface">
+            No outlets available here right now
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            No outlets in this category currently match your search or deliver to 14 Gandhi Nagar, Adyar. You can switch categories or change your delivery location.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-1">
+          <a href="../delivery-location/DeliveryLocation.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-sm">Change delivery location</span>
+          </a>
+          <button id="reset-empty-filters-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-sm">Reset filters</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Outlet Listing -->
+      <section id="outlets-list-section" aria-label="Available outlets" class="flex flex-col gap-5">
+
+        <!-- Outlet 1 (Food - default visible) -->
+        <a href="#outlet-cedar-hearth" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="outlet-card group block w-full rounded-md bg-light-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <div class="w-full aspect-[16/9] rounded bg-light-surface-container-low overflow-hidden mb-2.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkf400qqzgjSm3TYEOLKIAeCGVY_Du5r2Z6u-sVdz695jbBNK3vS_YsgoIQG0N71tS8rWMYKnsDEx9GfaI2IMdQODumB0JLdIzmUjOlp68CMCcKQwoOF7VrTxoCE53V2vR6bmjBpyRnOXCcIrditWWEC7l-3k6w1tSFnyfZl2AlhvwO24ElXZsalrttiIaGovVH1LvdFeWfLmYJKFs1nyH7z9ckKgUgPkXLfF0A1CJGfRhisfhoR2G2mnFkvTSzQ" alt="Cedar and Hearth kitchen counter with fresh flatbreads" class="w-full h-full object-cover">
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                Cedar &amp; Hearth · Adyar
+              </h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-hover shrink-0">
+                Open now
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Food • Levantine grill &amp; flatbreads
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              20–30 min delivery
+            </p>
+          </div>
+        </a>
+
+        <!-- Outlet 2 (Food) -->
+        <a href="#outlet-al-marwa" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="outlet-card group block w-full rounded-md bg-light-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <div class="w-full aspect-[16/9] rounded bg-light-surface-container-low overflow-hidden mb-2.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCLyi7xZZNiKXdQO_BJ4XweoX9Fc_02KWbftGnbl7a3LZXAc65MgfbpKhr1MVTA6d-_o2Gsa_1K6_-a94Dw4iNu6qHbS4Y9jbm7zo5oqyIb7_4pAvI8LpqeIq2tzQjOxyQVX-asv0fLzLEtMmpObOiGiZdXmLkUXEIIKj5ZLBp6uhBAeAPdbvtzNF6-D6_khEsO6phug38it7EXTHw6Ju2cJc8BdEWmv_NDjiTRiO5fvdeT01BFsLTc9A" alt="Lamb Mandi with saffron rice and toasted almonds at Al-Marwa Kitchen" class="w-full h-full object-cover">
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                Al-Marwa Kitchen · Adyar
+              </h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-hover shrink-0">
+                Open now
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Food • Saffron mandi, rice platters &amp; grills
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              25–35 min delivery
+            </p>
+          </div>
+        </a>
+
+        <!-- Outlet 3 (Food) -->
+        <a href="#outlet-noor-bakery" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="outlet-card group block w-full rounded-md bg-light-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <div class="w-full aspect-[16/9] rounded bg-light-surface-container-low overflow-hidden mb-2.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvby4dDmcAeQXe__X64KZqFWn2jOIglD8szKDrmzlNmg9L_pq8vNgy5BLAJE9GGg10Qcdj4xVJT_YV4rJWsfRiLaxrT5fb1JAzqkAq4kuUq_jeyZAgfLBRYsY7x5lVTJQJiYXI-DEo7dpcxsBUajtEW1zbIolI0zk0uuNUZVoK9KqVom_5I_bPA9kyRV8zSRrmcRQGLROlm9_16FDvB7fin4vA5cfrUeCRH54obYJtmZnLwPxPtkqd_ZN5TyOo" alt="Noor Bakery display with warm pastries and kunafa" class="w-full h-full object-cover">
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                Noor Bakery · T. Nagar
+              </h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-hover shrink-0">
+                Open now
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Food • Artisanal kunafa, pastries &amp; breads
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              25–35 min delivery
+            </p>
+          </div>
+        </a>
+
+        <!-- Outlet 4 (Food - Closed) -->
+        <a href="#outlet-deccan-spice" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="outlet-card group block w-full rounded-md bg-light-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <div class="w-full aspect-[16/9] rounded bg-light-surface-container-low overflow-hidden mb-2.5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXMPEA0SIX4Tave12gHNkyuYaNoOeH5wDLZq1S-kZPBHuiSC22VEQxBzUus0pofIxDawety20Nk2dLahAIju-_zdhVtwHQH7I3Z_lDtk4h34SeDm6AVds78jVtUFZN3DFf4R9iKlFTCl2Pf6fFmFZ4PvQmaebv77HDIvsuoWdU06FryjUNVEuPSlTeJ4yJR-6Yw7QhBuFuz_Jjd2IcWqMRziK__PUIYu8AjZaXdc_MgcYqqRaIweZeFFQv2dui" alt="Herb Chicken Shawarma Wrap with tahini" class="w-full h-full object-cover">
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                Deccan Spice House · Mylapore
+              </h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant shrink-0">
+                Closed
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Food • Biryani, wraps &amp; slow-cooked curries
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Opens at 11:00 AM
+            </p>
+          </div>
+        </a>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script data-stitch-original-script="66bb6b16567dab1a===../../images/merchant_cedar_hearth.jpg|||24b5df019963fdc8===../../images/food_lamb_mandi.jpg|||7b54a6998ac2f980===../../images/merchant_noor_bakery.jpg|||cd71998baef4c35e===../../images/food_chicken_shawarma.jpg|||d85c90d2c60f3e20===../../images/merchant_al_barakah.jpg|||6dbb3abcd13434c4===../../images/meat_butcher_box.jpg|||a9b65e55ca75b41f===../../images/merchant_safa_atelier.jpg|||9634a19f9ce6fbab===../../images/clothing_woven_hijab.jpg|||ac707d0688f8d513===../../images/clothing_linen_abaya.jpg">
+    (function () {
+      const outletsByCategory = {
+        Food: [
+          {
+            name: 'Cedar & Hearth · Adyar',
+            description: 'Food • Levantine grill & flatbreads',
+            delivery: '20–30 min delivery',
+            open: true,
+            statusText: 'Open now',
+            img: 'https://lh3.googleusercontent.com/aida/ALJJyrAkf400qqzgjSm3TYEOLKIAeCGVY_Du5r2Z6u-sVdz695jbBNK3vS_YsgoIQG0N71tS8rWMYKnsDEx9GfaI2IMdQODumB0JLdIzmUjOlp68CMCcKQwoOF7VrTxoCE53V2vR6bmjBpyRnOXCcIrditWWEC7l-3k6w1tSFnyfZl2AlhvwO24ElXZsalrttiIaGovVH1LvdFeWfLmYJKFs1nyH7z9ckKgUgPkXLfF0A1CJGfRhisfhoR2G2mnFkvTSzQ',
+            alt: 'Cedar and Hearth kitchen counter with fresh flatbreads'
+          },
+          {
+            name: 'Al-Marwa Kitchen · Adyar',
+            description: 'Food • Saffron mandi, rice platters & grills',
+            delivery: '25–35 min delivery',
+            open: true,
+            statusText: 'Open now',
+            img: 'https://lh3.googleusercontent.com/aida/ALJJyrCLyi7xZZNiKXdQO_BJ4XweoX9Fc_02KWbftGnbl7a3LZXAc65MgfbpKhr1MVTA6d-_o2Gsa_1K6_-a94Dw4iNu6qHbS4Y9jbm7zo5oqyIb7_4pAvI8LpqeIq2tzQjOxyQVX-asv0fLzLEtMmpObOiGiZdXmLkUXEIIKj5ZLBp6uhBAeAPdbvtzNF6-D6_khEsO6phug38it7EXTHw6Ju2cJc8BdEWmv_NDjiTRiO5fvdeT01BFsLTc9A',
+            alt: 'Lamb Mandi with saffron rice and toasted almonds at Al-Marwa Kitchen'
+          },
+          {
+            name: 'Noor Bakery · T. Nagar',
+            description: 'Food • Artisanal kunafa, pastries & breads',
+            delivery: '25–35 min delivery',
+            open: true,
+            statusText: 'Open now',
+            img: 'https://lh3.googleusercontent.com/aida/ALJJyrAvby4dDmcAeQXe__X64KZqFWn2jOIglD8szKDrmzlNmg9L_pq8vNgy5BLAJE9GGg10Qcdj4xVJT_YV4rJWsfRiLaxrT5fb1JAzqkAq4kuUq_jeyZAgfLBRYsY7x5lVTJQJiYXI-DEo7dpcxsBUajtEW1zbIolI0zk0uuNUZVoK9KqVom_5I_bPA9kyRV8zSRrmcRQGLROlm9_16FDvB7fin4vA5cfrUeCRH54obYJtmZnLwPxPtkqd_ZN5TyOo',
+            alt: 'Noor Bakery display with warm pastries and kunafa'
+          },
+          {
+            name: 'Deccan Spice House · Mylapore',
+            description: 'Food • Biryani, wraps & slow-cooked curries',
+            delivery: 'Opens at 11:00 AM',
+            open: false,
+            statusText: 'Closed',
+            img: 'https://lh3.googleusercontent.com/aida/ALJJyrDXMPEA0SIX4Tave12gHNkyuYaNoOeH5wDLZq1S-kZPBHuiSC22VEQxBzUus0pofIxDawety20Nk2dLahAIju-_zdhVtwHQH7I3Z_lDtk4h34SeDm6AVds78jVtUFZN3DFf4R9iKlFTCl2Pf6fFmFZ4PvQmaebv77HDIvsuoWdU06FryjUNVEuPSlTeJ4yJR-6Yw7QhBuFuz_Jjd2IcWqMRziK__PUIYu8AjZaXdc_MgcYqqRaIweZeFFQv2dui',
+            alt: 'Herb Chicken Shawarma Wrap with tahini'
+          }
+        ],
+        Meat: [
+          {
+            name: 'Al-Barakah Butcher · Mylapore',
+            description: 'Meat • Fresh halal cuts & marinades',
+            delivery: 'Same-day delivery',
+            open: true,
+            statusText: 'Open now',
+            img: 'https://lh3.googleusercontent.com/aida/ALJJyrAJOgMEJeoGSq7PPOGyOa1JS6l6vRdefdJLjZHb82kIZmv0xCbn4k_ke5FF3gmOnq-Q1dmQW8MtxlqVRAkKBEU4VLuhx6mH-3iZ-n-K5UlZcGtz67_4-UBitBd2CBoz9rui86oyhxMvCZ61RqBP98PEY0r3OD9O5LhtCOL-pA9vQozrJdMy9LodSlBfYwtxqrS40AvVXwEsYxwolXuJbCKI7JexRlXX8JgSxBsVKQtLkBGMYXX9PvX8KXEdJTI',
+            alt: 'Al-Barakah Butcher counter with wrapped parchment parcels and spice jars'
+          },
+          {
+            name: 'Crescent Culinary Cuts · Adyar',
+            description: 'Meat • Prepared halal butcher boxes & herb packs',
+            delivery: 'Same-day delivery',
+            open: true,
+            statusText: 'Open now',
+            img: 'https://lh3.googleusercontent.com/aida/ALJJyrAnQRrKZWrYVk0B1CqW8ulAlMgqwgHfLoqywj55H2uhhaGfsISxIpN4hjfNLcZeSNFGSWJ62hcoCIYds7yjyHHmpk2mVxeTUGiPWKvgtYPpdGy7jklwM9-IWFUdNcIdlF0h-k3BWvnWX2eBb1RVqaiQa2jj21Ssh8Qj8_hh2b5ILMRxiQA_7Gu7NANO6GFRvnMi5GTRz4On_0kMc0pOqDXbP2sH0JW62ZGN6W8uCwPzilLLab7PDOPwCiE',
+            alt: 'Wrapped halal butcher parcel with rosemary and twine'
+          }
+        ],
+        Clothing: [
+          {
+            name: 'Safa Atelier · Anna Nagar',
+            description: 'Clothing • Linen abayas & scarves',
+            delivery: 'Next-day delivery',
+            open: true,
+            statusText: 'Open now',
+            img: 'https://lh3.googleusercontent.com/aida/ALJJyrB1tnnrawW9Bwkl-7WsnTrJKawy24q8r6z3gxK-33K6i0fHDY6N5a65yNVRqRM7KKGhyj-lja23_B9uOdOpVhb30lGHRMWQ_IO7zX2lztYTofMLqWw1TdP47swaK26gLIHVAXKQlD1LcxSaFmDo0AgWmW7oI1a8CDQq93LWm5JpToRvyU6Sjhv5JEHx3nsSTmDKTvsqgsLNVAFvELwc3jjuIhHTgWQdhT4Dbd-_YMuqfrdxI4HMIUNKpsNp7MbNfw',
+            alt: 'Safa Atelier modest clothing boutique with linen garments'
+          },
+          {
+            name: 'Hayaa Loom · Nungambakkam',
+            description: 'Clothing • Modal scarves, hijabs & breathable weaves',
+            delivery: 'Next-day delivery',
+            open: true,
+            statusText: 'Open now',
+            img: 'https://lh3.googleusercontent.com/aida/ALJJyrDqVf0O1v_O3zNSvLImdQo0_4bsyBhGGYSr7Alo-dZ784jTObmted1venCmejSDugC6kt2-tZiKVve46JZyVsNVTR1HkHNnIgwZcSwfEEtdrIuIHy2aNPnMx8Hs-cQLZtnMx_MHsnfQojWZc2CJWUklCbe21g0R-BddeOXTexgo2qMOlzfbDELWP3zK7e_3QlGmAjW4HyB796r6_MAEEsppFIHYgk0mUujBbrsDZ-HxC1W7un41ngtllIeK1Uk',
+            alt: 'Woven modal scarf in warm neutral tones'
+          },
+          {
+            name: 'Noora Modest Studio · Adyar',
+            description: 'Clothing • Tailored everyday modest wear',
+            delivery: 'Opens at 10:00 AM',
+            open: false,
+            statusText: 'Closed',
+            img: 'https://lh3.googleusercontent.com/aida/ALJJyrCNC6P60fzL9ptBVovEGrmsBWm6t3kSRSus3tGB0aMAIH4FkeWUxupKUUaMzV9xMgiR3siD1sYpjMPYkwxvT9vovmD4t665jp_c46FLbkp013_mCL3Gv4i_-KzIFMmKzfCA5QeEMCO5mDWS7ZqoBJDAu0qkfpRl2draOiKrPpVZvKI6DsBB_IVp_j2xlPgW72zMprGUWBJLS-yczxEieLjqgglttAm4l3N8fuOT1PG2wn2_xOXJ4I10-Mdfb-o',
+            alt: 'Tailored ivory linen abaya on oak hanger'
+          }
+        ]
+      };
+
+      let activeCategory = 'Food';
+      let activeFilter = 'all';
+      let searchQuery = '';
+
+      const pageTitle = document.getElementById('category-page-title');
+      const searchInput = document.getElementById('category-search-input');
+      const clearSearchBtn = document.getElementById('clear-category-search');
+      const countLabel = document.getElementById('outlet-count-label');
+      const listSection = document.getElementById('outlets-list-section');
+      const emptyState = document.getElementById('outlets-empty-state');
+      const loadingState = document.getElementById('outlets-loading-state');
+      const resetEmptyBtn = document.getElementById('reset-empty-filters-btn');
+      const categoryTabs = document.querySelectorAll('.category-tab');
+      const filterChips = document.querySelectorAll('.filter-chip');
+
+      function renderOutlets() {
+        const items = outletsByCategory[activeCategory] || [];
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = items.filter(function (outlet) {
+          const matchesFilter = activeFilter === 'all' || outlet.open;
+          const matchesQuery =
+            !q ||
+            outlet.name.toLowerCase().includes(q) ||
+            outlet.description.toLowerCase().includes(q);
+          return matchesFilter && matchesQuery;
+        });
+
+        countLabel.textContent = filtered.length === 1 ? '1 outlet' : filtered.length + ' outlets';
+
+        if (filtered.length === 0) {
+          listSection.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        listSection.classList.remove('hidden');
+
+        listSection.innerHTML = filtered
+          .map(function (outlet) {
+            const statusColor = outlet.open ? 'text-light-primary-hover' : 'text-light-on-surface-variant';
+            return (
+              '<a href="#outlet" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" ' +
+              'class="outlet-card group block w-full rounded-md bg-light-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">' +
+              '<div class="w-full aspect-[16/9] rounded bg-light-surface-container-low overflow-hidden mb-2.5">' +
+              '<img src="' + outlet.img + '" alt="' + outlet.alt + '" class="w-full h-full object-cover" />' +
+              '</div>' +
+              '<div class="flex flex-col gap-0.5">' +
+              '<div class="flex items-baseline justify-between gap-2">' +
+              '<h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">' + outlet.name + '</h2>' +
+              '<span data-design-text-token="label-sm" class="font-label text-label-sm ' + statusColor + ' shrink-0">' + outlet.statusText + '</span>' +
+              '</div>' +
+              '<p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">' + outlet.description + '</p>' +
+              '<p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">' + outlet.delivery + '</p>' +
+              '</div>' +
+              '</a>'
+            );
+          })
+          .join('');
+      }
+
+      categoryTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeCategory = tab.getAttribute('data-category');
+          pageTitle.textContent = activeCategory;
+          searchInput.placeholder = 'Search outlets or items in ' + activeCategory;
+
+          categoryTabs.forEach(function (t) {
+            const isSelected = t === tab;
+            t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            t.classList.toggle('border-light-primary', isSelected);
+            t.classList.toggle('text-light-primary-hover', isSelected);
+            t.classList.toggle('border-transparent', !isSelected);
+            t.classList.toggle('text-light-on-surface-variant', !isSelected);
+          });
+
+          listSection.classList.add('hidden');
+          emptyState.classList.add('hidden');
+          loadingState.classList.remove('hidden');
+
+          setTimeout(function () {
+            loadingState.classList.add('hidden');
+            renderOutlets();
+          }, 220);
+        });
+      });
+
+      filterChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeFilter = chip.getAttribute('data-filter');
+          filterChips.forEach(function (c) {
+            const isPressed = c === chip;
+            c.setAttribute('aria-pressed', isPressed ? 'true' : 'false');
+            c.classList.toggle('bg-light-primary', isPressed);
+            c.classList.toggle('text-light-on-primary', isPressed);
+            c.classList.toggle('bg-light-surface-container-low', !isPressed);
+            c.classList.toggle('text-light-on-surface', !isPressed);
+          });
+          renderOutlets();
+        });
+      });
+
+      searchInput.addEventListener('input', function () {
+        searchQuery = searchInput.value;
+        if (searchQuery.length > 0) {
+          clearSearchBtn.classList.remove('hidden');
+          clearSearchBtn.classList.add('inline-flex');
+        } else {
+          clearSearchBtn.classList.add('hidden');
+          clearSearchBtn.classList.remove('inline-flex');
+        }
+        renderOutlets();
+      });
+
+      clearSearchBtn.addEventListener('click', function () {
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        clearSearchBtn.classList.remove('inline-flex');
+        renderOutlets();
+        searchInput.focus();
+      });
+
+      resetEmptyBtn.addEventListener('click', function () {
+        searchQuery = '';
+        searchInput.value = '';
+        activeFilter = 'all';
+        clearSearchBtn.classList.add('hidden');
+        filterChips.forEach(function (c) {
+          const isAll = c.getAttribute('data-filter') === 'all';
+          c.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+          c.classList.toggle('bg-light-primary', isAll);
+          c.classList.toggle('text-light-on-primary', isAll);
+          c.classList.toggle('bg-light-surface-container-low', !isAll);
+          c.classList.toggle('text-light-on-surface', !isAll);
+        });
+        renderOutlets();
+      });
+    })();
+  </script>
+
+
+</body></html>

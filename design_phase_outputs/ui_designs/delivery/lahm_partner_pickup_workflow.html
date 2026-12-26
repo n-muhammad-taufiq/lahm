@@ -1,0 +1,471 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Partner — Pickup Workflow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Header & Task Context -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-2.5">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../delivery-task/DeliveryTask.html" aria-label="Back to Active Delivery Details" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface truncate">
+              Pickup
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">
+              Order #LM-1048 • Food
+            </p>
+          </div>
+        </div>
+
+        <span id="pickup-status-pill" class="shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-primary font-label text-label-sm text-light-primary-hover">
+          Accepted
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-5 px-page-margin py-4 pb-6">
+
+      <!-- Action Rejected / Stale Status Banner -->
+      <div id="pickup-stale-banner" class="hidden p-3.5 rounded-md bg-light-surface-container-low border border-light-error flex items-start justify-between gap-2.5" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">sync_problem</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Task status changed
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              This action could not be completed because the delivery state was updated. Refresh to sync.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="hideErrorBanners()" class="shrink-0 min-h-9 px-3 rounded bg-light-primary text-light-on-primary font-label text-label-sm">
+          Sync
+        </button>
+      </div>
+
+      <!-- Network / API Failure Banner -->
+      <div id="pickup-error-banner" class="hidden p-3.5 rounded-md bg-light-surface-container-low border border-light-error flex items-start justify-between gap-2.5" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">cloud_off</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Connection error
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Could not reach the server. Check your connection and retry.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="hideErrorBanners()" class="shrink-0 min-h-9 px-3 rounded bg-light-primary text-light-on-primary font-label text-label-sm">
+          Retry
+        </button>
+      </div>
+
+      <!-- Task Cancelled / Updated by Admin State -->
+      <section id="pickup-admin-changed" class="hidden p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px] text-light-error" aria-hidden="true">info</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Delivery updated by Admin
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            This delivery was cancelled or transferred by Lahm Admin. Return to the dashboard for your current status.
+          </p>
+        </div>
+        <a href="../delivery-dashboard/DeliveryDashboard.html" class="w-full min-h-11 px-5 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center transition-colors">
+          Back to Dashboard
+        </a>
+      </section>
+
+      <!-- No Active Delivery State -->
+      <section id="pickup-empty" class="hidden p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px] text-light-on-surface-variant" aria-hidden="true">local_shipping</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            No active delivery
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            You do not have an active pickup task right now.
+          </p>
+        </div>
+        <a href="../delivery-dashboard/DeliveryDashboard.html" class="w-full min-h-11 px-5 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center transition-colors">
+          Back to Dashboard
+        </a>
+      </section>
+
+      <!-- Active Pickup Content -->
+      <div id="pickup-active-content" class="flex flex-col gap-5">
+
+        <!-- 3. Arrival Confirmed Status (Shown after arrival) -->
+        <section id="arrival-confirmed-card" class="hidden p-3.5 rounded-md bg-light-surface-container-low border border-light-primary flex items-start gap-2.5" role="status">
+          <span class="material-symbols-outlined text-[20px] text-light-primary-hover shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Arrival recorded at outlet
+            </span>
+            <p id="arrival-timestamp-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Confirmed by server at 1:11 PM
+            </p>
+          </div>
+        </section>
+
+        <!-- 5. Post-Pickup Completed Banner (Shown after pickup) -->
+        <section id="pickup-completed-card" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-primary flex flex-col gap-2" role="status">
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[22px] text-light-primary-hover shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">task_alt</span>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                Pickup completed
+              </h2>
+              <p id="pickup-timestamp-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Confirmed by server at 1:14 PM
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Outlet Information -->
+        <section class="flex flex-col gap-2" aria-label="Pickup outlet information">
+          <div class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Pickup Outlet
+            </h2>
+            <a href="tel:+914424418820" class="min-h-9 px-3 rounded bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-primary-hover font-label text-label-sm inline-flex items-center gap-1.5 transition-colors">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">call</span>
+              <span>Call outlet</span>
+            </a>
+          </div>
+
+          <div class="rounded-md bg-light-surface border border-light-outline-variant overflow-hidden">
+            <!-- Compact Map Preview -->
+            <div class="relative h-28 bg-light-surface-container-low border-b border-light-outline-variant overflow-hidden">
+              <svg viewBox="0 0 390 112" class="w-full h-full object-cover select-none" aria-hidden="true">
+                <rect width="390" height="112" fill="#F7F7F5"></rect>
+                <path d="M0 45 L390 60 M130 0 L145 112 M270 0 L260 112" stroke="#FFFFFF" stroke-width="8" fill="none"></path>
+                <path d="M0 45 L390 60 M130 0 L145 112 M270 0 L260 112" stroke="#D9DEDA" stroke-width="1" fill="none"></path>
+                <circle cx="195" cy="52" r="7" fill="#07866F"></circle>
+                <circle cx="195" cy="52" r="14" stroke="#07866F" stroke-width="2" fill="none" opacity="0.3"></circle>
+              </svg>
+              <a href="../delivery-route/DeliveryRoute.html" class="absolute right-3 bottom-2.5 min-h-9 px-3 rounded-md bg-light-surface border border-light-outline-variant hover:bg-light-surface-container text-light-primary-hover font-label text-label-sm inline-flex items-center gap-1.5 transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">directions</span>
+                <span>Open Route &amp; Navigation</span>
+              </a>
+            </div>
+
+            <div class="p-4 flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-light-primary-hover shrink-0" aria-hidden="true">storefront</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                  Cedar &amp; Hearth · Adyar
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                14, 2nd Main Road, Gandhi Nagar, Adyar, Chennai 600020
+              </p>
+              <div class="pt-2 border-t border-light-outline-variant flex items-start gap-2">
+                <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">info</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">
+                  Counter pickup — mention Order #LM-1048
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Order Reference & Pickup Details (Shown after arrival) -->
+        <section id="pickup-order-details" class="hidden flex flex-col gap-2" aria-label="Order pickup details">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Order to Collect
+          </h2>
+          <div class="rounded-md bg-light-surface border border-light-outline-variant divide-y divide-light-outline-variant">
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Order reference</span>
+              <span class="font-mono text-mono-md text-light-on-surface">#LM-1048</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Category</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Food</span>
+            </div>
+            <div class="p-3.5 flex flex-col gap-1">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Order summary</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+                1× Lamb Mandi, 2× Chicken Shawarma Plate
+              </span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- Action Footer -->
+    <footer id="pickup-footer" class="sticky bottom-0 z-20 bg-light-surface border-t border-light-outline-variant px-page-margin py-3">
+
+      <!-- Stage 1: Before Arrival -->
+      <div id="footer-before-arrival" class="flex flex-col gap-2">
+        <p class="font-body text-[12px] text-light-on-surface-variant text-center">
+          Records your arrival at Cedar &amp; Hearth · Adyar.
+        </p>
+        <button id="arrived-btn" type="button" class="w-full min-h-12 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">where_to_vote</span>
+          <span id="arrived-btn-label">I&#39;ve arrived</span>
+        </button>
+      </div>
+
+      <!-- Stage 2: After Arrival (Confirm Pickup) -->
+      <div id="footer-confirm-pickup" class="hidden flex flex-col gap-2">
+        <button id="confirm-pickup-btn" type="button" class="w-full min-h-12 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span>Confirm pickup</span>
+        </button>
+      </div>
+
+      <!-- Stage 2b: Concise Confirmation Step -->
+      <div id="footer-pickup-modal" class="hidden flex flex-col gap-3">
+        <div class="flex flex-col gap-0.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+            Confirm order #LM-1048 collected?
+          </span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Confirm only after you have received the order from Cedar &amp; Hearth · Adyar.
+          </span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button id="cancel-pickup-confirm" type="button" class="flex-1 min-h-11 px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-lg transition-colors">
+            Cancel
+          </button>
+          <button id="submit-pickup-btn" type="button" class="flex-[1.5] min-h-11 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg transition-colors">
+            Yes, confirm pickup
+          </button>
+        </div>
+      </div>
+
+      <!-- Stage 3: Post-Pickup -->
+      <div id="footer-post-pickup" class="hidden flex flex-col gap-2">
+        <a href="../delivery-route/DeliveryRoute.html" class="w-full min-h-12 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions</span>
+          <span>Continue to customer</span>
+        </a>
+        <a href="../delivery-task/DeliveryTask.html" class="w-full min-h-11 px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-sm inline-flex items-center justify-center transition-colors">
+          Back to Active Delivery
+        </a>
+      </div>
+
+    </footer>
+
+  </div>
+
+  <script>
+    const statusPill = document.getElementById('pickup-status-pill');
+    const arrivalCard = document.getElementById('arrival-confirmed-card');
+    const pickupCompletedCard = document.getElementById('pickup-completed-card');
+    const pickupOrderDetails = document.getElementById('pickup-order-details');
+
+    const footerBeforeArrival = document.getElementById('footer-before-arrival');
+    const footerConfirmPickup = document.getElementById('footer-confirm-pickup');
+    const footerPickupModal = document.getElementById('footer-pickup-modal');
+    const footerPostPickup = document.getElementById('footer-post-pickup');
+
+    const arrivedBtn = document.getElementById('arrived-btn');
+    const arrivedLabel = document.getElementById('arrived-btn-label');
+    const confirmPickupBtn = document.getElementById('confirm-pickup-btn');
+    const cancelPickupConfirm = document.getElementById('cancel-pickup-confirm');
+    const submitPickupBtn = document.getElementById('submit-pickup-btn');
+
+    const staleBanner = document.getElementById('pickup-stale-banner');
+    const errorBanner = document.getElementById('pickup-error-banner');
+
+    let isSubmitting = false;
+
+    arrivedBtn.addEventListener('click', () => {
+      if (isSubmitting) return;
+      isSubmitting = true;
+      arrivedBtn.disabled = true;
+      arrivedBtn.classList.remove('bg-light-primary', 'hover:bg-light-primary-hover', 'text-light-on-primary');
+      arrivedBtn.classList.add('bg-light-surface-container-high', 'text-light-on-surface-variant');
+      arrivedLabel.textContent = 'Recording arrival...';
+
+      setTimeout(() => {
+        isSubmitting = false;
+        statusPill.textContent = 'Arrived at outlet';
+        arrivalCard.classList.remove('hidden');
+        pickupOrderDetails.classList.remove('hidden');
+        footerBeforeArrival.classList.add('hidden');
+        footerConfirmPickup.classList.remove('hidden');
+      }, 250);
+    });
+
+    confirmPickupBtn.addEventListener('click', () => {
+      footerConfirmPickup.classList.add('hidden');
+      footerPickupModal.classList.remove('hidden');
+    });
+
+    cancelPickupConfirm.addEventListener('click', () => {
+      if (isSubmitting) return;
+      footerPickupModal.classList.add('hidden');
+      footerConfirmPickup.classList.remove('hidden');
+    });
+
+    submitPickupBtn.addEventListener('click', () => {
+      if (isSubmitting) return;
+      isSubmitting = true;
+      submitPickupBtn.disabled = true;
+      cancelPickupConfirm.disabled = true;
+      submitPickupBtn.classList.remove('bg-light-primary', 'hover:bg-light-primary-hover', 'text-light-on-primary');
+      submitPickupBtn.classList.add('bg-light-surface-container-high', 'text-light-on-surface-variant');
+      submitPickupBtn.textContent = 'Confirming...';
+
+      setTimeout(() => {
+        isSubmitting = false;
+        statusPill.textContent = 'Picked up';
+        arrivalCard.classList.add('hidden');
+        pickupCompletedCard.classList.remove('hidden');
+        footerPickupModal.classList.add('hidden');
+        footerPostPickup.classList.remove('hidden');
+      }, 250);
+    });
+
+    function hideErrorBanners() {
+      staleBanner.classList.add('hidden');
+      errorBanner.classList.add('hidden');
+    }
+  </script>
+
+
+</body></html>

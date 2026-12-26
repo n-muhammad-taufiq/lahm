@@ -1,0 +1,525 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Partner — Return to Outlet</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Header & Return Context -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-3">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../delivery-task/DeliveryTask.html" aria-label="Back to Active Delivery Details" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+              Return to Outlet
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Order #LM-1048 • Admin-authorized
+            </p>
+          </div>
+        </div>
+
+        <span id="return-status-pill" data-design-text-token="label-sm" class="shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-primary font-label text-label-sm text-light-primary-hover">
+          Authorized
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-5 px-page-margin py-4 pb-6">
+
+      <!-- 8. Task State Changed Banner -->
+      <div id="return-stale-banner" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex items-start justify-between gap-3" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">sync_problem</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Return status changed
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              This action could not be completed because the return task was updated on the server.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="setReturnState(&#39;authorized&#39;)" class="shrink-0 min-h-9 px-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors">
+          Sync
+        </button>
+      </div>
+
+      <!-- 9. Network / API Failure Banner -->
+      <div id="return-error-banner" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex items-start justify-between gap-3" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">cloud_off</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Connection error
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Could not update the return journey. Check your connection and retry.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="setReturnState(&#39;authorized&#39;)" class="shrink-0 min-h-9 px-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors">
+          Retry
+        </button>
+      </div>
+
+      <!-- 7. Return Instruction Changed / Revoked by Admin -->
+      <section id="return-revoked-card" class="hidden p-6 rounded-md bg-light-surface-container-low border border-light-error flex flex-col items-center text-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-light-surface border border-light-error flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px] text-light-error" aria-hidden="true">info</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Return instruction updated by Admin
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            Lahm Admin revoked or modified this return instruction. Check Active Delivery Details or your dashboard for current instructions.
+          </p>
+        </div>
+        <a href="../delivery-dashboard/DeliveryDashboard.html" class="w-full min-h-11 px-5 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center transition-colors">
+          Back to Dashboard
+        </a>
+      </section>
+
+      <!-- 10. No Active Return Task -->
+      <section id="return-empty-card" class="hidden p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px] text-light-on-surface-variant" aria-hidden="true">assignment_return</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            No active return task
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            Return journeys are only available when Lahm Admin explicitly authorizes a return.
+          </p>
+        </div>
+        <a href="../delivery-dashboard/DeliveryDashboard.html" class="w-full min-h-11 px-5 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center transition-colors">
+          Back to Dashboard
+        </a>
+      </section>
+
+      <!-- 5. Completed Return Banner (State 6) -->
+      <section id="return-completed-card" class="hidden p-5 rounded-md bg-light-surface-container-low border border-light-primary flex flex-col gap-4" role="status">
+        <div class="flex items-start gap-3">
+          <div class="w-11 h-11 rounded-full bg-light-surface border border-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px] text-light-primary-hover" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">task_alt</span>
+          </div>
+          <div class="flex flex-col gap-1 min-w-0">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Return completed
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Merchant receipt confirmed by Cedar &amp; Hearth · Adyar. This return task is closed.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded bg-light-surface border border-light-outline-variant divide-y divide-light-outline-variant">
+          <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Order reference</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">#LM-1048</span>
+          </div>
+          <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Confirmed at</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">1:48 PM</span>
+          </div>
+        </div>
+
+        <a href="../delivery-dashboard/DeliveryDashboard.html" class="w-full min-h-12 px-5 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center transition-colors">
+          Back to Dashboard
+        </a>
+      </section>
+
+      <!-- Active Return Journey Content -->
+      <div id="return-active-content" class="flex flex-col gap-5">
+
+        <!-- 4. Merchant Receipt Pending Notice (States 4 & 5) -->
+        <section id="return-receipt-pending-card" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-primary flex items-start gap-3" role="status">
+          <span class="material-symbols-outlined text-[20px] text-light-primary-hover shrink-0 mt-0.5" aria-hidden="true">hourglass_top</span>
+          <div class="flex flex-col gap-1 min-w-0">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Merchant receipt confirmation pending
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Hand over Order #LM-1048 at the outlet counter. The return completes only after the merchant confirms receipt on their app.
+            </p>
+          </div>
+        </section>
+
+        <!-- 2. Return Destination & Map Preview -->
+        <section class="flex flex-col gap-2" aria-label="Return destination">
+          <div class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Return Destination
+            </h2>
+            <a href="tel:+914424418820" class="min-h-9 px-3 rounded bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-primary-hover font-label text-label-sm inline-flex items-center gap-1.5 transition-colors">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">call</span>
+              <span>Call outlet</span>
+            </a>
+          </div>
+
+          <div class="rounded-md bg-light-surface border border-light-outline-variant overflow-hidden">
+            <!-- Map Preview: Partner -> Original Outlet -->
+            <div class="relative h-28 bg-light-surface-container-low border-b border-light-outline-variant overflow-hidden">
+              <svg viewBox="0 0 390 112" class="w-full h-full object-cover select-none" aria-hidden="true">
+                <rect width="390" height="112" fill="#F7F7F5"></rect>
+                <path d="M0 40 L390 62 M110 0 L125 112 M270 0 L260 112" stroke="#FFFFFF" stroke-width="8" fill="none"></path>
+                <path d="M0 40 L390 62 M110 0 L125 112 M270 0 L260 112" stroke="#D9DEDA" stroke-width="1" fill="none"></path>
+                <path d="M96 76 C140 70, 175 46, 226 42" stroke="#07866F" stroke-width="3" stroke-dasharray="5 4" fill="none"></path>
+                <circle cx="96" cy="76" r="5" fill="#252B28"></circle>
+                <circle cx="226" cy="42" r="7" fill="#07866F"></circle>
+                <circle cx="226" cy="42" r="13" stroke="#07866F" stroke-width="2" fill="none" opacity="0.3"></circle>
+              </svg>
+              <a href="../delivery-route/DeliveryRoute.html" class="absolute right-3 bottom-2.5 min-h-9 px-3 rounded-md bg-light-surface border border-light-outline-variant hover:bg-light-surface-container text-light-primary-hover font-label text-label-sm inline-flex items-center gap-1.5 transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">directions</span>
+                <span>Open Route &amp; Navigation</span>
+              </a>
+            </div>
+
+            <div class="p-4 flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-light-primary-hover shrink-0" aria-hidden="true">storefront</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                  Cedar &amp; Hearth · Adyar
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                14, 2nd Main Road, Gandhi Nagar, Adyar, Chennai 600020
+              </p>
+              <div class="pt-2 border-t border-light-outline-variant flex items-start gap-2">
+                <span class="material-symbols-outlined text-[16px] text-light-primary-hover shrink-0 mt-0.5" aria-hidden="true">admin_panel_settings</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface text-pretty">
+                  Admin instruction: Return sealed Order #LM-1048 to the original pickup counter.
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Return Journey Status (Backend-Confirmed Progression) -->
+        <section class="flex flex-col gap-2" aria-label="Return journey progression">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Return Progress
+          </h2>
+
+          <div class="p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+            <!-- Step 1 -->
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px] text-light-primary-hover shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Return authorized by Admin</span>
+            </div>
+            <!-- Step 2 -->
+            <div class="flex items-center gap-3">
+              <span id="step-2-icon" class="material-symbols-outlined text-[18px] text-light-primary-hover shrink-0" aria-hidden="true">radio_button_checked</span>
+              <span id="step-2-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Travelling to original outlet</span>
+            </div>
+            <!-- Step 3 -->
+            <div class="flex items-center gap-3">
+              <span id="step-3-icon" class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0" aria-hidden="true">radio_button_unchecked</span>
+              <span id="step-3-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Arrived at outlet</span>
+            </div>
+            <!-- Step 4 -->
+            <div class="flex items-center gap-3">
+              <span id="step-4-icon" class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0" aria-hidden="true">radio_button_unchecked</span>
+              <span id="step-4-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Merchant receipt confirmation pending</span>
+            </div>
+            <!-- Step 5 -->
+            <div class="flex items-center gap-3">
+              <span id="step-5-icon" class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0" aria-hidden="true">radio_button_unchecked</span>
+              <span id="step-5-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Return received and confirmed</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- Action Footer -->
+    <footer id="return-footer" class="sticky bottom-0 z-20 bg-light-surface border-t border-light-outline-variant px-page-margin py-3">
+
+      <!-- States 1 & 2: Authorized / Travelling -> Record Arrival -->
+      <div id="footer-return-arrive" class="flex flex-col gap-2">
+        <button id="return-arrived-btn" type="button" class="w-full min-h-12 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">where_to_vote</span>
+          <span id="return-arrived-label">I&#39;ve arrived at outlet</span>
+        </button>
+      </div>
+
+      <!-- States 4 & 5: Arrived / Receipt Pending -> Check Receipt Status -->
+      <div id="footer-return-pending" class="hidden flex flex-col gap-2">
+        <button id="check-receipt-btn" type="button" class="w-full min-h-12 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">refresh</span>
+          <span id="check-receipt-label">Check receipt status</span>
+        </button>
+      </div>
+
+    </footer>
+
+  </div>
+
+  <script>
+    const statusPill = document.getElementById('return-status-pill');
+    const staleBanner = document.getElementById('return-stale-banner');
+    const errorBanner = document.getElementById('return-error-banner');
+    const revokedCard = document.getElementById('return-revoked-card');
+    const emptyCard = document.getElementById('return-empty-card');
+    const completedCard = document.getElementById('return-completed-card');
+    const receiptPendingCard = document.getElementById('return-receipt-pending-card');
+    const activeContent = document.getElementById('return-active-content');
+    const returnFooter = document.getElementById('return-footer');
+
+    const footerArrive = document.getElementById('footer-return-arrive');
+    const footerPending = document.getElementById('footer-return-pending');
+    const arrivedBtn = document.getElementById('return-arrived-btn');
+    const arrivedLabel = document.getElementById('return-arrived-label');
+    const checkReceiptBtn = document.getElementById('check-receipt-btn');
+    const checkReceiptLabel = document.getElementById('check-receipt-label');
+
+    const step2Icon = document.getElementById('step-2-icon');
+    const step2Label = document.getElementById('step-2-label');
+    const step3Icon = document.getElementById('step-3-icon');
+    const step3Label = document.getElementById('step-3-label');
+    const step4Icon = document.getElementById('step-4-icon');
+    const step4Label = document.getElementById('step-4-label');
+
+    let isSubmitting = false;
+
+    function setStepStyle(iconEl, labelEl, mode) {
+      if (mode === 'done') {
+        iconEl.textContent = 'check_circle';
+        iconEl.style.fontVariationSettings = "'FILL' 1";
+        iconEl.className = 'material-symbols-outlined text-[18px] text-light-primary-hover shrink-0';
+        labelEl.className = 'font-label text-label-sm text-light-on-surface';
+      } else if (mode === 'active') {
+        iconEl.textContent = 'radio_button_checked';
+        iconEl.style.fontVariationSettings = "'FILL' 0";
+        iconEl.className = 'material-symbols-outlined text-[18px] text-light-primary-hover shrink-0';
+        labelEl.className = 'font-label text-label-sm text-light-on-surface';
+      } else {
+        iconEl.textContent = 'radio_button_unchecked';
+        iconEl.style.fontVariationSettings = "'FILL' 0";
+        iconEl.className = 'material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0';
+        labelEl.className = 'font-body text-body-sm text-light-on-surface-variant';
+      }
+    }
+
+    function setReturnState(state) {
+      [staleBanner, errorBanner, revokedCard, emptyCard, completedCard, receiptPendingCard, footerArrive, footerPending].forEach((el) => {
+        el.classList.add('hidden');
+      });
+      activeContent.classList.remove('hidden');
+      returnFooter.classList.remove('hidden');
+      statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-primary font-label text-label-sm text-light-primary-hover';
+
+      if (state === 'authorized' || state === 'travelling') {
+        statusPill.textContent = state === 'travelling' ? 'Travelling' : 'Authorized';
+        setStepStyle(step2Icon, step2Label, 'active');
+        setStepStyle(step3Icon, step3Label, 'pending');
+        setStepStyle(step4Icon, step4Label, 'pending');
+        footerArrive.classList.remove('hidden');
+      } else if (state === 'arrived' || state === 'receipt_pending') {
+        statusPill.textContent = 'Receipt pending';
+        setStepStyle(step2Icon, step2Label, 'done');
+        setStepStyle(step3Icon, step3Label, 'done');
+        setStepStyle(step4Icon, step4Label, 'active');
+        receiptPendingCard.classList.remove('hidden');
+        footerPending.classList.remove('hidden');
+      } else if (state === 'completed') {
+        statusPill.textContent = 'Completed';
+        activeContent.classList.add('hidden');
+        returnFooter.classList.add('hidden');
+        completedCard.classList.remove('hidden');
+      } else if (state === 'revoked') {
+        statusPill.textContent = 'Revoked';
+        statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-error font-label text-label-sm text-light-error';
+        activeContent.classList.add('hidden');
+        returnFooter.classList.add('hidden');
+        revokedCard.classList.remove('hidden');
+      } else if (state === 'stale') {
+        statusPill.textContent = 'Status changed';
+        statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-error font-label text-label-sm text-light-error';
+        staleBanner.classList.remove('hidden');
+        footerArrive.classList.remove('hidden');
+      } else if (state === 'network_error') {
+        statusPill.textContent = 'Sync error';
+        statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-error font-label text-label-sm text-light-error';
+        errorBanner.classList.remove('hidden');
+        footerArrive.classList.remove('hidden');
+      } else if (state === 'no_active_return') {
+        statusPill.textContent = 'No return';
+        activeContent.classList.add('hidden');
+        returnFooter.classList.add('hidden');
+        emptyCard.classList.remove('hidden');
+      }
+    }
+
+    arrivedBtn.addEventListener('click', () => {
+      if (isSubmitting) return;
+      isSubmitting = true;
+      arrivedBtn.disabled = true;
+      arrivedBtn.classList.remove('bg-light-primary', 'hover:bg-light-primary-hover', 'text-light-on-primary');
+      arrivedBtn.classList.add('bg-light-surface-container-high', 'text-light-on-surface-variant');
+      arrivedLabel.textContent = 'Recording arrival...';
+
+      setTimeout(() => {
+        isSubmitting = false;
+        arrivedBtn.disabled = false;
+        arrivedBtn.classList.remove('bg-light-surface-container-high', 'text-light-on-surface-variant');
+        arrivedBtn.classList.add('bg-light-primary', 'hover:bg-light-primary-hover', 'text-light-on-primary');
+        arrivedLabel.textContent = "I've arrived at outlet";
+        setReturnState('receipt_pending');
+      }, 300);
+    });
+
+    checkReceiptBtn.addEventListener('click', () => {
+      if (isSubmitting) return;
+      isSubmitting = true;
+      checkReceiptBtn.disabled = true;
+      checkReceiptBtn.classList.remove('bg-light-primary', 'hover:bg-light-primary-hover', 'text-light-on-primary');
+      checkReceiptBtn.classList.add('bg-light-surface-container-high', 'text-light-on-surface-variant');
+      checkReceiptLabel.textContent = 'Checking receipt...';
+
+      setTimeout(() => {
+        isSubmitting = false;
+        checkReceiptBtn.disabled = false;
+        checkReceiptBtn.classList.remove('bg-light-surface-container-high', 'text-light-on-surface-variant');
+        checkReceiptBtn.classList.add('bg-light-primary', 'hover:bg-light-primary-hover', 'text-light-on-primary');
+        checkReceiptLabel.textContent = 'Check receipt status';
+        setReturnState('completed');
+      }, 300);
+    });
+  </script>
+
+
+</body></html>

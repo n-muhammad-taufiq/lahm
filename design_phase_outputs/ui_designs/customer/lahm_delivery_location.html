@@ -1,0 +1,563 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm — Delivery Location</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header (Task Flow: Back button + Title) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-2.5">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../home/LahmHome.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Go back" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface text-balance">
+            Delivery Location
+          </h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">
+            Outlet availability depends on your area
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-md px-page-margin py-4 pb-6">
+
+      <!-- Location Search -->
+      <section aria-label="Search delivery address" class="relative">
+        <form id="location-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full h-12 rounded-md bg-light-surface-container-low px-3.5 focus-within:ring-2 focus-within:ring-light-primary transition-shadow duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant mr-2.5 shrink-0" aria-hidden="true">search</span>
+          <input id="location-search-input" type="search" autocomplete="off" aria-label="Search for area, street or address" placeholder="Search for area, street or address" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          <button id="clear-search-btn" type="button" aria-label="Clear search" class="hidden items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container ml-1 shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </form>
+
+        <!-- Live Search Results Dropdown -->
+        <div id="search-results-panel" class="hidden mt-2 rounded-md bg-light-surface border border-light-outline-variant divide-y divide-light-outline-variant overflow-hidden" role="listbox" aria-label="Address suggestions"></div>
+      </section>
+
+      <!-- Use Current Location Action -->
+      <section aria-label="Device location">
+        <button id="use-current-location-btn" type="button" class="w-full flex items-center justify-between gap-gutter-sm min-h-[52px] px-3.5 py-2.5 rounded-md bg-light-surface-container-low hover:bg-light-surface-container text-left transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <div class="flex items-center gap-3 min-w-0">
+            <span id="gps-icon" class="material-symbols-outlined text-[20px] text-light-primary shrink-0" aria-hidden="true">my_location</span>
+            <div class="flex flex-col min-w-0">
+              <span id="gps-label" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary-hover">
+                Use current location
+              </span>
+              <span id="gps-sublabel" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">
+                Detect via device GPS
+              </span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </button>
+
+        <!-- Permission Denied Inline Feedback (hidden by default) -->
+        <div id="permission-denied-notice" role="alert" class="hidden mt-2 flex items-start gap-2.5 px-3.5 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+          <span class="material-symbols-outlined text-[18px] text-light-error shrink-0 mt-0.5" aria-hidden="true">location_disabled</span>
+          <div class="flex-1 min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-error">
+              Location permission denied
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Enable location access in your device settings, or search and pin your area below.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Map Selection -->
+      <section aria-label="Map location selector" class="flex flex-col gap-gutter-sm">
+        <div id="map-canvas" role="application" aria-label="Interactive Chennai map. Tap anywhere to move the delivery pin." tabindex="0" class="relative w-full h-56 rounded-md bg-light-surface-container-low border border-light-outline-variant overflow-hidden cursor-crosshair select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <!-- Clean Neutral Vector Street Grid (Chennai / Adyar) -->
+          <svg viewBox="0 0 360 224" class="w-full h-full block" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+            <rect width="360" height="224" fill="#F7F7F5"></rect>
+            <!-- City blocks -->
+            <rect x="20" y="18" width="84" height="52" rx="4" fill="#EFEFED"></rect>
+            <rect x="122" y="18" width="102" height="52" rx="4" fill="#EFEFED"></rect>
+            <rect x="242" y="18" width="96" height="52" rx="4" fill="#EFEFED"></rect>
+            <rect x="20" y="88" width="84" height="58" rx="4" fill="#EFEFED"></rect>
+            <rect x="122" y="88" width="102" height="58" rx="4" fill="#EFEFED"></rect>
+            <rect x="242" y="88" width="96" height="58" rx="4" fill="#EFEFED"></rect>
+            <rect x="20" y="164" width="136" height="44" rx="4" fill="#EFEFED"></rect>
+            <rect x="174" y="164" width="164" height="44" rx="4" fill="#EFEFED"></rect>
+            <!-- Arterial roads -->
+            <path d="M0 79 H360 M0 155 H360 M113 0 V224 M233 0 V224" stroke="#FFFFFF" stroke-width="8"></path>
+            <path d="M0 79 H360 M0 155 H360 M113 0 V224 M233 0 V224" stroke="#D9DEDA" stroke-width="1"></path>
+            <!-- Secondary lanes -->
+            <path d="M165 0 V155 M62 79 V224 M288 79 V224" stroke="#FFFFFF" stroke-width="4"></path>
+            <!-- Subtle locality labels -->
+            <text x="128" y="46" fill="#858B87" font-family="Manrope, sans-serif" font-size="9" font-weight="600">GANDHI NAGAR</text>
+            <text x="250" y="120" fill="#858B87" font-family="Manrope, sans-serif" font-size="9" font-weight="600">ADYAR</text>
+            <text x="28" y="190" fill="#858B87" font-family="Manrope, sans-serif" font-size="9" font-weight="600">2ND MAIN RD</text>
+          </svg>
+
+          <!-- Top Map Affordance Pill -->
+          <div class="absolute top-2.5 left-2.5 pointer-events-none">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px] text-light-primary" aria-hidden="true">touch_app</span>
+              <span data-design-text-token="label-sm">Tap map to adjust pin</span>
+            </span>
+          </div>
+
+          <!-- Re-center Map Button -->
+          <button id="recenter-map-btn" type="button" aria-label="Re-center map on selected pin" class="absolute bottom-2.5 right-2.5 inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">center_focus_strong</span>
+          </button>
+
+          <!-- Movable Pin Marker -->
+          <div id="map-pin" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full pointer-events-none flex flex-col items-center transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[36px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+            <span class="w-2.5 h-1 rounded-full bg-light-on-surface opacity-25 -mt-1"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Address Summary & Serviceability Feedback -->
+      <section aria-label="Selected delivery address" class="flex flex-col gap-2">
+        <div class="flex items-start justify-between gap-gutter-sm p-3.5 rounded-md bg-light-surface-container-low">
+          <div class="flex items-start gap-2.5 min-w-0">
+            <span id="selected-pin-icon" class="material-symbols-outlined text-[20px] text-light-primary shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span id="selected-area-title" data-design-text-token="title-md" class="font-label text-title-md text-light-on-surface">
+                Gandhi Nagar, Adyar
+              </span>
+              <span id="selected-address-line" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                14 Gandhi Nagar, 2nd Main Road, Adyar, Chennai 600020
+              </span>
+              <span id="serviceability-status-note" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1">
+                Availability will be checked when you confirm this location.
+              </span>
+            </div>
+          </div>
+
+          <button id="edit-selection-btn" type="button" class="shrink-0 min-h-[36px] px-2.5 py-1 rounded text-light-primary-hover hover:bg-light-surface-container font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span data-design-text-token="label-sm">Edit</span>
+          </button>
+        </div>
+
+        <!-- Outside Service Area Banner (CUS-005 / PLT-013) -->
+        <div id="unserviceable-banner" role="status" class="hidden flex items-start gap-2.5 px-3.5 py-3 rounded-md bg-light-surface border border-light-outline-variant">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <div class="flex-1 min-w-0">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-error">
+              Outside current service area
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Lahm currently delivers in selected Chennai neighbourhoods. You can still browse merchants, or pick another address above.
+            </p>
+          </div>
+        </div>
+
+        <!-- Confirmed Success Banner -->
+        <div id="confirmed-banner" role="status" class="hidden flex items-center gap-2.5 px-3.5 py-3 rounded-md bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface text-pretty">
+            Delivery location confirmed. Showing eligible outlets for this area.
+          </p>
+        </div>
+      </section>
+
+      <!-- Saved Addresses (CUS-004: Home / Office / Other) -->
+      <section aria-labelledby="saved-addresses-heading" class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <h2 id="saved-addresses-heading" data-design-text-token="title-md" class="font-label text-title-md text-light-on-surface">
+            Saved addresses
+          </h2>
+          <button id="add-address-btn" type="button" class="inline-flex items-center gap-1 min-h-[36px] px-2 py-1 rounded text-light-primary hover:bg-light-surface-container-low font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-sm">Add new</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col divide-y divide-light-outline-variant border-t border-b border-light-outline-variant">
+          <button type="button" data-address-title="Home — Gandhi Nagar, Adyar" data-address-line="14 Gandhi Nagar, 2nd Main Road, Adyar, Chennai 600020" data-serviceable="true" data-pin-x="50%" data-pin-y="50%" class="saved-address-item w-full flex items-start justify-between gap-3 py-3 text-left hover:bg-light-surface-container-low px-1.5 rounded transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex items-start gap-3 min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0 mt-0.5" aria-hidden="true">home</span>
+              <div class="flex flex-col min-w-0">
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Home</span>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Current</span>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                  14 Gandhi Nagar, 2nd Main Road, Adyar, Chennai 600020
+                </span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" data-address-title="Office — Anna Nagar East" data-address-line="28 2nd Avenue, Anna Nagar East, Chennai 600102" data-serviceable="true" data-pin-x="36%" data-pin-y="42%" class="saved-address-item w-full flex items-start justify-between gap-3 py-3 text-left hover:bg-light-surface-container-low px-1.5 rounded transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <div class="flex items-start gap-3 min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">work</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Office</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                  28 2nd Avenue, Anna Nagar East, Chennai 600102
+                </span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Confirmation Bar -->
+    <footer class="sticky bottom-0 z-20 bg-light-surface border-t border-light-outline-variant px-page-margin py-3">
+      <!-- COMPONENT: button-primary -->
+      <button id="confirm-location-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+        <span data-design-text-token="label-lg">Confirm Location</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const chennaiAreas = [
+        {
+          title: 'Gandhi Nagar, Adyar',
+          line: '14 Gandhi Nagar, 2nd Main Road, Adyar, Chennai 600020',
+          serviceable: true,
+          x: '50%',
+          y: '50%'
+        },
+        {
+          title: 'Luz Church Road, Mylapore',
+          line: '42 Luz Church Road, Mylapore, Chennai 600004',
+          serviceable: true,
+          x: '68%',
+          y: '38%'
+        },
+        {
+          title: '2nd Avenue, Anna Nagar',
+          line: '28 2nd Avenue, Anna Nagar East, Chennai 600102',
+          serviceable: true,
+          x: '32%',
+          y: '35%'
+        },
+        {
+          title: 'Usman Road, T. Nagar',
+          line: '19 Usman Road, T. Nagar, Chennai 600017',
+          serviceable: true,
+          x: '44%',
+          y: '68%'
+        },
+        {
+          title: 'Tambaram West (Outside Zone)',
+          line: 'Mudichur Road, Tambaram West, Chennai 600045',
+          serviceable: false,
+          x: '76%',
+          y: '78%'
+        }
+      ];
+
+      const searchInput = document.getElementById('location-search-input');
+      const clearBtn = document.getElementById('clear-search-btn');
+      const resultsPanel = document.getElementById('search-results-panel');
+      const gpsBtn = document.getElementById('use-current-location-btn');
+      const gpsLabel = document.getElementById('gps-label');
+      const gpsSublabel = document.getElementById('gps-sublabel');
+      const gpsIcon = document.getElementById('gps-icon');
+      const permissionNotice = document.getElementById('permission-denied-notice');
+      const mapCanvas = document.getElementById('map-canvas');
+      const mapPin = document.getElementById('map-pin');
+      const recenterBtn = document.getElementById('recenter-map-btn');
+      const selectedTitle = document.getElementById('selected-area-title');
+      const selectedLine = document.getElementById('selected-address-line');
+      const statusNote = document.getElementById('serviceability-status-note');
+      const unserviceableBanner = document.getElementById('unserviceable-banner');
+      const confirmedBanner = document.getElementById('confirmed-banner');
+      const confirmBtn = document.getElementById('confirm-location-btn');
+      const editBtn = document.getElementById('edit-selection-btn');
+      const savedButtons = document.querySelectorAll('.saved-address-item');
+
+      let currentLocation = { ...chennaiAreas[0] };
+      let gpsAttempts = 0;
+
+      function resetConfirmationFeedback() {
+        unserviceableBanner.classList.add('hidden');
+        confirmedBanner.classList.add('hidden');
+        statusNote.classList.remove('hidden');
+        statusNote.textContent = 'Availability will be checked when you confirm this location.';
+      }
+
+      function applyLocation(loc) {
+        currentLocation = { ...loc };
+        selectedTitle.textContent = loc.title;
+        selectedLine.textContent = loc.line;
+        mapPin.style.left = loc.x || '50%';
+        mapPin.style.top = loc.y || '50%';
+        resetConfirmationFeedback();
+      }
+
+      function renderSearchResults(query) {
+        const q = query.trim().toLowerCase();
+        if (!q) {
+          resultsPanel.classList.add('hidden');
+          resultsPanel.innerHTML = '';
+          return;
+        }
+        const matches = chennaiAreas.filter(function (item) {
+          return item.title.toLowerCase().includes(q) || item.line.toLowerCase().includes(q);
+        });
+
+        if (matches.length === 0) {
+          resultsPanel.innerHTML =
+            '<div class="px-3.5 py-3 font-body text-body-sm text-light-on-surface-variant">No matching Chennai areas found. Try Adyar, Mylapore, Anna Nagar, or Tambaram.</div>';
+          resultsPanel.classList.remove('hidden');
+          return;
+        }
+
+        resultsPanel.innerHTML = matches
+          .map(function (item, idx) {
+            return (
+              '<button type="button" data-match-idx="' +
+              idx +
+              '" class="w-full flex items-start gap-2.5 px-3.5 py-2.5 text-left hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">' +
+              '<span class="material-symbols-outlined text-[18px] text-light-primary shrink-0 mt-0.5" aria-hidden="true">location_on</span>' +
+              '<span class="flex flex-col min-w-0">' +
+              '<span class="font-label text-label-sm text-light-on-surface">' +
+              item.title +
+              '</span>' +
+              '<span class="font-body text-body-sm text-light-on-surface-variant truncate">' +
+              item.line +
+              '</span>' +
+              '</span>' +
+              '</button>'
+            );
+          })
+          .join('');
+
+        resultsPanel.classList.remove('hidden');
+
+        resultsPanel.querySelectorAll('[data-match-idx]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const idx = Number(btn.getAttribute('data-match-idx'));
+            applyLocation(matches[idx]);
+            searchInput.value = matches[idx].title;
+            resultsPanel.classList.add('hidden');
+          });
+        });
+      }
+
+      searchInput.addEventListener('input', function () {
+        if (searchInput.value.length > 0) {
+          clearBtn.classList.remove('hidden');
+          clearBtn.classList.add('inline-flex');
+        } else {
+          clearBtn.classList.add('hidden');
+          clearBtn.classList.remove('inline-flex');
+        }
+        renderSearchResults(searchInput.value);
+      });
+
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        clearBtn.classList.add('hidden');
+        clearBtn.classList.remove('inline-flex');
+        resultsPanel.classList.add('hidden');
+        searchInput.focus();
+      });
+
+      gpsBtn.addEventListener('click', function () {
+        gpsAttempts += 1;
+        permissionNotice.classList.add('hidden');
+        gpsIcon.textContent = 'progress_activity';
+        gpsLabel.textContent = 'Detecting current location...';
+        gpsSublabel.textContent = 'Checking GPS coordinates';
+
+        setTimeout(function () {
+          gpsIcon.textContent = 'my_location';
+          gpsLabel.textContent = 'Use current location';
+          if (gpsAttempts % 2 === 0) {
+            gpsSublabel.textContent = 'Permission required';
+            permissionNotice.classList.remove('hidden');
+          } else {
+            gpsSublabel.textContent = 'GPS location detected';
+            applyLocation(chennaiAreas[0]);
+          }
+        }, 450);
+      });
+
+      mapCanvas.addEventListener('click', function (e) {
+        if (e.target.closest('#recenter-map-btn')) return;
+        const rect = mapCanvas.getBoundingClientRect();
+        const xPct = Math.max(12, Math.min(88, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
+        const yPct = Math.max(24, Math.min(88, Math.round(((e.clientY - rect.top) / rect.height) * 100)));
+        const nextArea = xPct > 65 && yPct > 65 ? chennaiAreas[4] : chennaiAreas[1];
+        applyLocation({
+          title: nextArea.title,
+          line: nextArea.line,
+          serviceable: nextArea.serviceable,
+          x: xPct + '%',
+          y: yPct + '%'
+        });
+      });
+
+      recenterBtn.addEventListener('click', function () {
+        mapPin.style.left = '50%';
+        mapPin.style.top = '50%';
+      });
+
+      savedButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLocation({
+            title: btn.getAttribute('data-address-title'),
+            line: btn.getAttribute('data-address-line'),
+            serviceable: btn.getAttribute('data-serviceable') === 'true',
+            x: btn.getAttribute('data-pin-x') || '50%',
+            y: btn.getAttribute('data-pin-y') || '50%'
+          });
+        });
+      });
+
+      editBtn.addEventListener('click', function () {
+        searchInput.focus();
+      });
+
+      confirmBtn.addEventListener('click', function () {
+        statusNote.classList.add('hidden');
+        if (currentLocation.serviceable) {
+          unserviceableBanner.classList.add('hidden');
+          confirmedBanner.classList.remove('hidden');
+        } else {
+          confirmedBanner.classList.add('hidden');
+          unserviceableBanner.classList.remove('hidden');
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

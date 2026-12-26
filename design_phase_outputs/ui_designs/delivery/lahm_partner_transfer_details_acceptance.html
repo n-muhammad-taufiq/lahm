@@ -1,0 +1,552 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Partner — Transfer Details &amp; Acceptance</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Header & Authorization -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-3">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../delivery-transfers/DeliveryTransfers.html" aria-label="Back to Delivery Transfer Inbox" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+              Transfer Details
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Order #LM-1052 • Admin-authorized
+            </p>
+          </div>
+        </div>
+
+        <span id="transfer-status-pill" data-design-text-token="label-sm" class="shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-primary font-label text-label-sm text-light-primary-hover">
+          Awaiting decision
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-5 px-page-margin py-4 pb-6">
+
+      <!-- 10. Network / API Error Banner -->
+      <div id="transfer-error-banner" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex items-start justify-between gap-3" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">cloud_off</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Connection error
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Could not submit your response. Check your connection and retry.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="setTransferState(&#39;awaiting_decision&#39;)" class="shrink-0 min-h-9 px-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors">
+          Retry
+        </button>
+      </div>
+
+      <!-- 11. No Longer Authorized State -->
+      <section id="transfer-unauthorized-card" class="hidden p-6 rounded-md bg-light-surface-container-low border border-light-error flex flex-col items-center text-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-light-surface border border-light-error flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px] text-light-error" aria-hidden="true">lock</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            No longer authorized
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            You are no longer authorized to view or act on this transfer request.
+          </p>
+        </div>
+        <a href="../delivery-transfers/DeliveryTransfers.html" class="w-full min-h-11 px-5 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center transition-colors">
+          Back to Transfer Inbox
+        </a>
+      </section>
+
+      <!-- 8. Cancelled / Revoked by Admin State -->
+      <section id="transfer-cancelled-card" class="hidden p-5 rounded-md bg-light-surface-container-low border border-light-error flex flex-col gap-3" role="status">
+        <div class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[22px] text-light-error shrink-0 mt-0.5" aria-hidden="true">cancel</span>
+          <div class="flex flex-col gap-1 min-w-0">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Transfer cancelled by Admin
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Lahm Admin revoked this transfer request. No further action is required from you.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Already Completed / No Longer Actionable State -->
+      <section id="transfer-completed-card" class="hidden p-5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2" role="status">
+        <div class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[22px] text-light-primary-hover shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">task_alt</span>
+          <div class="flex flex-col gap-1 min-w-0">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Transfer already completed
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              This transfer request is closed and no longer actionable.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Accepted — Handover Pending Banner -->
+      <section id="transfer-accepted-card" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-primary flex flex-col gap-2" role="status">
+        <div class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[20px] text-light-primary-hover shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <div class="flex flex-col gap-1 min-w-0">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Transfer accepted — handover pending
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Proceed to the recorded handover location below. Order #LM-1052 becomes your active delivery only after physical handover is confirmed.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Transfer Declined Banner -->
+      <section id="transfer-declined-card" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2" role="status">
+        <div class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">do_not_disturb_on</span>
+          <div class="flex flex-col gap-1 min-w-0">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Transfer declined
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Your decline was recorded. Lahm Admin controls the next action for Order #LM-1052.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Transfer Content -->
+      <div id="transfer-active-content" class="flex flex-col gap-5">
+
+        <!-- 2. Transfer Summary -->
+        <section class="flex flex-col gap-2" aria-label="Transfer summary">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Transfer Summary
+          </h2>
+
+          <div class="rounded-md bg-light-surface border border-light-outline-variant divide-y divide-light-outline-variant">
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Direction</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Incoming transfer</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Order reference</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">#LM-1052</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Current stage</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Picked up from outlet</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Outgoing partner</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Tariq M.</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Created</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">1:18 PM</span>
+            </div>
+            <div class="p-3.5 flex flex-col gap-1">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Admin instruction</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface text-pretty">
+                Meet Tariq M. at the recorded handover location to receive Order #LM-1052.
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Recorded Handover Location -->
+        <section class="flex flex-col gap-2" aria-label="Recorded handover location">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Recorded Handover Location
+          </h2>
+
+          <div class="rounded-md bg-light-surface border border-light-outline-variant overflow-hidden">
+            <div class="relative h-28 bg-light-surface-container-low border-b border-light-outline-variant overflow-hidden">
+              <svg viewBox="0 0 390 112" class="w-full h-full object-cover select-none" aria-hidden="true">
+                <rect width="390" height="112" fill="#F7F7F5"></rect>
+                <path d="M0 50 L390 50 M150 0 L150 112 M265 0 L255 112" stroke="#FFFFFF" stroke-width="8" fill="none"></path>
+                <path d="M0 50 L390 50 M150 0 L150 112 M265 0 L255 112" stroke="#D9DEDA" stroke-width="1" fill="none"></path>
+                <circle cx="150" cy="50" r="7" fill="#07866F"></circle>
+                <circle cx="150" cy="50" r="14" stroke="#07866F" stroke-width="2" fill="none" opacity="0.3"></circle>
+              </svg>
+              <a href="../delivery-route/DeliveryRoute.html" class="absolute right-3 bottom-2.5 min-h-9 px-3 rounded-md bg-light-surface border border-light-outline-variant hover:bg-light-surface-container text-light-primary-hover font-label text-label-sm inline-flex items-center gap-1.5 transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">directions</span>
+                <span>Open Navigation</span>
+              </a>
+            </div>
+
+            <div class="p-4 flex flex-col gap-1.5">
+              <div class="flex items-start gap-2">
+                <span class="material-symbols-outlined text-[18px] text-light-primary-hover shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+                  Adyar Signal Junction, LB Road, Adyar, Chennai 600020
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Recorded by Lahm Admin. Handover location cannot be modified.
+              </p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- 4. Incoming Partner Decision Footer -->
+    <footer id="transfer-footer" class="sticky bottom-0 z-20 bg-light-surface border-t border-light-outline-variant px-page-margin py-3">
+
+      <!-- State 1: Awaiting Decision -->
+      <div id="footer-decision" class="flex flex-col gap-2.5">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+          Accepting means taking responsibility for completing delivery after physical handover.
+        </p>
+        <div class="flex items-center gap-2.5">
+          <button id="decline-transfer-btn" type="button" class="flex-1 min-h-12 px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-lg transition-colors">
+            Decline
+          </button>
+          <button id="accept-transfer-btn" type="button" class="flex-[1.6] min-h-12 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg transition-colors">
+            Accept Transfer
+          </button>
+        </div>
+      </div>
+
+      <!-- States 2 & 3: Acceptance Confirmation & Processing -->
+      <div id="footer-accept-confirm" class="hidden flex flex-col gap-3">
+        <div class="flex flex-col gap-0.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+            Accept transfer for Order #LM-1052?
+          </span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Proceed to Adyar Signal Junction for physical handover after acceptance.
+          </span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button id="cancel-accept-btn" type="button" class="flex-1 min-h-11 px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-lg transition-colors">
+            Cancel
+          </button>
+          <button id="submit-accept-btn" type="button" class="flex-[1.5] min-h-11 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg transition-colors">
+            Yes, accept transfer
+          </button>
+        </div>
+      </div>
+
+      <!-- States 5 & 6: Decline Confirmation & Processing -->
+      <div id="footer-decline-confirm" class="hidden flex flex-col gap-3">
+        <div class="flex flex-col gap-0.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+            Decline transfer for Order #LM-1052?
+          </span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Lahm Admin will decide the next assignment.
+          </span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button id="cancel-decline-btn" type="button" class="flex-1 min-h-11 px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-lg transition-colors">
+            Cancel
+          </button>
+          <button id="submit-decline-btn" type="button" class="flex-[1.5] min-h-11 px-4 rounded-md bg-light-error text-light-on-error font-label text-label-lg transition-colors">
+            Yes, decline
+          </button>
+        </div>
+      </div>
+
+      <!-- State 4: Accepted — Handover Pending -->
+      <div id="footer-accepted-handover" class="hidden flex flex-col gap-2">
+        <a href="../delivery-route/DeliveryRoute.html" class="w-full min-h-12 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions</span>
+          <span>Navigate to Handover Location</span>
+        </a>
+        <a href="../delivery-transfers/DeliveryTransfers.html" class="w-full min-h-11 px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-sm inline-flex items-center justify-center transition-colors">
+          Back to Transfer Inbox
+        </a>
+      </div>
+
+      <!-- States 7, 8, 9: Non-actionable Back to Inbox -->
+      <div id="footer-back-inbox" class="hidden flex flex-col gap-2">
+        <a href="../delivery-transfers/DeliveryTransfers.html" class="w-full min-h-11 px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-lg inline-flex items-center justify-center transition-colors">
+          Back to Transfer Inbox
+        </a>
+      </div>
+
+    </footer>
+
+  </div>
+
+  <script>
+    const statusPill = document.getElementById('transfer-status-pill');
+    const errorBanner = document.getElementById('transfer-error-banner');
+    const unauthorizedCard = document.getElementById('transfer-unauthorized-card');
+    const cancelledCard = document.getElementById('transfer-cancelled-card');
+    const completedCard = document.getElementById('transfer-completed-card');
+    const acceptedCard = document.getElementById('transfer-accepted-card');
+    const declinedCard = document.getElementById('transfer-declined-card');
+    const activeContent = document.getElementById('transfer-active-content');
+    const transferFooter = document.getElementById('transfer-footer');
+
+    const footerDecision = document.getElementById('footer-decision');
+    const footerAcceptConfirm = document.getElementById('footer-accept-confirm');
+    const footerDeclineConfirm = document.getElementById('footer-decline-confirm');
+    const footerAcceptedHandover = document.getElementById('footer-accepted-handover');
+    const footerBackInbox = document.getElementById('footer-back-inbox');
+
+    const acceptBtn = document.getElementById('accept-transfer-btn');
+    const declineBtn = document.getElementById('decline-transfer-btn');
+    const cancelAcceptBtn = document.getElementById('cancel-accept-btn');
+    const submitAcceptBtn = document.getElementById('submit-accept-btn');
+    const cancelDeclineBtn = document.getElementById('cancel-decline-btn');
+    const submitDeclineBtn = document.getElementById('submit-decline-btn');
+
+    let isSubmitting = false;
+
+    function resetViews() {
+      [errorBanner, unauthorizedCard, cancelledCard, completedCard, acceptedCard, declinedCard,
+       footerDecision, footerAcceptConfirm, footerDeclineConfirm, footerAcceptedHandover, footerBackInbox].forEach((el) => {
+        el.classList.add('hidden');
+      });
+      activeContent.classList.remove('hidden');
+      transferFooter.classList.remove('hidden');
+      statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-primary font-label text-label-sm text-light-primary-hover';
+    }
+
+    function setTransferState(state) {
+      resetViews();
+
+      if (state === 'awaiting_decision') {
+        statusPill.textContent = 'Awaiting decision';
+        footerDecision.classList.remove('hidden');
+      } else if (state === 'confirm_accept') {
+        statusPill.textContent = 'Confirm accept';
+        footerAcceptConfirm.classList.remove('hidden');
+      } else if (state === 'confirm_decline') {
+        statusPill.textContent = 'Confirm decline';
+        footerDeclineConfirm.classList.remove('hidden');
+      } else if (state === 'accepted_pending') {
+        statusPill.textContent = 'Accepted';
+        acceptedCard.classList.remove('hidden');
+        footerAcceptedHandover.classList.remove('hidden');
+      } else if (state === 'declined') {
+        statusPill.textContent = 'Declined';
+        statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant';
+        declinedCard.classList.remove('hidden');
+        footerBackInbox.classList.remove('hidden');
+      } else if (state === 'cancelled') {
+        statusPill.textContent = 'Cancelled';
+        statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-error font-label text-label-sm text-light-error';
+        cancelledCard.classList.remove('hidden');
+        footerBackInbox.classList.remove('hidden');
+      } else if (state === 'completed') {
+        statusPill.textContent = 'Completed';
+        statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant';
+        completedCard.classList.remove('hidden');
+        footerBackInbox.classList.remove('hidden');
+      } else if (state === 'network_error') {
+        statusPill.textContent = 'Sync error';
+        statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-error font-label text-label-sm text-light-error';
+        errorBanner.classList.remove('hidden');
+        footerDecision.classList.remove('hidden');
+      } else if (state === 'unauthorized') {
+        statusPill.textContent = 'Unauthorized';
+        statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-error font-label text-label-sm text-light-error';
+        activeContent.classList.add('hidden');
+        transferFooter.classList.add('hidden');
+        unauthorizedCard.classList.remove('hidden');
+      }
+    }
+
+    acceptBtn.addEventListener('click', () => {
+      if (!isSubmitting) setTransferState('confirm_accept');
+    });
+
+    declineBtn.addEventListener('click', () => {
+      if (!isSubmitting) setTransferState('confirm_decline');
+    });
+
+    cancelAcceptBtn.addEventListener('click', () => {
+      if (!isSubmitting) setTransferState('awaiting_decision');
+    });
+
+    cancelDeclineBtn.addEventListener('click', () => {
+      if (!isSubmitting) setTransferState('awaiting_decision');
+    });
+
+    submitAcceptBtn.addEventListener('click', () => {
+      if (isSubmitting) return;
+      isSubmitting = true;
+      submitAcceptBtn.disabled = true;
+      cancelAcceptBtn.disabled = true;
+      submitAcceptBtn.classList.remove('bg-light-primary', 'hover:bg-light-primary-hover', 'text-light-on-primary');
+      submitAcceptBtn.classList.add('bg-light-surface-container-high', 'text-light-on-surface-variant');
+      submitAcceptBtn.textContent = 'Accepting...';
+
+      setTimeout(() => {
+        isSubmitting = false;
+        submitAcceptBtn.disabled = false;
+        cancelAcceptBtn.disabled = false;
+        submitAcceptBtn.classList.remove('bg-light-surface-container-high', 'text-light-on-surface-variant');
+        submitAcceptBtn.classList.add('bg-light-primary', 'hover:bg-light-primary-hover', 'text-light-on-primary');
+        submitAcceptBtn.textContent = 'Yes, accept transfer';
+        setTransferState('accepted_pending');
+      }, 300);
+    });
+
+    submitDeclineBtn.addEventListener('click', () => {
+      if (isSubmitting) return;
+      isSubmitting = true;
+      submitDeclineBtn.disabled = true;
+      cancelDeclineBtn.disabled = true;
+      submitDeclineBtn.classList.remove('bg-light-error', 'text-light-on-error');
+      submitDeclineBtn.classList.add('bg-light-surface-container-high', 'text-light-on-surface-variant');
+      submitDeclineBtn.textContent = 'Declining...';
+
+      setTimeout(() => {
+        isSubmitting = false;
+        submitDeclineBtn.disabled = false;
+        cancelDeclineBtn.disabled = false;
+        submitDeclineBtn.classList.remove('bg-light-surface-container-high', 'text-light-on-surface-variant');
+        submitDeclineBtn.classList.add('bg-light-error', 'text-light-on-error');
+        submitDeclineBtn.textContent = 'Yes, decline';
+        setTransferState('declined');
+      }, 300);
+    });
+  </script>
+
+
+</body></html>

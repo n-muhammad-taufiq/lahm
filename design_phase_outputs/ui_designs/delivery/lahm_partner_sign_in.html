@@ -1,0 +1,416 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Partner — Sign In</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col justify-between px-page-margin py-6" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Brand & Identity -->
+    <div class="flex flex-col gap-6 pt-4">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-baseline gap-2.5">
+          <span data-design-text-token="brand-wordmark" class="font-brand text-brand-wordmark text-light-primary-hover leading-none">
+            Lahm
+          </span>
+          <span class="px-2.5 py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+            Delivery Partner
+          </span>
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Chennai
+        </span>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+          Sign in to your partner account
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          Access your delivery assignments, onboarding status, and payouts.
+        </p>
+      </div>
+
+      <!-- Session Expired / Auth Error Banner -->
+      <div id="signin-error-banner" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex items-start justify-between gap-3" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span id="signin-error-title" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Unable to sign in
+            </span>
+            <p id="signin-error-body" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Check your connection or credentials and try again.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="clearSignInError()" class="shrink-0 min-h-9 px-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors">
+          Retry
+        </button>
+      </div>
+
+      <!-- Configured Auth Method Switcher (Adaptable to backend auth config) -->
+      <div class="flex flex-col gap-4">
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-md bg-light-surface-container-low border border-light-outline-variant" role="tablist" aria-label="Authentication method">
+          <button type="button" role="tab" data-auth-tab="otp" aria-selected="true" onclick="switchAuthMethod(&#39;otp&#39;)" class="auth-tab min-h-10 px-3 rounded bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface transition-colors">
+            Phone OTP
+          </button>
+          <button type="button" role="tab" data-auth-tab="credentials" aria-selected="false" onclick="switchAuthMethod(&#39;credentials&#39;)" class="auth-tab min-h-10 px-3 rounded bg-transparent border border-transparent font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors">
+            Partner ID
+          </button>
+        </div>
+
+        <!-- Phone OTP Flow -->
+        <form id="otp-signin-form" class="flex flex-col gap-4" onsubmit="handleSignInSubmit(event)">
+          <div class="flex flex-col gap-1.5">
+            <label for="partner-phone-input" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Registered mobile number
+            </label>
+            <div class="flex items-center gap-2">
+              <span class="min-h-12 px-3 rounded-md bg-light-surface-container-low border border-light-outline-variant font-label text-label-lg text-light-on-surface inline-flex items-center shrink-0 tabular-nums">
+                +91
+              </span>
+              <input id="partner-phone-input" type="tel" inputmode="numeric" maxlength="10" value="9840124210" placeholder="10-digit mobile number" class="w-full min-h-12 px-3.5 rounded-md bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-light-primary tabular-nums">
+            </div>
+            <p id="phone-validation-msg" class="hidden font-body text-body-sm text-light-error">
+              Enter a valid 10-digit mobile number.
+            </p>
+          </div>
+
+          <!-- OTP Input Step (shown after requesting code) -->
+          <div id="otp-code-section" class="hidden flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="partner-otp-input" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+                Verification code
+              </label>
+              <button type="button" onclick="resendCode()" class="font-label text-label-sm text-light-primary-hover hover:underline">
+                Resend code
+              </button>
+            </div>
+            <input id="partner-otp-input" type="text" inputmode="numeric" maxlength="6" value="482910" placeholder="Enter 6-digit code" class="w-full min-h-12 px-3.5 rounded-md bg-light-surface border border-light-outline-variant font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-light-primary tracking-widest">
+          </div>
+
+          <button id="otp-submit-btn" type="submit" class="w-full min-h-12 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+            <span id="otp-spinner" class="hidden material-symbols-outlined text-[20px] animate-spin" aria-hidden="true">progress_activity</span>
+            <span id="otp-submit-label">Send verification code</span>
+          </button>
+        </form>
+
+        <!-- Partner ID & Password Flow -->
+        <form id="cred-signin-form" class="hidden flex flex-col gap-4" onsubmit="handleCredentialSubmit(event)">
+          <div class="flex flex-col gap-1.5">
+            <label for="partner-id-input" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Partner ID or phone
+            </label>
+            <input id="partner-id-input" type="text" value="PARTNER-LAHM-0419" placeholder="e.g. PARTNER-LAHM-0419" class="w-full min-h-12 px-3.5 rounded-md bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-light-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="partner-password-input" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Password
+            </label>
+            <input id="partner-password-input" type="password" value="••••••••••" placeholder="Enter your password" class="w-full min-h-12 px-3.5 rounded-md bg-light-surface border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-light-primary">
+          </div>
+
+          <button id="cred-submit-btn" type="submit" class="w-full min-h-12 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+            <span id="cred-spinner" class="hidden material-symbols-outlined text-[20px] animate-spin" aria-hidden="true">progress_activity</span>
+            <span id="cred-submit-label">Sign in</span>
+          </button>
+        </form>
+
+        <!-- New Partner Onboarding Entry -->
+        <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3">
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              New delivery partner?
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Register and submit your verification documents.
+            </p>
+          </div>
+          <a href="../delivery-onboarding/DeliveryRegistration.html" class="shrink-0 min-h-10 px-3.5 rounded-md bg-light-surface border border-light-outline-variant hover:bg-light-surface-container font-label text-label-sm text-light-primary-hover inline-flex items-center transition-colors">
+            Apply
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom State Preview & Help -->
+    <div class="flex flex-col gap-4 pt-6">
+      <div class="flex items-center justify-center gap-4">
+        <a href="../delivery-status/DeliveryApprovalStatus.html" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-hover hover:underline">
+          Check application status
+        </a>
+        <span class="text-light-outline-variant" aria-hidden="true">•</span>
+        <a href="../report-issue/ReportIssue.html" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">
+          Partner Support
+        </a>
+      </div>
+
+      <section class="pt-4 border-t border-light-outline-variant flex flex-col gap-2" aria-label="Sign-in state preview">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Preview state
+        </span>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="setSignInPreview(&#39;default&#39;)" data-preview="default" class="preview-btn min-h-9 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors">
+            Default
+          </button>
+          <button type="button" onclick="setSignInPreview(&#39;otp-verify&#39;)" data-preview="otp-verify" class="preview-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors">
+            OTP Step
+          </button>
+          <button type="button" onclick="setSignInPreview(&#39;expired&#39;)" data-preview="expired" class="preview-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors">
+            Session Expired
+          </button>
+          <button type="button" onclick="setSignInPreview(&#39;error&#39;)" data-preview="error" class="preview-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors">
+            Network Error
+          </button>
+        </div>
+      </section>
+    </div>
+
+  </div>
+
+  <script>
+    let otpStepActive = false;
+    let isSubmitting = false;
+
+    function switchAuthMethod(method) {
+      const otpForm = document.getElementById('otp-signin-form');
+      const credForm = document.getElementById('cred-signin-form');
+      document.querySelectorAll('.auth-tab').forEach((tab) => {
+        const active = tab.getAttribute('data-auth-tab') === method;
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        tab.className = active
+          ? 'auth-tab min-h-10 px-3 rounded bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface transition-colors'
+          : 'auth-tab min-h-10 px-3 rounded bg-transparent border border-transparent font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors';
+      });
+      if (method === 'otp') {
+        otpForm.classList.remove('hidden');
+        credForm.classList.add('hidden');
+      } else {
+        otpForm.classList.add('hidden');
+        credForm.classList.remove('hidden');
+      }
+    }
+
+    function handleSignInSubmit(e) {
+      e.preventDefault();
+      if (isSubmitting) return;
+      const phone = document.getElementById('partner-phone-input').value.trim();
+      const validationMsg = document.getElementById('phone-validation-msg');
+      if (!/^\d{10}$/.test(phone)) {
+        validationMsg.classList.remove('hidden');
+        return;
+      }
+      validationMsg.classList.add('hidden');
+      isSubmitting = true;
+
+      const btn = document.getElementById('otp-submit-btn');
+      const spinner = document.getElementById('otp-spinner');
+      const label = document.getElementById('otp-submit-label');
+      btn.disabled = true;
+      spinner.classList.remove('hidden');
+
+      if (!otpStepActive) {
+        label.textContent = 'Sending code...';
+        setTimeout(() => {
+          isSubmitting = false;
+          btn.disabled = false;
+          spinner.classList.add('hidden');
+          otpStepActive = true;
+          document.getElementById('otp-code-section').classList.remove('hidden');
+          label.textContent = 'Verify & Continue';
+        }, 450);
+      } else {
+        label.textContent = 'Signing in...';
+        setTimeout(() => {
+          window.location.href = '../delivery-status/DeliveryApprovalStatus.html';
+        }, 450);
+      }
+    }
+
+    function handleCredentialSubmit(e) {
+      e.preventDefault();
+      if (isSubmitting) return;
+      isSubmitting = true;
+      const btn = document.getElementById('cred-submit-btn');
+      const spinner = document.getElementById('cred-spinner');
+      const label = document.getElementById('cred-submit-label');
+      btn.disabled = true;
+      spinner.classList.remove('hidden');
+      label.textContent = 'Signing in...';
+      setTimeout(() => {
+        window.location.href = '../delivery-status/DeliveryApprovalStatus.html';
+      }, 450);
+    }
+
+    function resendCode() {
+      const label = document.getElementById('otp-submit-label');
+      label.textContent = 'Code resent • Verify & Continue';
+    }
+
+    function clearSignInError() {
+      document.getElementById('signin-error-banner').classList.add('hidden');
+    }
+
+    function setSignInPreview(mode) {
+      const banner = document.getElementById('signin-error-banner');
+      const errTitle = document.getElementById('signin-error-title');
+      const errBody = document.getElementById('signin-error-body');
+      const otpSection = document.getElementById('otp-code-section');
+      const otpLabel = document.getElementById('otp-submit-label');
+
+      banner.classList.add('hidden');
+      if (mode === 'default') {
+        otpStepActive = false;
+        otpSection.classList.add('hidden');
+        otpLabel.textContent = 'Send verification code';
+      } else if (mode === 'otp-verify') {
+        otpStepActive = true;
+        otpSection.classList.remove('hidden');
+        otpLabel.textContent = 'Verify & Continue';
+      } else if (mode === 'expired') {
+        banner.classList.remove('hidden');
+        errTitle.textContent = 'Session expired';
+        errBody.textContent = 'Please sign in again to continue your onboarding or delivery session.';
+      } else if (mode === 'error') {
+        banner.classList.remove('hidden');
+        errTitle.textContent = 'Network connection unavailable';
+        errBody.textContent = 'Unable to reach Lahm servers. Check your internet and retry.';
+      }
+
+      document.querySelectorAll('.preview-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-preview') === mode;
+        btn.className = active
+          ? 'preview-btn min-h-9 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm transition-colors'
+          : 'preview-btn min-h-9 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm transition-colors';
+      });
+    }
+  </script>
+
+
+</body></html>

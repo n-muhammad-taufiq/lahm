@@ -1,0 +1,538 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm — Order Details &amp; Timeline</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- A. Order Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-2.5">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../order-history/OrderHistory.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to My Orders" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface truncate">
+              Order <span class="font-mono text-mono-md tabular-nums">#LHM-4821</span>
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Today, 5:45 PM
+            </p>
+          </div>
+        </div>
+
+        <span id="order-status-badge" role="status" class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-light-info text-light-on-info font-label text-label-sm">
+          <span id="order-status-badge-text" data-design-text-token="label-sm">Out for delivery</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-5 px-page-margin py-4 pb-8">
+
+      <!-- B. Order Progress Timeline -->
+      <section aria-labelledby="timeline-heading" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="timeline-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Order progress
+          </h2>
+          <span id="timeline-stage-note" data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary-hover">
+            Partner on the way
+          </span>
+        </div>
+
+        <ol id="order-timeline-list" class="p-3.5 rounded-md bg-light-surface-container-low flex flex-col gap-3">
+          <!-- Populated cleanly via JS; default state is Out for Delivery -->
+          <li class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Order placed</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">5:45 PM</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Merchant accepted &amp; preparing</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">5:47 PM</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Ready for pickup</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">6:02 PM</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Delivery partner assigned</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">6:04 PM</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">radio_button_checked</span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-hover">Out for delivery</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Picked up at 6:08 PM</span>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">radio_button_unchecked</span>
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Delivered</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pending</span>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- F. Delivery Information & Conditional Live Tracking -->
+      <section aria-labelledby="delivery-info-heading" class="flex flex-col gap-2.5">
+        <h2 id="delivery-info-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+          Delivery information
+        </h2>
+
+        <div class="p-3.5 rounded-md bg-light-surface-container-low flex flex-col gap-3">
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-light-primary shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Home — Gandhi Nagar, Adyar</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                14 Gandhi Nagar, 2nd Main Road, Adyar, Chennai 600020
+              </span>
+            </div>
+          </div>
+
+          <!-- Partner Block (Shown ONLY when partner is assigned / out for delivery) -->
+          <div id="partner-assigned-block" class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-full bg-light-surface flex items-center justify-center border border-light-outline-variant shrink-0">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">delivery_dining</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Assigned delivery partner</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Imran K. • Verified partner</span>
+              </div>
+            </div>
+
+            <a id="live-tracking-btn" href="#live-tracking" class="shrink-0 inline-flex items-center gap-1 min-h-[36px] px-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">my_location</span>
+              <span data-design-text-token="label-sm">Track</span>
+            </a>
+          </div>
+
+          <!-- Pre-assignment Note (Shown ONLY before partner is assigned) -->
+          <div id="partner-pending-note" class="hidden pt-2.5 border-t border-light-outline-variant">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              A delivery partner will be assigned once the outlet prepares your order.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- C. Outlet Information -->
+      <section aria-labelledby="outlet-info-heading" class="flex flex-col gap-2">
+        <h2 id="outlet-info-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+          Outlet
+        </h2>
+        <div class="p-3.5 rounded-md bg-light-surface-container-low flex items-center justify-between gap-3">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">
+              Cedar &amp; Hearth · Adyar
+            </span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Food • Adyar, Chennai
+            </span>
+          </div>
+          <a href="../outlet-storefront/OutletStorefront.html" class="shrink-0 px-2.5 py-1.5 rounded text-light-primary-hover hover:bg-light-surface-container font-label text-label-sm">
+            <span data-design-text-token="label-sm">View outlet</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- D. Ordered Items -->
+      <section aria-labelledby="ordered-items-heading" class="flex flex-col gap-2">
+        <h2 id="ordered-items-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+          Ordered items
+        </h2>
+
+        <div class="flex flex-col divide-y divide-light-outline-variant border-t border-b border-light-outline-variant">
+          <div class="py-3 flex items-start gap-3">
+            <div class="w-16 h-16 rounded bg-light-surface-container-low overflow-hidden shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtePIXLC1F0OV9rcotxT_w-VOG7fwqbTKt24POvlVdJCcJHxIE-2OU6vxKMLqhM6xWQrY4wZW0eEVPIqab3G0WKy4zHbEE7_m05aLY4vXWEkyg_h5P8RiTrOhvPOosD7mP5YDBeR7CHBIv6tTopmEuJCqr7EQpPobWW3DnTGHPiMmvdgnD6nbNmSL3Zpnyv63ocfMe4dzcfeLgsU9zHfWc_ifURKO-HtUFXpyexu9ity8" alt="Za&#39;atar and Olive Flatbread" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <div class="flex items-start justify-between gap-2">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                  Za&#39;atar &amp; Olive Flatbread
+                </span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums shrink-0">₹160</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Regular • Stone-baked
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                1 × ₹160
+              </span>
+            </div>
+          </div>
+
+          <div class="py-3 flex items-start gap-3">
+            <div class="w-16 h-16 rounded bg-light-surface-container-low overflow-hidden shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAObCXGMw2fRKogmgWnCp6wTFOAY6mywSeC5mBI5ZtaISLca3xNVGm8cKlY7838ja1SisV9PrJ3xTXogLXha40xtd7RuaNxFVRy304XMKMT93FbTRH_D7gYxphryWpxD7q0IseTCejXMCn7QMtDTnXiIKKz-qrOKYN9Fl6UD1TFhYR5ayDaiSNPoJBSOKWmDatm4P0ppBnRLo7VEojVy8v-k09cxw6t7FPIsdVEuF7o0Bu1EOf6Cdn9zUJGBajknw" alt="Pistachio Kunafa" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+              <div class="flex items-start justify-between gap-2">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                  Pistachio Kunafa
+                </span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums shrink-0">₹220</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Single portion
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                1 × ₹220
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- E. Price Summary -->
+      <section aria-labelledby="price-summary-heading" class="flex flex-col gap-2">
+        <h2 id="price-summary-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+          Payment &amp; summary
+        </h2>
+        <div class="p-3.5 rounded-md bg-light-surface-container-low flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Items subtotal</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">₹380</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Payment method</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Cash on Delivery (COD)</span>
+          </div>
+          <div class="border-t border-light-outline-variant pt-2 flex items-center justify-between gap-2">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Payable amount</span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface tabular-nums">₹380</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- G. Support & Permitted Cancellation -->
+      <section aria-label="Order actions and support" class="flex flex-col gap-2.5">
+        <button id="cancel-order-btn" type="button" class="hidden w-full min-h-[44px] px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant hover:bg-light-surface-container-low text-light-error font-label text-label-sm transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-sm">Cancel order (available before merchant acceptance)</span>
+        </button>
+
+        <a href="#support-ticket" class="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant hover:bg-light-surface-container-low text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">support_agent</span>
+          <span data-design-text-token="label-sm">Get help with this order</span>
+        </a>
+      </section>
+
+      <!-- Lifecycle State Switcher (for reviewing all documented stages) -->
+      <section aria-label="Preview order lifecycle state" class="pt-3 border-t border-light-outline-variant flex flex-col gap-2">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Preview lifecycle state
+        </span>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="tablist">
+          <button type="button" role="tab" data-stage="placed" aria-selected="false" class="stage-tab shrink-0 min-h-[32px] px-2.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Placed</button>
+          <button type="button" role="tab" data-stage="preparing" aria-selected="false" class="stage-tab shrink-0 min-h-[32px] px-2.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Preparing</button>
+          <button type="button" role="tab" data-stage="ready" aria-selected="false" class="stage-tab shrink-0 min-h-[32px] px-2.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Ready</button>
+          <button type="button" role="tab" data-stage="assigned" aria-selected="false" class="stage-tab shrink-0 min-h-[32px] px-2.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Assigned</button>
+          <button type="button" role="tab" data-stage="out" aria-selected="true" class="stage-tab shrink-0 min-h-[32px] px-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Out for delivery</button>
+          <button type="button" role="tab" data-stage="delivered" aria-selected="false" class="stage-tab shrink-0 min-h-[32px] px-2.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Delivered</button>
+          <button type="button" role="tab" data-stage="cancelled" aria-selected="false" class="stage-tab shrink-0 min-h-[32px] px-2.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm">Cancelled</button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const stages = {
+        placed: {
+          badge: 'Awaiting response',
+          badgeClass: 'bg-light-warning text-light-on-warning',
+          note: 'Waiting for outlet acceptance',
+          stepIndex: 0,
+          hasPartner: false,
+          showTrack: false,
+          canCancel: true
+        },
+        preparing: {
+          badge: 'Preparing',
+          badgeClass: 'bg-light-info text-light-on-info',
+          note: 'Outlet accepted your order',
+          stepIndex: 1,
+          hasPartner: false,
+          showTrack: false,
+          canCancel: false
+        },
+        ready: {
+          badge: 'Ready for pickup',
+          badgeClass: 'bg-light-info text-light-on-info',
+          note: 'Waiting for delivery partner',
+          stepIndex: 2,
+          hasPartner: false,
+          showTrack: false,
+          canCancel: false
+        },
+        assigned: {
+          badge: 'Partner assigned',
+          badgeClass: 'bg-light-info text-light-on-info',
+          note: 'Heading to outlet for pickup',
+          stepIndex: 3,
+          hasPartner: true,
+          showTrack: true,
+          canCancel: false
+        },
+        out: {
+          badge: 'Out for delivery',
+          badgeClass: 'bg-light-info text-light-on-info',
+          note: 'Partner on the way',
+          stepIndex: 4,
+          hasPartner: true,
+          showTrack: true,
+          canCancel: false
+        },
+        delivered: {
+          badge: 'Delivered',
+          badgeClass: 'bg-light-success text-light-on-success',
+          note: 'Order completed',
+          stepIndex: 5,
+          hasPartner: true,
+          showTrack: false,
+          canCancel: false
+        },
+        cancelled: {
+          badge: 'Cancelled',
+          badgeClass: 'bg-light-surface-container text-light-on-surface',
+          note: 'Order cancelled',
+          stepIndex: -1,
+          hasPartner: false,
+          showTrack: false,
+          canCancel: false
+        }
+      };
+
+      const stepLabels = [
+        { title: 'Order placed', time: '5:45 PM' },
+        { title: 'Merchant accepted & preparing', time: '5:47 PM' },
+        { title: 'Ready for pickup', time: '6:02 PM' },
+        { title: 'Delivery partner assigned', time: '6:04 PM' },
+        { title: 'Out for delivery', time: '6:08 PM' },
+        { title: 'Delivered', time: 'Completed' }
+      ];
+
+      const badge = document.getElementById('order-status-badge');
+      const badgeText = document.getElementById('order-status-badge-text');
+      const stageNote = document.getElementById('timeline-stage-note');
+      const timelineList = document.getElementById('order-timeline-list');
+      const partnerBlock = document.getElementById('partner-assigned-block');
+      const partnerPending = document.getElementById('partner-pending-note');
+      const trackBtn = document.getElementById('live-tracking-btn');
+      const cancelBtn = document.getElementById('cancel-order-btn');
+      const stageTabs = document.querySelectorAll('.stage-tab');
+
+      function renderStage(key) {
+        const s = stages[key];
+        badge.className = 'shrink-0 inline-flex items-center px-2.5 py-1 rounded-full font-label text-label-sm ' + s.badgeClass;
+        badgeText.textContent = s.badge;
+        stageNote.textContent = s.note;
+
+        if (key === 'cancelled') {
+          timelineList.innerHTML =
+            '<li class="flex items-start gap-3">' +
+            '<span class="material-symbols-outlined text-[20px] text-light-primary shrink-0" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">check_circle</span>' +
+            '<div class="flex flex-col"><span class="font-label text-label-sm text-light-on-surface">Order placed</span><span class="font-body text-body-sm text-light-on-surface-variant">5:45 PM</span></div></li>' +
+            '<li class="flex items-start gap-3">' +
+            '<span class="material-symbols-outlined text-[20px] text-light-error shrink-0" aria-hidden="true">cancel</span>' +
+            '<div class="flex flex-col"><span class="font-label text-label-sm text-light-error">Order cancelled</span><span class="font-body text-body-sm text-light-on-surface-variant">Cancelled before merchant acceptance</span></div></li>';
+        } else {
+          timelineList.innerHTML = stepLabels
+            .map(function (st, idx) {
+              const done = idx < s.stepIndex || (key === 'delivered' && idx === 5);
+              const current = idx === s.stepIndex && key !== 'delivered';
+              const icon = done ? 'check_circle' : current ? 'radio_button_checked' : 'radio_button_unchecked';
+              const iconColor = done || current ? 'text-light-primary' : 'text-light-on-surface-variant';
+              const fillStyle = done || current ? ' style="font-variation-settings: \'FILL\' 1;"' : '';
+              const titleColor = current ? 'text-light-primary-hover' : done ? 'text-light-on-surface' : 'text-light-on-surface-variant';
+              const sub = done || current ? st.time : 'Pending';
+              return (
+                '<li class="flex items-start gap-3">' +
+                '<span class="material-symbols-outlined text-[20px] ' + iconColor + ' shrink-0"' + fillStyle + ' aria-hidden="true">' + icon + '</span>' +
+                '<div class="flex flex-col min-w-0">' +
+                '<span class="font-label text-label-sm ' + titleColor + '">' + st.title + '</span>' +
+                '<span class="font-body text-body-sm text-light-on-surface-variant">' + sub + '</span>' +
+                '</div></li>'
+              );
+            })
+            .join('');
+        }
+
+        if (s.hasPartner) {
+          partnerBlock.classList.remove('hidden');
+          partnerPending.classList.add('hidden');
+          if (s.showTrack) trackBtn.classList.remove('hidden');
+          else trackBtn.classList.add('hidden');
+        } else {
+          partnerBlock.classList.add('hidden');
+          partnerPending.classList.remove('hidden');
+        }
+
+        if (s.canCancel) cancelBtn.classList.remove('hidden');
+        else cancelBtn.classList.add('hidden');
+      }
+
+      stageTabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          const key = t.getAttribute('data-stage');
+          stageTabs.forEach(function (b) {
+            const on = b === t;
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+            b.classList.toggle('bg-light-primary', on);
+            b.classList.toggle('text-light-on-primary', on);
+            b.classList.toggle('bg-light-surface-container-low', !on);
+            b.classList.toggle('text-light-on-surface', !on);
+          });
+          renderStage(key);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

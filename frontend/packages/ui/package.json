@@ -10,9 +10,7 @@
   },
   "peerDependencies": {
     "react": "*",
-    "react-native": "*",
-    "react-native-webview": "*",
-    "react-native-maps": "*"
+    "react-native": "*"
   },
   "dependencies": {
     "@lahm/tokens": "*"

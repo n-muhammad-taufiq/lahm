@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Merchant — Settlement &amp; Payment History</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-2.5">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../merchant-dashboard/MerchantDashboard.html" aria-label="Back to Merchant Dashboard" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface truncate">
+              Settlements
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">
+              Cedar &amp; Hearth · Adyar
+            </p>
+          </div>
+        </div>
+
+        <a href="../merchant-select-outlet/MerchantSelectOutlet.html" class="shrink-0 inline-flex items-center gap-1 min-h-10 px-2.5 rounded bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-primary-hover font-label text-label-sm transition-colors">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-sm">Switch</span>
+        </a>
+      </div>
+
+      <!-- Status Filter Bar -->
+      <div class="mt-2.5 pt-2.5 border-t border-light-outline-variant flex items-center gap-2 overflow-x-auto no-scrollbar" role="tablist" aria-label="Settlement status filter">
+        <button type="button" data-filter="all" class="filter-tab min-h-10 px-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0 transition-colors">
+          All
+        </button>
+        <button type="button" data-filter="pending" class="filter-tab min-h-10 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm shrink-0 transition-colors">
+          Pending
+        </button>
+        <button type="button" data-filter="processing" class="filter-tab min-h-10 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm shrink-0 transition-colors">
+          Processing
+        </button>
+        <button type="button" data-filter="settled" class="filter-tab min-h-10 px-3 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm shrink-0 transition-colors">
+          Settled
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-5 px-page-margin py-4 pb-8">
+
+      <!-- Loading State -->
+      <section id="settlements-loading" class="hidden flex flex-col gap-4" aria-label="Loading settlements">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-2">
+            <div class="h-4 w-24 rounded bg-light-surface-container animate-pulse"></div>
+            <div class="h-7 w-28 rounded bg-light-surface-container animate-pulse"></div>
+          </div>
+          <div class="p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-2">
+            <div class="h-4 w-24 rounded bg-light-surface-container animate-pulse"></div>
+            <div class="h-7 w-28 rounded bg-light-surface-container animate-pulse"></div>
+          </div>
+        </div>
+        <div class="p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+          <div class="h-4 w-40 rounded bg-light-surface-container animate-pulse"></div>
+          <div class="h-4 w-full rounded bg-light-surface-container animate-pulse"></div>
+          <div class="h-4 w-3/4 rounded bg-light-surface-container animate-pulse"></div>
+        </div>
+      </section>
+
+      <!-- Failed Loading State -->
+      <section id="settlements-error" class="hidden p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px] text-light-error" aria-hidden="true">cloud_off</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Could not load settlements
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Check your internet connection and retry to fetch settlement records for Cedar &amp; Hearth · Adyar.
+          </p>
+        </div>
+        <button type="button" onclick="showLoadedSettlements()" class="min-h-11 px-5 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+          <span>Retry</span>
+        </button>
+      </section>
+
+      <!-- Loaded Content -->
+      <div id="settlements-loaded" class="flex flex-col gap-5">
+
+        <!-- 1. Settlement Balances Summary -->
+        <section class="grid grid-cols-2 gap-3" aria-label="Settlement balances">
+          <div class="p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-1.5">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Outstanding balance
+            </span>
+            <span id="outstanding-amount" class="font-mono text-[20px] font-semibold text-light-on-surface leading-tight">
+              ₹24,850.00
+            </span>
+            <span id="outstanding-status" class="font-body text-[11px] text-light-on-surface-variant">
+              Pending settlement
+            </span>
+          </div>
+
+          <div class="p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-1.5">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Previously settled
+            </span>
+            <span id="settled-total-amount" class="font-mono text-[20px] font-semibold text-light-primary-hover leading-tight">
+              ₹82,400.00
+            </span>
+            <span class="font-body text-[11px] text-light-on-surface-variant">
+              2 confirmed payouts
+            </span>
+          </div>
+        </section>
+
+        <!-- 2. Settlement History List -->
+        <section class="flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Settlement History
+            </h2>
+            <a href="../merchant-earnings/MerchantEarnings.html" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-hover hover:underline">
+              View earnings
+            </a>
+          </div>
+
+          <!-- Empty Filtered Results -->
+          <div id="settlements-filter-empty" class="hidden p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-3">
+            <span class="material-symbols-outlined text-[24px] text-light-on-surface-variant" aria-hidden="true">filter_list_off</span>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                No matching settlements
+              </h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                There are no settlement records with this status for Cedar &amp; Hearth · Adyar.
+              </p>
+            </div>
+            <button type="button" onclick="applyFilter(&#39;all&#39;)" class="min-h-10 px-4 rounded-md bg-light-surface border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-sm transition-colors">
+              Show all settlements
+            </button>
+          </div>
+
+          <!-- No Settlement History State -->
+          <div id="settlements-empty" class="hidden p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-2">
+            <span class="material-symbols-outlined text-[24px] text-light-on-surface-variant" aria-hidden="true">receipt_long</span>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              No settlement history yet
+            </h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Settlement records for Cedar &amp; Hearth · Adyar will appear here once generated.
+            </p>
+          </div>
+
+          <div id="settlement-list" class="flex flex-col gap-3">
+
+            <!-- Record 1: Pending -->
+            <article data-status="pending" class="settlement-card p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-mono-md text-light-on-surface">STL-2026-1208</span>
+                    <span class="px-2 py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-[11px] text-light-on-surface-variant">
+                      Pending
+                    </span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Period: Dec 2 – Dec 8, 2026
+                  </span>
+                </div>
+                <span class="font-mono text-mono-md font-semibold text-light-on-surface shrink-0">
+                  ₹24,850.00
+                </span>
+              </div>
+
+              <div class="pt-2.5 border-t border-light-outline-variant flex items-center justify-between gap-2 text-[12px]">
+                <span class="font-body text-light-on-surface-variant">
+                  Gross ₹29,400.00 • Deductions -₹4,550.00
+                </span>
+              </div>
+
+              <div class="flex items-center gap-1.5 text-[12px] text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>
+                <span class="font-body">Awaiting settlement confirmation</span>
+              </div>
+            </article>
+
+            <!-- Record 2: Settled -->
+            <article data-status="settled" class="settlement-card p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-mono-md text-light-on-surface">STL-2026-1201</span>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface-container-low border border-light-primary font-label text-[11px] text-light-primary-hover">
+                      <span class="material-symbols-outlined text-[12px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                      Settled
+                    </span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Period: Nov 25 – Dec 1, 2026
+                  </span>
+                </div>
+                <span class="font-mono text-mono-md font-semibold text-light-primary-hover shrink-0">
+                  ₹43,120.00
+                </span>
+              </div>
+
+              <div class="pt-2.5 border-t border-light-outline-variant flex items-center justify-between gap-2 text-[12px]">
+                <span class="font-body text-light-on-surface-variant">
+                  Gross ₹49,800.00 • Deductions -₹6,680.00
+                </span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 text-[12px]">
+                <span class="font-body text-light-on-surface-variant">Settled Dec 3, 2026</span>
+                <span class="font-mono text-light-on-surface-variant">Ref: UTR-4118920341</span>
+              </div>
+            </article>
+
+            <!-- Record 3: Settled -->
+            <article data-status="settled" class="settlement-card p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-mono-md text-light-on-surface">STL-2026-1124</span>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface-container-low border border-light-primary font-label text-[11px] text-light-primary-hover">
+                      <span class="material-symbols-outlined text-[12px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                      Settled
+                    </span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                    Period: Nov 18 – Nov 24, 2026
+                  </span>
+                </div>
+                <span class="font-mono text-mono-md font-semibold text-light-primary-hover shrink-0">
+                  ₹39,280.00
+                </span>
+              </div>
+
+              <div class="pt-2.5 border-t border-light-outline-variant flex items-center justify-between gap-2 text-[12px]">
+                <span class="font-body text-light-on-surface-variant">
+                  Gross ₹45,200.00 • Deductions -₹5,920.00
+                </span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 text-[12px]">
+                <span class="font-body text-light-on-surface-variant">Settled Nov 26, 2026</span>
+                <span class="font-mono text-light-on-surface-variant">Ref: UTR-4093817264</span>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Outlet Scope Note -->
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center px-2">
+          Showing settlement balances and payment records for Cedar &amp; Hearth · Adyar.
+        </p>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const settlementCards = document.querySelectorAll('.settlement-card');
+    const filterEmptyState = document.getElementById('settlements-filter-empty');
+    const loadingSection = document.getElementById('settlements-loading');
+    const errorSection = document.getElementById('settlements-error');
+    const loadedSection = document.getElementById('settlements-loaded');
+
+    function applyFilter(filter) {
+      filterTabs.forEach((tab) => {
+        const active = tab.dataset.filter === filter;
+        if (active) {
+          tab.classList.remove('bg-light-surface-container-low', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          tab.classList.add('bg-light-primary', 'text-light-on-primary');
+        } else {
+          tab.classList.remove('bg-light-primary', 'text-light-on-primary');
+          tab.classList.add('bg-light-surface-container-low', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+        }
+      });
+
+      let visibleCount = 0;
+      settlementCards.forEach((card) => {
+        const match = filter === 'all' || card.dataset.status === filter;
+        if (match) {
+          card.classList.remove('hidden');
+          visibleCount += 1;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      if (visibleCount === 0) {
+        filterEmptyState.classList.remove('hidden');
+      } else {
+        filterEmptyState.classList.add('hidden');
+      }
+    }
+
+    filterTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        applyFilter(tab.dataset.filter);
+      });
+    });
+
+    function showLoadedSettlements() {
+      loadingSection.classList.add('hidden');
+      errorSection.classList.add('hidden');
+      loadedSection.classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

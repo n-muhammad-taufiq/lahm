@@ -1,0 +1,549 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Partner — Delivery Attempt</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Header & Task Context -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-3">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../delivery-task/DeliveryTask.html" aria-label="Back to Active Delivery Details" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+              Delivery Attempt
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Order #LM-1048 • Food
+            </p>
+          </div>
+        </div>
+
+        <span id="attempt-status-pill" data-design-text-token="label-sm" class="shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-primary font-label text-label-sm text-light-primary-hover">
+          Out for delivery
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-5 px-page-margin py-4 pb-6">
+
+      <!-- 8. Submission Rejected / Task State Changed Banner -->
+      <div id="attempt-stale-banner" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex items-start justify-between gap-3" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">sync_problem</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Task status changed
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Your report could not be submitted because the delivery state changed on the server. Sync to continue.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="setAttemptState(&#39;ready&#39;)" class="shrink-0 min-h-9 px-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors">
+          Sync
+        </button>
+      </div>
+
+      <!-- 9. Network / API Failure Banner -->
+      <div id="attempt-error-banner" class="hidden p-4 rounded-md bg-light-surface-container-low border border-light-error flex items-start justify-between gap-3" role="alert">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-error shrink-0 mt-0.5" aria-hidden="true">cloud_off</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+              Connection error
+            </span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Could not submit the failed attempt report. Check your connection and retry.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="setAttemptState(&#39;ready&#39;)" class="shrink-0 min-h-9 px-3 rounded bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-sm transition-colors">
+          Retry
+        </button>
+      </div>
+
+      <!-- 10. No Active Delivery State -->
+      <section id="attempt-empty" class="hidden p-6 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px] text-light-on-surface-variant" aria-hidden="true">local_shipping</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            No active delivery
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            You do not have an active delivery right now.
+          </p>
+        </div>
+        <a href="../delivery-dashboard/DeliveryDashboard.html" class="w-full min-h-11 px-5 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center transition-colors">
+          Back to Dashboard
+        </a>
+      </section>
+
+      <!-- 2. Report Form (States 1, 2, 3) -->
+      <div id="attempt-form-content" class="flex flex-col gap-5">
+
+        <!-- Reason Selection -->
+        <section class="flex flex-col gap-2.5" aria-label="Failure reason">
+          <div class="flex flex-col gap-0.5">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Report delivery issue
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Select the reason you cannot complete delivery. Lahm Admin will review and send instructions.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-2" role="radiogroup" aria-label="Permitted failure reasons">
+            <label class="p-3.5 rounded-md bg-light-surface border border-light-primary flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="failure_reason" value="customer_unavailable" checked class="w-4 h-4 text-light-primary focus:ring-light-primary border-light-outline-variant">
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+                  Customer unavailable
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  No response at the delivery address or phone
+                </span>
+              </div>
+            </label>
+
+            <label class="p-3.5 rounded-md bg-light-surface border border-light-outline-variant flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="failure_reason" value="address_unreachable" class="w-4 h-4 text-light-primary focus:ring-light-primary border-light-outline-variant">
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+                  Destination unreachable
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Access restricted or incorrect address details
+                </span>
+              </div>
+            </label>
+
+            <label class="p-3.5 rounded-md bg-light-surface border border-light-outline-variant flex items-center gap-3 cursor-pointer">
+              <input type="radio" name="failure_reason" value="customer_refused" class="w-4 h-4 text-light-primary focus:ring-light-primary border-light-outline-variant">
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+                  Customer declined order
+                </span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Customer refused handover at the door
+                </span>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- Optional Notes -->
+        <section class="flex flex-col gap-2" aria-label="Optional notes">
+          <label for="attempt-notes" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+            Notes for Admin (optional)
+          </label>
+          <textarea id="attempt-notes" rows="3" placeholder="Describe what happened at the drop-off location..." class="w-full rounded-md bg-light-surface border border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant p-3"></textarea>
+        </section>
+
+        <!-- Admin Control Notice -->
+        <section class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-start gap-2.5" aria-label="Admin decision policy">
+          <span class="material-symbols-outlined text-[18px] text-light-primary-hover shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            Reporting a failed attempt does not cancel the order. Lahm Admin will contact the customer and authorize the next step.
+          </p>
+        </section>
+
+      </div>
+
+      <!-- 4 & 5. Submitted / Waiting for Admin Decision -->
+      <section id="attempt-waiting-card" class="hidden p-5 rounded-md bg-light-surface-container-low border border-light-primary flex flex-col gap-4" role="status">
+        <div class="flex items-start gap-3">
+          <div class="w-11 h-11 rounded-full bg-light-surface border border-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px] text-light-primary-hover" aria-hidden="true">hourglass_top</span>
+          </div>
+          <div class="flex flex-col gap-1 min-w-0">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Attempt submitted for Admin review
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary-hover">
+              Waiting for Admin instructions.
+            </p>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded bg-light-surface border border-light-outline-variant flex flex-col gap-2">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface text-pretty">
+            Lahm Admin will contact the customer and decide what happens next. Please wait for instructions.
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            Do not cancel the order or start a return on your own. The return-to-outlet workflow opens only after Admin authorizes it.
+          </p>
+        </div>
+
+        <div class="rounded bg-light-surface border border-light-outline-variant divide-y divide-light-outline-variant">
+          <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Order reference</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">#LM-1048</span>
+          </div>
+          <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Reported reason</span>
+            <span id="submitted-reason-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Customer unavailable</span>
+          </div>
+          <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Submitted at</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">1:34 PM</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Admin Issued Return-to-Outlet Instruction -->
+      <section id="attempt-return-card" class="hidden p-5 rounded-md bg-light-surface-container-low border border-light-primary flex flex-col gap-4" role="status">
+        <div class="flex items-start gap-3">
+          <div class="w-11 h-11 rounded-full bg-light-surface border border-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px] text-light-primary-hover" aria-hidden="true">assignment_return</span>
+          </div>
+          <div class="flex flex-col gap-1 min-w-0">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Return to outlet authorized
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Lahm Admin has authorized returning Order #LM-1048 to Cedar &amp; Hearth · Adyar.
+            </p>
+          </div>
+        </div>
+
+        <a href="../delivery-route/DeliveryRoute.html" class="w-full min-h-12 px-5 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions</span>
+          <span>Navigate to Outlet for Return</span>
+        </a>
+      </section>
+
+      <!-- 7. Admin Issued Other Instruction / Resolved -->
+      <section id="attempt-resolved-card" class="hidden p-5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-4" role="status">
+        <div class="flex items-start gap-3">
+          <div class="w-11 h-11 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px] text-light-primary-hover" aria-hidden="true">support_agent</span>
+          </div>
+          <div class="flex flex-col gap-1 min-w-0">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Admin instruction received
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Lahm Admin contacted the customer and updated this delivery. Open Active Delivery Details to follow the updated instruction.
+            </p>
+          </div>
+        </div>
+
+        <a href="../delivery-task/DeliveryTask.html" class="w-full min-h-12 px-5 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center transition-colors">
+          Return to Active Delivery
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Action Footer -->
+    <footer id="attempt-footer" class="sticky bottom-0 z-20 bg-light-surface border-t border-light-outline-variant px-page-margin py-3">
+
+      <!-- State 1 & 2: Report Failed Attempt -->
+      <div id="footer-report-ready" class="flex flex-col gap-2">
+        <button id="report-attempt-btn" type="button" class="w-full min-h-12 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">report_problem</span>
+          <span>Report Failed Attempt</span>
+        </button>
+      </div>
+
+      <!-- Confirmation Step & State 3 Processing -->
+      <div id="footer-report-confirm" class="hidden flex flex-col gap-3">
+        <div class="flex flex-col gap-0.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">
+            Submit failed attempt for Admin review?
+          </span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Wait for Admin instructions after submitting.
+          </span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button id="cancel-report-confirm" type="button" class="flex-1 min-h-11 px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-lg transition-colors">
+            Cancel
+          </button>
+          <button id="submit-report-btn" type="button" class="flex-[1.5] min-h-11 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg transition-colors">
+            Yes, submit report
+          </button>
+        </div>
+      </div>
+
+      <!-- States 4 & 5: Waiting for Admin -->
+      <div id="footer-waiting-admin" class="hidden flex flex-col gap-2">
+        <button id="check-admin-btn" type="button" class="w-full min-h-12 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">refresh</span>
+          <span id="check-admin-label">Check for Admin update</span>
+        </button>
+        <a href="../delivery-task/DeliveryTask.html" class="w-full min-h-11 px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-sm inline-flex items-center justify-center transition-colors">
+          Back to Active Delivery
+        </a>
+      </div>
+
+    </footer>
+
+  </div>
+
+  <script>
+    const statusPill = document.getElementById('attempt-status-pill');
+    const staleBanner = document.getElementById('attempt-stale-banner');
+    const errorBanner = document.getElementById('attempt-error-banner');
+    const emptyCard = document.getElementById('attempt-empty');
+    const formContent = document.getElementById('attempt-form-content');
+    const waitingCard = document.getElementById('attempt-waiting-card');
+    const returnCard = document.getElementById('attempt-return-card');
+    const resolvedCard = document.getElementById('attempt-resolved-card');
+    const attemptFooter = document.getElementById('attempt-footer');
+
+    const footerReady = document.getElementById('footer-report-ready');
+    const footerConfirm = document.getElementById('footer-report-confirm');
+    const footerWaiting = document.getElementById('footer-waiting-admin');
+
+    const reportBtn = document.getElementById('report-attempt-btn');
+    const cancelConfirmBtn = document.getElementById('cancel-report-confirm');
+    const submitReportBtn = document.getElementById('submit-report-btn');
+    const checkAdminBtn = document.getElementById('check-admin-btn');
+    const checkAdminLabel = document.getElementById('check-admin-label');
+    const submittedReasonLabel = document.getElementById('submitted-reason-label');
+
+    let isSubmitting = false;
+
+    const reasonTextMap = {
+      customer_unavailable: 'Customer unavailable',
+      address_unreachable: 'Destination unreachable',
+      customer_refused: 'Customer declined order'
+    };
+
+    function resetAttemptViews() {
+      [staleBanner, errorBanner, emptyCard, formContent, waitingCard, returnCard, resolvedCard,
+       footerReady, footerConfirm, footerWaiting].forEach((el) => {
+        el.classList.add('hidden');
+      });
+      attemptFooter.classList.remove('hidden');
+      statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-primary font-label text-label-sm text-light-primary-hover';
+    }
+
+    function setAttemptState(state) {
+      resetAttemptViews();
+
+      if (state === 'ready') {
+        statusPill.textContent = 'Out for delivery';
+        formContent.classList.remove('hidden');
+        footerReady.classList.remove('hidden');
+      } else if (state === 'confirm') {
+        statusPill.textContent = 'Confirm report';
+        formContent.classList.remove('hidden');
+        footerConfirm.classList.remove('hidden');
+      } else if (state === 'waiting') {
+        statusPill.textContent = 'Awaiting Admin';
+        const selected = document.querySelector('input[name="failure_reason"]:checked');
+        submittedReasonLabel.textContent = reasonTextMap[selected ? selected.value : 'customer_unavailable'];
+        waitingCard.classList.remove('hidden');
+        footerWaiting.classList.remove('hidden');
+      } else if (state === 'return_authorized') {
+        statusPill.textContent = 'Return ordered';
+        returnCard.classList.remove('hidden');
+        attemptFooter.classList.add('hidden');
+      } else if (state === 'resolved') {
+        statusPill.textContent = 'Updated';
+        resolvedCard.classList.remove('hidden');
+        attemptFooter.classList.add('hidden');
+      } else if (state === 'stale') {
+        statusPill.textContent = 'Status changed';
+        statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-error font-label text-label-sm text-light-error';
+        staleBanner.classList.remove('hidden');
+        formContent.classList.remove('hidden');
+        footerReady.classList.remove('hidden');
+      } else if (state === 'network_error') {
+        statusPill.textContent = 'Sync error';
+        statusPill.className = 'shrink-0 px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-error font-label text-label-sm text-light-error';
+        errorBanner.classList.remove('hidden');
+        formContent.classList.remove('hidden');
+        footerReady.classList.remove('hidden');
+      } else if (state === 'no_active_delivery') {
+        statusPill.textContent = 'No task';
+        emptyCard.classList.remove('hidden');
+        attemptFooter.classList.add('hidden');
+      }
+    }
+
+    reportBtn.addEventListener('click', () => {
+      if (isSubmitting) return;
+      setAttemptState('confirm');
+    });
+
+    cancelConfirmBtn.addEventListener('click', () => {
+      if (isSubmitting) return;
+      setAttemptState('ready');
+    });
+
+    submitReportBtn.addEventListener('click', () => {
+      if (isSubmitting) return;
+      isSubmitting = true;
+      submitReportBtn.disabled = true;
+      cancelConfirmBtn.disabled = true;
+      submitReportBtn.classList.remove('bg-light-primary', 'hover:bg-light-primary-hover', 'text-light-on-primary');
+      submitReportBtn.classList.add('bg-light-surface-container-high', 'text-light-on-surface-variant');
+      submitReportBtn.textContent = 'Submitting report...';
+
+      setTimeout(() => {
+        isSubmitting = false;
+        submitReportBtn.disabled = false;
+        cancelConfirmBtn.disabled = false;
+        submitReportBtn.classList.remove('bg-light-surface-container-high', 'text-light-on-surface-variant');
+        submitReportBtn.classList.add('bg-light-primary', 'hover:bg-light-primary-hover', 'text-light-on-primary');
+        submitReportBtn.textContent = 'Yes, submit report';
+        setAttemptState('waiting');
+      }, 300);
+    });
+
+    checkAdminBtn.addEventListener('click', () => {
+      if (isSubmitting) return;
+      isSubmitting = true;
+      checkAdminBtn.disabled = true;
+      checkAdminBtn.classList.remove('bg-light-primary', 'hover:bg-light-primary-hover', 'text-light-on-primary');
+      checkAdminBtn.classList.add('bg-light-surface-container-high', 'text-light-on-surface-variant');
+      checkAdminLabel.textContent = 'Checking...';
+
+      setTimeout(() => {
+        isSubmitting = false;
+        checkAdminBtn.disabled = false;
+        checkAdminBtn.classList.remove('bg-light-surface-container-high', 'text-light-on-surface-variant');
+        checkAdminBtn.classList.add('bg-light-primary', 'hover:bg-light-primary-hover', 'text-light-on-primary');
+        checkAdminLabel.textContent = 'Check for Admin update';
+        setAttemptState('return_authorized');
+      }, 300);
+    });
+  </script>
+
+
+</body></html>

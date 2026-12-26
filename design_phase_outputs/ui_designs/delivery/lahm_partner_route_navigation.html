@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahm Partner — Route &amp; Navigation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-teal': '#07866F',
+        'deep-teal': '#075C4B',
+        'primary-text': '#252B28',
+        'secondary-text': '#858B87',
+        'off-white': '#F7F7F5',
+        'neutral-border': '#D9DEDA',
+        'light-primary': '#07866F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#075C4B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252B28',
+        'light-surface-container-low': '#F7F7F5',
+        'light-surface-container': '#F1F1EF',
+        'light-surface-container-high': '#E2E3E1',
+        'light-on-surface-variant': '#5D5F5D',
+        'light-outline-variant': '#D9DEDA',
+        'light-success': '#07866F',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#9A5B00',
+        'light-on-warning': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-info': '#1E5E7A',
+        'light-on-info': '#FFFFFF',
+        'dark-primary': '#2FB89D',
+        'dark-on-primary': '#002B22',
+        'dark-primary-hover': '#4FD0B5',
+        'dark-surface': '#111413',
+        'dark-on-surface': '#E8ECEA',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#212724',
+        'dark-surface-container-high': '#2C3330',
+        'dark-on-surface-variant': '#A8B0AC',
+        'dark-outline-variant': '#2F3734',
+        'dark-success': '#2FB89D',
+        'dark-on-success': '#002B22',
+        'dark-warning': '#F5B841',
+        'dark-on-warning': '#2B1900',
+        'dark-error': '#FF897D',
+        'dark-on-error': '#410002',
+        'dark-info': '#6BC4E8',
+        'dark-on-info': '#002636',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'brand': ['"Satisfy"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'brand-wordmark': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Manrope:wght@400;500;600;700&amp;family=Satisfy&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Navigation Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-2.5">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../delivery-task/DeliveryTask.html" aria-label="Back to Active Delivery Details" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface shrink-0 transition-colors">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <h1 id="nav-header-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface truncate">
+              Navigate to outlet
+            </h1>
+            <p id="nav-header-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">
+              Order #LM-1048 • Before pickup
+            </p>
+          </div>
+        </div>
+
+        <button id="refresh-route-btn" type="button" aria-label="Refresh route and destination" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-primary-hover shrink-0 transition-colors">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. Dominant Map Area -->
+    <section class="relative flex-1 min-h-[340px] bg-light-surface-container-low border-b border-light-outline-variant overflow-hidden" aria-label="Route map">
+
+      <!-- Vector Map Canvas -->
+      <svg id="route-map-svg" viewBox="0 0 390 360" class="w-full h-full object-cover select-none" aria-hidden="true">
+        <rect width="390" height="360" fill="#F7F7F5"></rect>
+        <!-- Secondary streets -->
+        <path d="M0 70 L390 95 M0 155 L390 135 M0 245 L390 260 M0 315 L390 295" stroke="#E6EAE6" stroke-width="6" fill="none"></path>
+        <path d="M65 0 L80 360 M170 0 L155 360 M285 0 L300 360" stroke="#E6EAE6" stroke-width="6" fill="none"></path>
+        <!-- Primary roads -->
+        <path d="M0 195 L165 185 L390 165" stroke="#FFFFFF" stroke-width="12" fill="none"></path>
+        <path d="M0 195 L165 185 L390 165" stroke="#D9DEDA" stroke-width="1" fill="none"></path>
+        <path d="M210 0 L205 180 L235 360" stroke="#FFFFFF" stroke-width="12" fill="none"></path>
+        <path d="M210 0 L205 180 L235 360" stroke="#D9DEDA" stroke-width="1" fill="none"></path>
+        <!-- Authorized Route Polyline -->
+        <path id="route-polyline" d="M98 268 L165 258 L165 185 L210 180 L272 104" stroke="#07866F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+      </svg>
+
+      <!-- Partner Current Location Marker -->
+      <div id="partner-marker" class="absolute left-[84px] top-[252px] flex flex-col items-center pointer-events-none">
+        <div class="w-7 h-7 rounded-full bg-light-surface border-2 border-light-primary flex items-center justify-center">
+          <div class="w-3 h-3 rounded-full bg-light-primary"></div>
+        </div>
+        <span class="mt-1 px-1.5 py-0.5 rounded bg-light-surface border border-light-outline-variant font-label text-[10px] text-light-on-surface">
+          You
+        </span>
+      </div>
+
+      <!-- Authorized Destination Marker -->
+      <div id="destination-marker" class="absolute left-[220px] top-14 flex flex-col items-center pointer-events-none">
+        <div class="px-2 py-1 rounded bg-light-primary text-light-on-primary font-label text-[11px] flex items-center gap-1">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">storefront</span>
+          <span id="marker-label">Cedar &amp; Hearth</span>
+        </div>
+        <div class="w-3 h-3 bg-light-primary rotate-45 -mt-1.5"></div>
+      </div>
+
+      <!-- Map Controls (Recenter + Zoom) -->
+      <div class="absolute right-3 bottom-3 flex flex-col gap-2">
+        <button id="recenter-btn" type="button" aria-label="Recenter on current location" class="w-11 h-11 rounded-md bg-light-surface border border-light-outline-variant hover:bg-light-surface-container text-light-primary-hover flex items-center justify-center transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">my_location</span>
+        </button>
+        <div class="flex flex-col rounded-md bg-light-surface border border-light-outline-variant divide-y divide-light-outline-variant overflow-hidden">
+          <button type="button" aria-label="Zoom in" class="w-11 h-10 hover:bg-light-surface-container text-light-on-surface flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          </button>
+          <button type="button" aria-label="Zoom out" class="w-11 h-10 hover:bg-light-surface-container text-light-on-surface flex items-center justify-center transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">remove</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Map Overlay States (Loading / Location Unavailable / Permission Denied / Route Unavailable / Task Updated) -->
+      <div id="map-status-overlay" class="hidden absolute inset-0 bg-light-surface/95 p-6 flex flex-col items-center justify-center text-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center">
+          <span id="overlay-icon" class="material-symbols-outlined text-[24px] text-light-on-surface-variant" aria-hidden="true">location_off</span>
+        </div>
+        <div class="flex flex-col gap-1 max-w-xs">
+          <h2 id="overlay-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+            Location unavailable
+          </h2>
+          <p id="overlay-message" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Enable location access to view your position relative to the destination.
+          </p>
+        </div>
+        <button type="button" onclick="hideMapOverlay()" class="min-h-11 px-5 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg transition-colors">
+          Retry
+        </button>
+      </div>
+
+    </section>
+
+    <!-- 3. Destination Information & Actions -->
+    <section class="bg-light-surface px-page-margin py-4 flex flex-col gap-4" aria-label="Destination details and navigation actions">
+
+      <!-- Recoverable External Maps Error Banner -->
+      <div id="maps-error-banner" class="hidden p-3 rounded-md bg-light-surface-container-low border border-light-error flex items-start justify-between gap-2.5" role="alert">
+        <div class="flex items-start gap-2 min-w-0">
+          <span class="material-symbols-outlined text-[18px] text-light-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">
+            Could not open external maps app. Copy the address below or check installed navigation apps.
+          </p>
+        </div>
+        <button type="button" onclick="hideMapsError()" class="shrink-0 min-h-8 px-2 rounded border border-light-outline-variant bg-light-surface font-label text-[11px] text-light-on-surface">
+          Dismiss
+        </button>
+      </div>
+
+      <!-- Destination Card -->
+      <div class="p-4 rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <span id="dest-role-label" class="font-label text-[11px] text-light-primary-hover uppercase tracking-wide">
+              Pickup outlet
+            </span>
+            <h2 id="dest-name" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Cedar &amp; Hearth · Adyar
+            </h2>
+          </div>
+
+          <a id="dest-call-btn" href="tel:+914424418820" class="shrink-0 min-h-9 px-3 rounded bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-primary-hover font-label text-label-sm inline-flex items-center gap-1.5 transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">call</span>
+            <span id="dest-call-label">Call outlet</span>
+          </a>
+        </div>
+
+        <p id="dest-address" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          14, 2nd Main Road, Gandhi Nagar, Adyar, Chennai 600020
+        </p>
+
+        <div class="pt-2 border-t border-light-outline-variant flex items-center justify-between gap-2">
+          <span class="font-body text-[12px] text-light-on-surface-variant">
+            Location shared only during active delivery
+          </span>
+        </div>
+      </div>
+
+      <!-- 4. Navigation Action & 5. Task Context Return -->
+      <div class="flex flex-col gap-2">
+        <button id="open-maps-btn" type="button" class="w-full min-h-12 px-4 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">open_in_new</span>
+          <span>Open in Maps</span>
+        </button>
+
+        <a href="../delivery-task/DeliveryTask.html" class="w-full min-h-11 px-4 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-on-surface font-label text-label-sm inline-flex items-center justify-center gap-1.5 transition-colors">
+          <span class="material-symbols-outlined text-[18px] text-light-primary-hover" aria-hidden="true">assignment</span>
+          <span>Back to Active Delivery for arrival &amp; pickup</span>
+        </a>
+      </div>
+
+    </section>
+
+  </div>
+
+  <script>
+    const openMapsBtn = document.getElementById('open-maps-btn');
+    const mapsErrorBanner = document.getElementById('maps-error-banner');
+    const mapOverlay = document.getElementById('map-status-overlay');
+    const recenterBtn = document.getElementById('recenter-btn');
+    const refreshRouteBtn = document.getElementById('refresh-route-btn');
+
+    openMapsBtn.addEventListener('click', () => {
+      // Simulates external maps launch; if unavailable, mapsErrorBanner can be shown
+      mapsErrorBanner.classList.add('hidden');
+    });
+
+    function hideMapsError() {
+      mapsErrorBanner.classList.add('hidden');
+    }
+
+    function hideMapOverlay() {
+      mapOverlay.classList.add('hidden');
+    }
+
+    recenterBtn.addEventListener('click', hideMapOverlay);
+    refreshRouteBtn.addEventListener('click', hideMapOverlay);
+  </script>
+
+
+</body></html>
